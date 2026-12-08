@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constanza Victoria Tubio · CV · PanteraSama</title>
+<meta name="description" content="Currículum de Constanza Victoria Tubio: Product Designer, UX/UI, psicología y arte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f02b91;--violet:#9b5cff;--ink:#050505;--panel:#101012;--line:rgba(255,255,255,.14);--muted:#aaaab1;--white:#fafafa;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--white);font-family:Manrope,system-ui,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;min-height:76px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:-1.4px;font-size:20px}.brand b{color:var(--pink)}
+.brand small{font:500 10px 'DM Mono',monospace;letter-spacing:.07em;color:var(--muted);margin-left:9px}
+.links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700;color:#cacacf;flex-wrap:wrap}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:800;font-size:13px;padding:11px 18px;border:1px solid var(--line);color:#fff;background:transparent;cursor:pointer;font-family:inherit;transition:.2s ease}
+.btn.primary{background:var(--pink);border-color:var(--pink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(240,43,145,.25)}
+.wrap{width:min(1100px,92%);margin:auto;padding:56px 0 90px}
+.eyebrow{font:500 11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:0 0 14px}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-2px;margin:0 0 14px;font-weight:800}
+.grad{background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:500 13px 'DM Mono',monospace;letter-spacing:.08em;color:#cacacf;text-transform:uppercase;margin:0 0 22px}
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13px;color:#d6d6db}
+.chip:hover{border-color:var(--pink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:46px}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
+.card h2{font:500 11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:0 0 14px}
+.side .card+.card{margin-top:18px}
+.card p{margin:0;color:#d6d6db;font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:#e7e7ea;background:rgba(155,92,255,.08)}
+ul.plain{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px;color:#d6d6db}
+.section-title{font-size:26px;letter-spacing:-.8px;font-weight:800;margin:0 0 18px}
+.main section+section{margin-top:40px}
+.job{border-left:2px solid var(--line);padding:2px 0 22px 22px;position:relative}
+.job::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--violet))}
+.job:last-child{padding-bottom:0}
+.job header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+.job h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px}
+.job .date{font:500 12px 'DM Mono',monospace;color:var(--muted)}
+.job .sub{color:var(--pink);font-weight:700;font-size:13.5px;margin:2px 0 10px}
+.job ul{margin:0;padding-left:18px;color:#d6d6db;font-size:14.5px;display:grid;gap:6px}
+.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.metric div{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(240,43,145,.06)}
+.metric b{display:block;font-size:20px;letter-spacing:-.5px}
+.metric span{font-size:12px;color:var(--muted)}
+.edu{display:grid;gap:14px}
+.edu h3{margin:0;font-size:16px;font-weight:800}
+.edu p{font-size:13.5px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);margin-top:60px;padding-top:22px;color:var(--muted);font-size:12.5px;text-align:center}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.metric{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.actions,.foot{display:none}
+  .card,.chip,.tags span,.metric div{background:#fff;border-color:#ccc;color:#111}
+  .card p,ul.plain,.job ul,.edu p{color:#222}
+  .grad{color:#c01070;-webkit-text-fill-color:#c01070;background:none}
+  .wrap{padding:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav">
+  <a class="brand" href="index.html">PANTERA<b>SAMA</b><small>CLAYHAND 3D</small></a>
+  <div class="links">
+    <a href="index.html">Inicio</a>
+    <a href="simulador.html">Simulador</a>
+    <a href="blog_alquimia_y_mudras.html">Blog</a>
+    <a href="metododepago.html">Medios de pago</a>
+    <a href="cv.html" style="color:#fff">CV</a>
+  </div>
+</nav></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Currículum · 2026</p>
+    <h1>Constanza Victoria <span class="grad">Tubio</span></h1>
+    <p class="role">Product Designer · UX/UI · Psicología · Arte</p>
+    <div class="contact">
+      <span class="chip">Buenos Aires, Argentina</span>
+      <a class="chip" href="mailto:tubioconi@gmail.com">tubioconi@gmail.com</a>
+      <a class="chip" href="tel:+541168269724">+54 11 6826-9724</a>
+      <a class="chip" href="https://www.tumanoenescultura.com" target="_blank" rel="noopener">tumanoenescultura.com</a>
+    </div>
+    <div class="actions">
+      <button class="btn primary" onclick="window.print()">Descargar / imprimir CV</button>
+      <a class="btn" href="index.html">Ver ClayHand 3D →</a>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="card">
+        <h2>Perfil</h2>
+        <p>Diseñadora de productos digitales con experiencia en entornos corporativos, investigación UX y desarrollo de experiencias end-to-end. Integro diseño, tecnología, inteligencia artificial, arte y conocimientos de psicología para crear soluciones centradas en las personas.</p>
+      </div>
+      <div class="card">
+        <h2>Especialidades</h2>
+        <div class="tags">
+          <span>UX/UI y Product Design</span><span>Investigación de usuarios</span><span>Flujos y prototipos</span>
+          <span>Design Systems y UI Kits</span><span>Workshops</span><span>Analítica y KPIs</span><span>IA aplicada al diseño</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Tecnologías</h2>
+        <div class="tags">
+          <span>Figma</span><span>Claude Design</span><span>Storybook</span><span>React</span><span>JavaScript</span>
+          <span>HTML</span><span>CSS</span><span>Jira</span><span>Analytics</span><span>Diseño atómico</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Idiomas</h2>
+        <ul class="plain"><li>Inglés: Intermediate (B1)</li></ul>
+      </div>
+    </aside>
+
+    <div class="main">
+      <section>
+        <h2 class="section-title">Experiencia laboral</h2>
+
+        <article class="job">
+          <header><h3>Galería de Arte Palermo H (Piazza Adelmo)</h3><span class="date">Actualidad</span></header>
+          <p class="sub">Operación de galería · Curaduría · Restauración · Crítica de arte</p>
+          <ul>
+            <li>Operación cotidiana de la galería, curaduría de muestras, restauración de obras y crítica de arte.</li>
+            <li>Investigación, participación en ONG y mantenimiento general del espacio.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header><h3>Boldt</h3><span class="date">2026</span></header>
+          <p class="sub">Product Designer (Inteligencia Artificial)</p>
+          <ul>
+            <li>Investigación de usuarios, análisis UX, diseño de flujos y prototipos, definición de KPIs y facilitación de workshops.</li>
+            <li>Desarrollo de productos con IA y colaboración interdisciplinaria (Storybook, Jira y Claude Design).</li>
+            <li>Participación en iniciativas de transformación cultural en Innovación y Marketing.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header><h3>CFOTECH LATAM</h3><span class="date">2022 – Actualidad</span></header>
+          <p class="sub">Líder de Diseño &amp; Desarrollo Front-End (IA)</p>
+          <ul>
+            <li>Participación en el Center of Excellence de Diseño: estándares, metodologías y visión UX corporativa; liderazgo de un equipo de tres personas.</li>
+            <li>Diseño y desarrollo de producto end-to-end con Figma, IA y Analytics; automatización de user stories y casos de uso.</li>
+            <li>Planificación y ejecución de investigación cualitativa y cuantitativa, validación de soluciones y decisiones basadas en evidencia.</li>
+            <li>Facilitación de discovery, análisis de necesidades y workshops colaborativos.</li>
+            <li>Proyectos: Claro, Urbano, Gobierno de la Ciudad y Boldt.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header><h3>Accenture Argentina</h3><span class="date">2021 – 2022</span></header>
+          <p class="sub">Diseñadora UX/UI · Cliente: Interbanking Argentina</p>
+          <ul>
+            <li>Metodologías ágiles y diseño centrado en el usuario: investigación, entrevistas, pruebas, prototipado en Figma, UI Kit, diseño atómico y diseño de flujos.</li>
+            <li>Trabajo conjunto con equipos de desarrollo y referentes técnico-funcionales.</li>
+            <li>Responsable del diseño del carrito de pago de Interbanking.</li>
+          </ul>
+          <div class="metric">
+            <div><b>3.000</b><span>transacciones</span></div>
+            <div><b>$118 M</b><span>en ingresos</span></div>
+            <div><b>$37.000</b><span>ticket promedio</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <h2 class="section-title">Proyectos y desarrollo de producto</h2>
+
+        <article class="job">
+          <header><h3>PanteraSama Studio / Tu Mano en Escultura</h3></header>
+          <p class="sub"><a href="https://www.tumanoenescultura.com" target="_blank" rel="noopener">www.tumanoenescultura.com</a></p>
+          <ul>
+            <li>Diseño y desarrollo de una iniciativa interdisciplinaria que integra arte y psicología.</li>
+            <li>Incluye una aplicación basada en DBT y un modelo de negocio para piezas de arte coleccionables con apoyo de IA.</li>
+            <li>Desarrollo web con React, JavaScript, HTML y CSS. El MVP 2 contempla una orientación adicional a ortopedias.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header><h3>Proyecto de investigación académica · UAI</h3></header>
+          <ul>
+            <li>Colaboración en un proyecto junto a Vanina Schmidt (CONICET), con tareas de apoyo académico y análisis de información en escuelas artísticas y de tecnología.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <h2 class="section-title">Educación</h2>
+        <div class="card edu">
+          <div>
+            <h3>Licenciatura en Psicología · Universidad Abierta Interamericana (UAI)</h3>
+            <p>2022 – Actualidad · En curso · Pase a la Universidad Nacional de La Plata (UNLP) en trámite<br>26 materias aprobadas · Promedio: 7,8</p>
+          </div>
+          <div>
+            <h3>Diplomatura en Psicología Analítica · Universidad Abierta Interamericana</h3>
+            <p>2024 – 2025 · Finalizada · Nota: 8</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="foot">Constanza Victoria Tubio · Currículum Vitae · PanteraSama Studio</p>
+</main>
+</body>
+</html>
