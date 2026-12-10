@@ -102,6 +102,18 @@
 @media(max-width:480px){.quien .item{grid-template-columns:1fr;gap:6px}}
 @media(max-width:600px){.obras .section{padding:84px 22px 92px}.obras-gallery{gap:16px}.simbolos{grid-template-columns:1fr}.obras h3.sub,.critica{margin-top:80px}.critica{padding:34px 22px}}
 </style>
+<style>
+/* Manos en arcilla */
+.manos{background:radial-gradient(ellipse at 20% 50%,rgba(155,92,255,.16),transparent 50%),#08080a;border-top:1px solid var(--line)}
+.manos .section{padding:112px 26px;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.manos-foto{position:relative;margin:0}
+.manos-foto:before{content:"";position:absolute;inset:-18px;border-radius:30px;background:linear-gradient(135deg,rgba(240,43,145,.45),rgba(155,92,255,.35));filter:blur(38px);opacity:.55;z-index:0}
+.manos-foto img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 28px 70px rgba(0,0,0,.55);cursor:zoom-in}
+.manos-foto figcaption{position:relative;z-index:1;margin-top:14px;font:500 11px 'DM Mono',monospace;letter-spacing:.08em;color:#96939d;text-transform:uppercase}
+.manos-texto h2{margin:15px 0 18px}
+.manos-texto p{color:#c1bec8;line-height:1.75;font-size:16px;margin:0 0 26px;max-width:480px}
+@media(max-width:900px){.manos .section{grid-template-columns:1fr;gap:44px;padding:80px 20px}.manos-texto{text-align:center}.manos-texto p{margin-left:auto;margin-right:auto}}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQ28T4NC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -123,6 +135,19 @@
     <section class="games-showcase" id="juegos"><div class="section"><div class="section-head"><p class="kicker">Explorá y jugá</p><h2>Un universo para descubrir.</h2><p class="section-intro">Entrá directo a cada experiencia: creá, experimentá y jugá con tus manos.</p></div><div class="game-cards"><a class="game-card" style="--accent:#f02b91" href="simulador.html"><span class="icon">✋</span><h3>Simulador de croquis</h3><p>Capturá el gesto de tu mano, explorá el modelo 3D y diseñá una escultura personal.</p><span class="go">Abrir simulador →</span></a><a class="game-card" style="--accent:#bd82ff" href="laboratorioalquimia.html"><span class="icon">⚗️</span><h3>Alquimia</h3><p>Transformá movimientos de tus manos en formas, materia y composiciones digitales.</p><span class="go">Entrar al laboratorio →</span></a><a class="game-card" style="--accent:#f8d86b" href="jardin-de-luciernagas.html"><span class="icon">✨</span><h3>Jardín de luciérnagas</h3><p>Recorré un jardín nocturno y reuní luces con tus gestos y movimientos.</p><span class="go">Visitar el jardín →</span></a><a class="game-card" style="--accent:#73d6ff" href="guerra-de-energia.html"><span class="icon">⚡</span><h3>Guerra de energía</h3><p>Medí tu fuerza y enfrentá el desafío de energía en una experiencia interactiva.</p><span class="go">Jugar ahora →</span></a><a class="game-card" style="--accent:#a98aff" href="lunaria-3d.html"><span class="icon">♫</span><h3>Lunaria 3D</h3><p>Convertí tus manos en un instrumento y creá melodías entre luces lunares.</p><span class="go">Tocar Lunaria →</span></a></div></div></section><script>const gameCards=document.querySelectorAll('.game-card');if('IntersectionObserver'in window){const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');reveal.unobserve(entry.target)}}),{threshold:.12});gameCards.forEach(card=>reveal.observe(card))}else gameCards.forEach(card=>card.classList.add('visible'));</script>
     <script src="https://app-sorteos.com/embed/embed.js" data-promotion="GzE6Ryjd" async></script>
     <section class="section" id="proceso"><div class="section-head"><p class="kicker">Tres pasos, de tu mano a la arcilla</p><h2>Del gesto digital a una obra física.</h2><p class="section-intro">Probá el diseño, personalizalo y encargá tu pieza.</p></div><div class="steps"><article class="step"><span class="step-no">01 / CAPTURÁ</span><div class="step-icon">📷</div><h3>Escaneá tu mano</h3><p>La cámara registra tu gesto y crea un modelo digital.</p></article><article class="step"><span class="step-no">02 / DISEÑÁ</span><div class="step-icon">↻</div><h3>Personalizá la vista</h3><p>Explorá el modelo 3D y elegí los detalles de tu obra.</p></article><article class="step"><span class="step-no">03 / RECIBÍ</span><div class="step-icon">🏺</div><h3>Encargá tu escultura</h3><p>Confirmá el pedido y crearemos tu pieza física en arcilla.</p></article></div><p class="center" style="margin:28px 0 0"><a class="button primary" href="simulador.html">Empezar con mi mano →</a></p></section>
+
+    <section class="manos" id="manos"><div class="section">
+      <figure class="manos-foto">
+        <img src="manos-arcilla.jpg" alt="Dos manos modeladas en arcilla, entrelazadas sobre una base de trabajo" loading="lazy" onclick="openModal(this.src)">
+        <figcaption>Arcilla en proceso · Taller PanteraSama</figcaption>
+      </figure>
+      <div class="manos-texto">
+        <p class="kicker">Antes del color</p>
+        <h2>Dos manos, <span class="grad">una sola materia.</span></h2>
+        <p>Cada obra empieza así: arcilla húmeda que guarda la huella del gesto. Después llegan el color, la resina y el barniz.</p>
+        <a class="button primary" href="#obras">Ver las obras terminadas →</a>
+      </div>
+    </div></section>
 
     <section class="obras" id="obras"><div class="section">
       <p class="kicker">Obras</p>
