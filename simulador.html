@@ -283,7 +283,7 @@ body{font-family:'Roboto',Arial,sans-serif;background:#f7f5f0;padding-top:40px}
       <div class="bg-stone-950/80 p-4 rounded-xl border border-stone-800 space-y-3">
         <h5 class="text-xs font-semibold text-pink-500 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="check-square" class="w-4 h-4"></i> ¿Cómo concretar tu pedido?</h5>
         <ol class="text-xs text-stone-300 space-y-2 list-decimal list-inside pl-1">
-          <li>Aboná la <span class="text-pink-300 font-semibold">seña: AR$ 700 pesos argentinos</span>, o elegí una consulta personalizada.</li>
+          <li>Aboná la <span class="text-pink-300 font-semibold">seña de AR$ 350 (50% del valor base de la escultura)</span> para iniciar el pedido. El saldo restante se coordina al finalizar la pieza.</li>
           <li>Confirmá tu pedido: guardaremos el nombre de tu diseño en este dispositivo.</li>
           <li>Pagá de forma segura con Mercado Pago.</li>
           <li>Al finalizar la escultura, el estudio coordina con vos el saldo final de la pieza.</li>
@@ -297,7 +297,7 @@ body{font-family:'Roboto',Arial,sans-serif;background:#f7f5f0;padding-top:40px}
       </div>
     </div>
     <div class="p-6 pt-2 border-t border-stone-800 bg-stone-950/40 flex flex-col gap-2">
-      <a id="btn-checkout" href="https://mpago.la/2xWiBBK" target="_blank" rel="noopener" class="w-full py-3 bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold rounded-xl shadow-lg text-sm transition-all flex items-center justify-center gap-2"><i data-lucide="credit-card" class="w-4 h-4"></i> Pagar seña · $700 pesos argentinos</a>
+      <a id="btn-checkout" href="https://mpago.la/2xWiBBK" target="_blank" rel="noopener" class="w-full py-3 bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold rounded-xl shadow-lg text-sm transition-all flex items-center justify-center gap-2"><i data-lucide="credit-card" class="w-4 h-4"></i> Pagar seña · AR$ 350</a>
       <a id="btn-whatsapp-order" href="https://wa.me/5491166545235" target="_blank" rel="noopener" class="w-full py-2 border border-stone-700 hover:border-pink-500 text-stone-200 text-xs font-semibold rounded-lg transition text-center">Confirmar mi diseño por WhatsApp</a>
       <button id="btn-download-optional" class="w-full py-2 text-stone-400 hover:text-white text-xs font-semibold rounded-lg transition">Descargar imagen del diseño (opcional)</button>
       <button id="btn-modal-cancel" class="w-full py-2 bg-stone-800 text-stone-300 text-xs font-semibold rounded-lg transition">Volver al Taller</button>
@@ -682,7 +682,7 @@ btnCheckout.addEventListener('click',e=>{
     const user=ClayHandAuth.getUser(),profile=ClayHandAuth.getProfile();
     ClayHandAuth.saveOrder({
       id:'CH-'+Date.now(),design:artworkTitle.textContent,email:user&&user.email,customerName:profile&&profile.fullName,phone:profile&&profile.phone,address:profile&&profile.address,postalCode:profile&&profile.postalCode,
-      amount:700,status:'pending_payment',paymentStatus:'pending',createdAt:new Date().toISOString(),deliveryDays:7,estimatedDelivery:null,trackingNumber:null,cancellation:null,customization:artworkCustomization
+      amount:350,status:'pending_payment',paymentStatus:'pending',createdAt:new Date().toISOString(),deliveryDays:7,estimatedDelivery:null,trackingNumber:null,cancellation:null,customization:artworkCustomization
     });
   }
   closeAlchemyModal();
@@ -774,3 +774,4 @@ function generarTituloEsculturaAleatorio(){
 </script>
 </body>
 </html>
+
