@@ -124,6 +124,21 @@
 .hero-head h1{font-size:clamp(40px,5.4vw,76px);max-width:none}
 .hero-head .lead{margin:0 0 22px;max-width:520px}
 .hero-head .proof{margin-top:20px}
+.reality-ad{display:grid;grid-template-columns:1fr 190px;gap:24px;align-items:center;margin-top:18px;padding:22px 24px;border:1px solid rgba(240,43,145,.5);border-radius:22px;background:linear-gradient(105deg,#24101d,#121014 68%);box-shadow:0 18px 55px #0005}.reality-ad .ad-label{margin:0 0 10px;color:#ff9dcd;font:500 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}.reality-ad h3{max-width:650px;margin:0 0 9px;font-size:clamp(22px,3vw,34px);line-height:1.08;letter-spacing:-.045em}.reality-ad p{max-width:680px;margin:0;color:#c9c3ce;font-size:13px;line-height:1.65}.reality-ad .ad-proof{display:flex;align-items:center;gap:12px;margin-top:16px}.reality-ad .ad-proof img{width:66px;height:66px;object-fit:cover;border-radius:12px;border:1px solid #ffffff30}.reality-ad .ad-proof span{color:#aaa6b0;font-size:11px;line-height:1.5}.reality-ad .ad-proof b{display:block;color:#fff;font-size:12px}.reality-ad .button{font-size:12px;padding:12px 15px;white-space:nowrap}@media(max-width:700px){.reality-ad{grid-template-columns:1fr}.reality-ad .button{justify-self:start}}.game-guide{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:38px;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(125deg,rgba(240,43,145,.09),rgba(155,92,255,.08))}
+.game-guide h2{font-size:clamp(22px,2.8vw,32px);letter-spacing:-.045em;line-height:1.08;margin:10px 0}
+.game-guide h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ff9dcd;margin:0 0 12px}
+.game-guide p{color:#c1bec8;font-size:14px;line-height:1.65;margin:0}
+.guide-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.guide-list li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;color:#d8d5de;font-size:13px;line-height:1.55}
+.guide-list .bullet{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#f02b9122;color:#ff9dcd;font:500 11px 'DM Mono',monospace}
+.funnel-guide{margin-top:18px;padding:24px 26px;border:1px solid var(--line);border-radius:20px;background:#101012}
+.funnel-guide h3{margin-bottom:6px}
+.funnel-guide>p{margin-bottom:16px;font-size:13px}
+.funnel-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0;padding:0;list-style:none;counter-reset:funnel}
+.funnel-list li{counter-increment:funnel;padding:13px;border-radius:13px;background:#ffffff08;color:#c9c6cf;font-size:12px;line-height:1.5}
+.funnel-list li:before{content:"0" counter(funnel);display:block;margin-bottom:7px;color:#ff9dcd;font:500 11px 'DM Mono',monospace}
+@media(max-width:800px){.game-guide{grid-template-columns:1fr}.funnel-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.game-guide,.funnel-guide,.reality-ad{padding:20px}.funnel-list{grid-template-columns:1fr}}
 
 /* Flujo de 4 pasos (fila superior del croquis) */
 .flow{list-style:none;margin:32px 0 18px;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
@@ -392,6 +407,11 @@
         <div><p class="eyebrow">Identidad digital · materia viva</p><h1>Diseñá tu mano.<br><span class="grad">Recibí arte.</span></h1></div>
         <div><p class="lead">Escaneá tu mano con la cámara, convertí el gesto en un diseño 3D y encargá una escultura física hecha en arcilla. Tu obra es única, certificada y numerada.</p><div class="actions"><a class="button primary" href="#sim-window">Crear mi escultura <span>→</span></a><a class="button" href="laboratorioalquimia.html">Iniciar alquimia</a></div><p class="proof"><i></i> 1. Capturá tu mano · 2. Personalizá · 3. Recibí tu escultura</p></div>
       </div>
+      <section class="game-guide" aria-labelledby="game-guide-title">
+        <div><p class="kicker">Modalidad del juego</p><h2 id="game-guide-title">Jugá con tu gesto y convertílo en una obra.</h2><p>Es una experiencia creativa guiada por cámara: explorás una versión 3D de tu mano, la transformás visualmente y, si querés, iniciás un encargo artesanal.</p></div>
+        <div><h3>Qué podés hacer</h3><ul class="guide-list"><li><span class="bullet">1</span><span><b>Explorar:</b> activá la cámara y probá distintas poses con la mano abierta.</span></li><li><span class="bullet">2</span><span><b>Crear:</b> capturá el gesto y observá cómo se genera el modelo 3D.</span></li><li><span class="bullet">3</span><span><b>Personalizar:</b> girá el modelo y elegí color, fondo, tamaño y soporte.</span></li><li><span class="bullet">4</span><span><b>Guardar o encargar:</b> conservá el diseño en tu galería o continuá con el pedido.</span></li></ul></div>
+      </section>
+      <aside class="reality-ad" aria-labelledby="reality-ad-title"><div><p class="ad-label">Del diseño digital a la obra hecha a mano</p><h3 id="reality-ad-title">Lo que ves acá es el croquis. <span class="grad">La pieza final es una escultura real.</span></h3><p>El modelo 3D es una guía visual para crear tu encargo: <b>no es el producto terminado ni una impresión del croquis.</b> La obra se realiza físicamente en arcilla, con trabajo y terminaciones artesanales. Mirá ejemplos reales del estudio en la galería.</p><div class="ad-proof"><img src="imagen13.png" alt="Ejemplo de obra real del estudio" loading="lazy"><span><b>Obras reales, hechas en el estudio</b>La pieza encargada se crea a partir de tu diseño y puede tener variaciones propias del trabajo artesanal.</span></div></div><a class="button primary" href="#obras">Ver obras reales ↓</a></aside>      <section class="funnel-guide" aria-labelledby="funnel-title"><h3 id="funnel-title">Del juego al encargo</h3><p>Este es el recorrido completo; podés disfrutar el simulador y guardar tu creación antes de decidir si querés pedir la pieza física.</p><ol class="funnel-list"><li><b>Entrá al simulador</b><br>Iniciá sesión para capturar y guardar diseños.</li><li><b>Capturá tu mano</b><br>La cámara detecta el gesto en tu dispositivo.</li><li><b>Diseñá tu pieza</b><br>Personalizá la vista 3D y confirmá los detalles.</li><li><b>Confirmá el pedido</b><br>Revisá el resumen y aboná la seña indicada.</li><li><b>Coordiná la entrega</b><br>El estudio acuerda saldo, producción y envío.</li></ol></section>
     </div></section>
     <section class="painting" id="talleres"><div class="section">
   <div class="section-head"><p class="kicker">Arte, encuentro y expresión</p><h2>Clases de pintura <span class="grad">para todas las edades.</span></h2><p class="paint-lead">Un espacio para crear a tu ritmo. Trabajamos con personas con TDAH, TEA, ansiedad, baja autoestima y discapacidades.</p></div>
@@ -1053,3 +1073,4 @@ document.addEventListener('keydown',e=>{
   </script>
 </body>
 </html>
+
