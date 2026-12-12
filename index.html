@@ -866,6 +866,21 @@
   </div>
 
   <div class="modal" id="modal"><button aria-label="Cerrar imagen" onclick="closeModal()">×</button><img id="modalImage" alt="Pieza ampliada"></div>
+  <script>
+    // Eventos de negocio y uso para Lucky Orange. No se envían datos personales.
+    window.LOQ=window.LOQ||[];
+    function trackLuckyOrange(eventName,properties){
+      try{
+        window.LOQ=window.LOQ||[];
+        window.LOQ.push(['ready',function(LO){
+          if(!LO||!LO.$internal)return;
+          LO.$internal.ready('events').then(function(){LO.events.track(eventName,properties||{})}).catch(function(){});
+        }]);
+      }catch(e){}
+    }
+    document.querySelectorAll('.paint-book').forEach(function(el){el.addEventListener('click',function(){trackLuckyOrange('clase_reserva_solicitada',{tipo:'clase_individual',duracion_minutos:60,reserva_ars:3500})})});
+    document.getElementById('waitlistForm').addEventListener('submit',function(){trackLuckyOrange('lista_de_espera_solicitada',{origen:'formulario_web'})});
+  </script>
   <script>document.getElementById('menu').addEventListener('click',()=>document.getElementById('links').classList.toggle('open'));document.getElementById('waitlistForm').addEventListener('submit',e=>{e.preventDefault();const email=document.getElementById('userEmail').value;window.location.href=`mailto:panterasamastudio@tumanoenescultura.com?subject=Reserva de Cupo&body=Hola, quiero mas informacion. Email: ${encodeURIComponent(email)}`});const modal=document.getElementById('modal'),modalImage=document.getElementById('modalImage');function openModal(src){modalImage.src=src;modal.classList.add('active')}function closeModal(){modal.classList.remove('active')}modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js"></script>
@@ -923,10 +938,10 @@ async function toggleCameraPower(){
   else{stopActiveCamera();cameraPausedByUser=true;cameraStatusText.textContent='Cámara apagada';setDot('')}
   syncCameraPrivacyUI();
 }
-btnCameraOff.addEventListener('click',toggleCameraPower);
-btnCameraResume.addEventListener('click',toggleCameraPower);
-btnCameraHide.addEventListener('click',()=>{if(!customized)return;stopActiveCamera();cameraPausedByUser=false;cameraPanelHidden=true;syncCameraPrivacyUI()});
-btnScanAgain.addEventListener('click',async()=>{btnReset.click();cameraPanelHidden=false;cameraPausedByUser=false;syncCameraPrivacyUI();await startCamera()});
+btnCameraOff.addEventListener('click',()=>{trackLuckyOrange(cameraPausedByUser?'camara_reanudada':'camara_apagada');toggleCameraPower()});
+btnCameraResume.addEventListener('click',()=>{trackLuckyOrange('camara_reanudada');toggleCameraPower()});
+btnCameraHide.addEventListener('click',()=>{if(!customized)return;trackLuckyOrange('panel_de_escaneo_ocultado');stopActiveCamera();cameraPausedByUser=false;cameraPanelHidden=true;syncCameraPrivacyUI()});
+btnScanAgain.addEventListener('click',async()=>{trackLuckyOrange('nuevo_escaneo_iniciado');btnReset.click();cameraPanelHidden=false;cameraPausedByUser=false;syncCameraPrivacyUI();await startCamera()});
 let scene,camera3D,renderer,controls,handMeshGroup,handSurface,pedestal,wallBackdrop,wallCanvasFrame,canvasPanel,wallArtworkGroup,pedestalArtworkGroup,frameMaterial,emergenceClipPlane;
 let handKeyLight,handFillLight,handRimLight;
 let jointSpheres=[],boneCylinders=[],forearmCylinder,isRotatingPedestal=true,mode='facet',busy=false;
@@ -1318,6 +1333,7 @@ function updateProgress(){
 }
 function finishPolish(asIs){
   if(phase!=='polish')return;
+  trackLuckyOrange('modelado_de_arcilla_finalizado',{se_conservo_forma_actual:!!asIs});
   phase='done';finishing=false;polishers=[];mouseDown=false;
   if(!asIs)handSurface.field.set(targetField);   // asIs: se queda tal como la dejaste
   if(mouseMode)setMouseMode(false);
@@ -1327,6 +1343,7 @@ function finishPolish(asIs){
   interactiveHint.classList.add('show');
   btnBuy.classList.add('hidden');syncAlchemyCTA();
   artworkTitle.textContent=generarTituloEsculturaAleatorio();
+  trackLuckyOrange('escaneo_completado',{modo:'arcilla'});
   cameraStatusText.textContent='Escultura lista';drawSkeleton(null);camScreen.classList.remove('hand-on');
   setStep(3);showToast(asIs?'Dejamos tu arcilla tal como la pulíste. Personalizala.':'¡La arcilla volvió a ser tu mano! Personalizala.','check');
 }
@@ -1389,10 +1406,10 @@ function bindMouseSculpt(){
   };
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
-btnMouse.addEventListener('click',()=>{if(phase!=='polish')return;bindMouseSculpt();setMouseMode(!mouseMode)});
+btnMouse.addEventListener('click',()=>{if(phase!=='polish')return;trackLuckyOrange(mouseMode?'modelado_con_mouse_desactivado':'modelado_con_mouse_activado');bindMouseSculpt();setMouseMode(!mouseMode)});
 const toolBtns={polish:$('btn-tool-polish'),stretch:$('btn-tool-stretch'),carve:$('btn-tool-carve')};
-Object.entries(toolBtns).forEach(([k,b])=>b.addEventListener('click',()=>{mouseTool=k;Object.values(toolBtns).forEach(x=>x.classList.toggle('on',x===b))}));
-btnFinish.addEventListener('click',()=>{if(phase!=='polish')return;finishing=true;finishTicks=0;showToast('Dándole la forma final…','sparkles')});
+Object.entries(toolBtns).forEach(([k,b])=>b.addEventListener('click',()=>{trackLuckyOrange('herramienta_de_arcilla_seleccionada',{herramienta:k});mouseTool=k;Object.values(toolBtns).forEach(x=>x.classList.toggle('on',x===b))}));
+btnFinish.addEventListener('click',()=>{if(phase!=='polish')return;trackLuckyOrange('dar_forma_final_iniciado');finishing=true;finishTicks=0;showToast('Dándole la forma final…','sparkles')});
 
 // --- Modo facetado (original) ---
 function drawHand3D(lm){
@@ -1516,8 +1533,10 @@ async function startCameraSafely(facingMode){
     if(!handsDetector)initMediaPipe();
     startFrameProcessing(cameraSessionId);
     cameraStatusText.textContent='Cámara activa';
+    trackLuckyOrange('camara_activada',{orientacion:facingMode==='user'?'frontal':'trasera'});
     setDot('');
   }catch(err){
+    trackLuckyOrange('error_de_camara',{tipo:err&&err.name?err.name:'desconocido'});
     console.error('No se pudo arrancar la cámara:',err);
     stopActiveCamera();
     cameraError.classList.remove('hidden');
@@ -1532,14 +1551,16 @@ function startCamera(facingMode=useFacingMode){
   cameraStartQueue=cameraStartQueue.catch(()=>undefined).then(()=>startCameraSafely(facingMode));
   return cameraStartQueue;
 }
-btnSwitchCamera.addEventListener('click',()=>{useFacingMode=useFacingMode==='user'?'environment':'user';startCamera()});
+btnSwitchCamera.addEventListener('click',()=>{trackLuckyOrange('camara_cambiada',{orientacion:useFacingMode==='user'?'trasera':'frontal'});useFacingMode=useFacingMode==='user'?'environment':'user';startCamera()});
 btnRetryCamera.addEventListener('click',()=>startCamera());
 btnStartCamera.addEventListener('click',()=>startCamera());
 startMountChoices.forEach(b=>b.addEventListener('click',()=>{
+  trackLuckyOrange('soporte_inicial_seleccionado',{soporte:b.dataset.startSurface});
   startMountChoices.forEach(x=>{const selected=x===b;x.classList.toggle('on',selected);x.setAttribute('aria-pressed',selected?'true':'false')});
 }));
 btnBeginStudio.addEventListener('click',()=>{
   const chosen=startMountChoices.find(b=>b.classList.contains('on'));
+  trackLuckyOrange('simulador_iniciado',{soporte_inicial:chosen?chosen.dataset.startSurface:'pedestal'});
   $('custom-surface').value=chosen?chosen.dataset.startSurface:'pedestal';
   sim.classList.add('is-started');
   applyCustomization();
@@ -1568,6 +1589,7 @@ btnCapture.addEventListener('click',()=>{
   if(mode!=='clay'||phase!=='scan')return;
   if(window.ClayHandAuth&&!ClayHandAuth.requireLogin('generate'))return;
   if(!lastScan||performance.now()-lastScan.t>800){showToast('Poné tu mano abierta frente a la cámara para escanearla','alert-triangle');return}
+  trackLuckyOrange('escaneo_de_mano_iniciado',{modo:'arcilla'});
   phase='scanning';scanFrames=[lastScan.lm];
   showScanReassurance();
   scannerEffect.classList.remove('hidden');stateLoading.classList.remove('hidden');
@@ -1582,6 +1604,7 @@ btnCapture.addEventListener('click',()=>{
 });
 btnReset.addEventListener('click',()=>{
   if(mode!=='clay')return;
+  trackLuckyOrange('escaneo_reiniciado',{modo:'arcilla'});
   hideScanReassurance();
   phase='scan';isCaptured=false;finishing=false;customized=false;hasPersonalizedOnce=false;resetCameraPrivacyUI();syncAlchemyCTA();artworkCustomization={};isRotatingPedestal=true;
   targetField=null;polishers=[];mouseDown=false;lastScan=null;scanFrames=[];
@@ -1607,6 +1630,7 @@ btnCapture.addEventListener('click',()=>{
   if(mode!=='facet')return;
   if(window.ClayHandAuth&&!ClayHandAuth.requireLogin('generate'))return;
   if(!jointSpheres.some(s=>s.visible)){showToast('Poné tu mano en el visor antes de capturar','alert-triangle');return}
+  trackLuckyOrange('escaneo_de_mano_iniciado',{modo:'facetado'});
   isCaptured=true;isRotatingPedestal=false;busy=true;setStep(2);
   showScanReassurance();
   scannerEffect.classList.remove('hidden');stateLoading.classList.remove('hidden');
@@ -1628,6 +1652,7 @@ btnCapture.addEventListener('click',()=>{
       sculptProgress.style.width='0%';
       isRotatingPedestal=true;
       artworkTitle.textContent=generarTituloEsculturaAleatorio();
+      trackLuckyOrange('escaneo_completado',{modo:'facetado'});
       setStep(3);
       showToast('¡Escultura anatómica finalizada con éxito!','check');
     }
@@ -1635,6 +1660,7 @@ btnCapture.addEventListener('click',()=>{
 });
 btnReset.addEventListener('click',()=>{
   if(mode!=='facet')return;
+  trackLuckyOrange('escaneo_reiniciado',{modo:'facetado'});
   isCaptured=false;customized=false;hasPersonalizedOnce=false;resetCameraPrivacyUI();syncAlchemyCTA();artworkCustomization={};isRotatingPedestal=true;
   handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
   pedestalArtworkGroup.add(handMeshGroup);pedestalArtworkGroup.rotation.set(0,0,0);wallArtworkGroup.rotation.set(0,0,0);
@@ -1709,6 +1735,7 @@ function setMode(next,force){
     if((isCaptured||phase==='polish')&&!confirm('Cambiar de modo reinicia la escultura actual. ¿Querés seguir?'))return;
   }
   if(next==='clay'&&!handSurface){showToast('El modo arcilla no pudo cargar en este navegador','alert-triangle');return}
+  if(!force)trackLuckyOrange('modo_de_escultura_seleccionado',{modo:next==='clay'?'arcilla':'facetado'});
   mode=next;resetForMode();
   const c=MODES[mode];STEP_LABELS=c.steps;applyModeTexts(c);
   [handKeyLight,handFillLight,handRimLight].forEach(l=>{if(l)l.visible=true});   // luz de volumen en ambos modos
@@ -1787,14 +1814,15 @@ function resetPreviewPlacement(){
   if(wallBackdrop){wallBackdrop.position.set(0,15,-125);wallBackdrop.scale.set(1,1,1)}
   updatePreviewSelection();
 }
-document.querySelectorAll('[data-preview-object]').forEach(b=>b.addEventListener('click',()=>{markPersonalizedOnce();selectedPreviewObject=b.dataset.previewObject;previewManipulation=selectedPreviewObject==='support'?'rotate':'move';updatePreviewSelection()}));
+document.querySelectorAll('[data-preview-object]').forEach(b=>b.addEventListener('click',()=>{trackLuckyOrange('objeto_de_personalizacion_seleccionado',{objeto:b.dataset.previewObject});markPersonalizedOnce();selectedPreviewObject=b.dataset.previewObject;previewManipulation=selectedPreviewObject==='support'?'rotate':'move';updatePreviewSelection()}));
 previewTransformButton.addEventListener('click',()=>{
+  trackLuckyOrange('modo_de_ajuste_de_objeto_cambiado',{objeto:selectedPreviewObject,accion:selectedPreviewObject==='background'?(previewManipulation==='scale'?'mover':'escalar'):(previewManipulation==='rotate'?'mover':'rotar')});
   if(selectedPreviewObject==='view')return;
   if(selectedPreviewObject==='background')previewManipulation=previewManipulation==='scale'?'move':'scale';
   else previewManipulation=previewManipulation==='rotate'?'move':'rotate';
   updatePreviewSelection();
 });
-previewLockButton.addEventListener('click',()=>{previewLocks[selectedPreviewObject]=!previewLocks[selectedPreviewObject];isRotatingPedestal=false;updatePreviewSelection()});
+previewLockButton.addEventListener('click',()=>{previewLocks[selectedPreviewObject]=!previewLocks[selectedPreviewObject];trackLuckyOrange(previewLocks[selectedPreviewObject]?'objeto_de_personalizacion_fijado':'objeto_de_personalizacion_desbloqueado',{objeto:selectedPreviewObject});isRotatingPedestal=false;updatePreviewSelection()});
 previewToolbar.addEventListener('pointerdown',e=>{
   if(!isCaptured||!handMeshGroup)return;
   if(e.target.closest('button'))return;
@@ -1895,8 +1923,8 @@ function resetSupportFinishes(){
   if(pedestal)pedestal.material.color.setHex(0x3d271d);
   if(frameMaterial)frameMaterial.color.setHex(0x9a5b35);
 }
-function openCustomization(){modalCustomization.classList.remove('hidden');applyCustomization();setStep(3)}
-function openOrder(){modalArtworkTitle.textContent=artworkTitle.textContent;modalAlchemy.classList.remove('hidden');setStep(4)}
+function openCustomization(){trackLuckyOrange('personalizacion_abierta',{modo:mode});modalCustomization.classList.remove('hidden');applyCustomization();setStep(3)}
+function openOrder(){trackLuckyOrange('encargo_abierto',{origen:'simulador'});modalArtworkTitle.textContent=artworkTitle.textContent;modalAlchemy.classList.remove('hidden');setStep(4)}
 function syncAlchemyCTA(){
   const title=btnAlchemyCTA.querySelector('.cta-copy b'),detail=btnAlchemyCTA.querySelector('.cta-copy small');
   if(!title||!detail)return;
@@ -1904,6 +1932,7 @@ function syncAlchemyCTA(){
   detail.textContent=customized?'Tu diseño está listo para encargar':'Elegí color, medidas y soporte';
 }
 btnAlchemyCTA.addEventListener('click',()=>{
+  trackLuckyOrange('cta_personalizar_o_continuar_pedido',{estado:customized?'personalizado':'pendiente'});
   if(mode==='clay'&&phase==='polish')finishPolish(true);
   syncAlchemyCTA();customized?openOrder():openCustomization();
 });
@@ -1915,11 +1944,12 @@ btnBuy.addEventListener('click',()=>{
   openOrder();
 });
 customizationInputs.forEach(i=>i.addEventListener('input',()=>{markPersonalizedOnce();applyCustomization()}));
+customizationInputs.forEach(i=>i.addEventListener('change',()=>trackLuckyOrange('opcion_de_personalizacion_cambiada',{campo:i.id,valor:i.value})));
 const closeCustomizationModal=()=>modalCustomization.classList.add('hidden');
 btnCustomizationClose.addEventListener('click',closeCustomizationModal);
 btnCustomizationCancel.addEventListener('click',closeCustomizationModal);
 modalCustomization.addEventListener('click',e=>{if(e.target===modalCustomization)closeCustomizationModal()});
-btnCustomizationConfirm.addEventListener('click',()=>{applyCustomization();customized=true;markPersonalizedOnce();syncCameraPrivacyUI();syncAlchemyCTA();closeCustomizationModal();openOrder()});
+btnCustomizationConfirm.addEventListener('click',()=>{trackLuckyOrange('personalizacion_confirmada',{modo:mode,soporte:artworkCustomization.surface||'sin_definir',medida:artworkCustomization.size||'sin_definir'});applyCustomization();customized=true;markPersonalizedOnce();syncCameraPrivacyUI();syncAlchemyCTA();closeCustomizationModal();openOrder()});
 const closeAlchemyModal=()=>modalAlchemy.classList.add('hidden');
 btnModalClose.addEventListener('click',closeAlchemyModal);
 btnModalCancel.addEventListener('click',closeAlchemyModal);
@@ -1953,6 +1983,7 @@ btnCheckout.addEventListener('click',e=>{
   e.preventDefault();
   if(window.ClayHandAuth&&!ClayHandAuth.requireLogin('checkout'))return;
   const directPayment=syncSculpturePaymentAction();
+  trackLuckyOrange('sena_de_escultura_solicitada',{monto_ars:175000,valor_total_ars:350000,metodo:directPayment?'mercadopago':'whatsapp'});
   rememberDesignAndPrepareContact();
   if(window.ClayHandAuth){
     const user=ClayHandAuth.getUser(),profile=ClayHandAuth.getProfile();
@@ -1966,8 +1997,8 @@ btnCheckout.addEventListener('click',e=>{
   const url=btnCheckout.href;
   setTimeout(()=>{window.location.href=url},350);
 });
-btnWhatsAppOrder.addEventListener('click',rememberDesignAndPrepareContact);
-btnDownloadOptional.addEventListener('click',()=>{downloadCurrentDesign();showToast('Imagen descargada. Es opcional para tu pedido.','download')});
+btnWhatsAppOrder.addEventListener('click',()=>{trackLuckyOrange('coordinacion_de_pedido_por_whatsapp');rememberDesignAndPrepareContact()});
+btnDownloadOptional.addEventListener('click',()=>{trackLuckyOrange('diseno_descargado',{origen:'modal_de_pedido'});downloadCurrentDesign();showToast('Imagen descargada. Es opcional para tu pedido.','download')});
 
 // --- Galería ---
 const GALLERY_STATE_DB='clay_gallery_state_v1',GALLERY_STATE_STORE='designs';
@@ -2001,10 +2032,10 @@ function captureGalleryState(){
 }
 btnSaveGallery.addEventListener('click',async()=>{
   const image=get3DCanvasScreenshot(),existing=galleryItems.find(i=>i.image===image),id=existing?existing.id:Date.now(),item={id,title:artworkTitle.textContent,image,clayColor:currentClayColor,date:new Date().toLocaleDateString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),stateAvailable:false};
-  try{await putGalleryState(id,captureGalleryState());item.stateAvailable=true;galleryItems=[item,...galleryItems.filter(i=>i.id!==id)];saveGallery();renderGallery();showToast(existing?'Estado del taller actualizado en tu colección':'Obra y estado del taller guardados en tu colección','heart');openGallery()}
+  try{await putGalleryState(id,captureGalleryState());trackLuckyOrange('diseno_guardado_en_galeria',{modo:mode,estado_completo:true});item.stateAvailable=true;galleryItems=[item,...galleryItems.filter(i=>i.id!==id)];saveGallery();renderGallery();showToast(existing?'Estado del taller actualizado en tu colección':'Obra y estado del taller guardados en tu colección','heart');openGallery()}
   catch(e){showToast('No se pudo guardar el estado completo de la obra en este dispositivo','alert-triangle');console.error(e)}
 });
-btnDownload.addEventListener('click',()=>{downloadCurrentDesign();showToast('Imagen descargada en alta resolución','download')});
+btnDownload.addEventListener('click',()=>{trackLuckyOrange('diseno_descargado',{origen:'taller'});downloadCurrentDesign();showToast('Imagen descargada en alta resolución','download')});
 function renderGallery(){
   galleryList.querySelectorAll('.gallery-card').forEach(n=>n.remove());
   if(galleryItems.length===0){galleryEmpty.classList.remove('hidden');return}
@@ -2020,6 +2051,7 @@ function renderGallery(){
   galleryList.querySelectorAll('.gal-resume:not(:disabled)').forEach(b=>b.addEventListener('click',()=>restoreGalleryItem(Number(b.dataset.resumeId))));
 }
 async function restoreGalleryItem(id){
+  trackLuckyOrange('diseno_reabierto_desde_galeria');
   let state;try{state=await getGalleryState(id)}catch(e){showToast('No se pudo abrir el estado guardado','alert-triangle');return}
   if(!state){showToast('Esta obra solo conserva la imagen. Guardá una nueva para conservar el taller completo.','info');return}
   closeGallery();modalCustomization.classList.add('hidden');modalAlchemy.classList.add('hidden');sim.classList.add('is-started');
@@ -2044,7 +2076,7 @@ async function restoreGalleryItem(id){
   if(state.preview){selectedPreviewObject=state.preview.selected||'hand';previewManipulation=state.preview.manipulation||'move';Object.assign(previewLocks,state.preview.locks||{});updatePreviewSelection()}
   modalCustomization.classList.remove('hidden');renderPreviewFrame();setStep(customized?4:3);showToast('Taller restaurado donde lo dejaste','sparkles');
 }
-function deleteGalleryItem(id){galleryItems=galleryItems.filter(i=>i.id!==id);removeGalleryState(id);saveGallery();renderGallery();showToast('Escultura eliminada','trash-2')}
+function deleteGalleryItem(id){trackLuckyOrange('diseno_eliminado_de_galeria');galleryItems=galleryItems.filter(i=>i.id!==id);removeGalleryState(id);saveGallery();renderGallery();showToast('Escultura eliminada','trash-2')}
 btnClearGallery.addEventListener('click',()=>{
   if(galleryItems.length===0)return;
   if(clearGalleryClickCount===0){
@@ -2052,7 +2084,7 @@ btnClearGallery.addEventListener('click',()=>{
     showToast('Hacé clic de nuevo para vaciar','alert-triangle');
     setTimeout(()=>{clearGalleryClickCount=0;clearGalleryText.textContent='Vaciar galería';btnClearGallery.classList.remove('sure')},4000);
   }else{
-    clearGalleryClickCount=0;galleryItems=[];clearGalleryStates();saveGallery();renderGallery();
+    clearGalleryClickCount=0;trackLuckyOrange('galeria_vaciada');galleryItems=[];clearGalleryStates();saveGallery();renderGallery();
     clearGalleryText.textContent='Vaciar galería';btnClearGallery.classList.remove('sure');showToast('Galería vaciada por completo','trash-2');
   }
 });
