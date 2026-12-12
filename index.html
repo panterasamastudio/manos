@@ -192,6 +192,14 @@
 @keyframes scan{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(240px);opacity:.2}}
 .hint{position:absolute;left:14px;top:14px;z-index:6;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);font-size:11px;color:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
 .hint.show{opacity:1}
+.scan-reassurance{position:absolute;right:14px;top:62px;z-index:9;width:min(300px,calc(100% - 28px));padding:12px 40px 12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:rgba(20,18,24,.88);backdrop-filter:blur(12px);box-shadow:0 12px 32px #0006;color:#f8f5fa;animation:scan-note-in .28s cubic-bezier(.2,.75,.25,1) both}
+.scan-reassurance[hidden]{display:none}
+.scan-reassurance b{display:block;margin-bottom:4px;font-size:12px}
+.scan-reassurance p{margin:0;color:#c7c1cc;font-size:11px;line-height:1.45}
+.scan-reassurance button{position:absolute;right:8px;top:8px;width:26px;height:26px;border:1px solid #ffffff22;border-radius:50%;background:#ffffff0b;color:#fff;font-size:17px;line-height:1;cursor:pointer;transition:transform .18s,background .18s}
+.scan-reassurance button:hover{transform:rotate(90deg);background:#ffffff20}
+@keyframes scan-note-in{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.scan-reassurance{animation:none}.scan-reassurance button{transition:none}}
 .art{position:absolute;left:16px;bottom:16px;z-index:6;max-width:calc(100% - 190px);display:none;pointer-events:none}
 .art small{display:inline-block;padding:3px 8px;border-radius:6px;background:#f9c4e0;color:#7a0b44;font:800 9px Manrope;letter-spacing:.1em;text-transform:uppercase}
 .art h4{margin:6px 0 0;font-size:15px;letter-spacing:-.02em;text-shadow:0 2px 10px #000}
@@ -212,6 +220,7 @@
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(240,43,145,.6)}50%{box-shadow:0 0 0 9px rgba(240,43,145,0)}}
 .cap-only{display:none!important}
 .sim.is-captured .cap-only{display:inline-flex!important}
+.sim.is-polishing .cap-only{display:inline-flex!important}
 .swatches{display:flex;gap:6px;padding:5px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
 .sw{width:24px;height:24px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:transform .15s}
 .sw:hover{transform:scale(1.1)}
@@ -237,7 +246,8 @@
 .fl select{padding:10px 12px}
 .fl input[type=color]{height:42px;padding:4px}
 .cust-prev{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;border:1px solid #333;background:#161514}
-.cust-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cust-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:grab;touch-action:none}
+.cust-prev img:active{cursor:grabbing}
 .cust-prev .tag{position:absolute;padding:4px 8px;border-radius:5px;background:rgba(0,0,0,.62);font-size:10px;font-weight:800;color:#fff}
 .cust-prev .dv{position:absolute;right:12px;top:32px;bottom:32px;border-left:1px dashed rgba(255,255,255,.7)}
 .cust-prev .dh{position:absolute;left:40px;right:40px;bottom:20px;border-top:1px dashed rgba(255,255,255,.7)}
@@ -276,6 +286,9 @@
 .gal-card:hover .del,.gal-card .del:focus{opacity:1}
 .gal-card span{display:block;margin-top:8px;font:500 10px 'DM Mono',monospace;color:#8f8f96;text-transform:uppercase}
 .gal-card h4{margin:2px 0 0;font-size:14px}
+.gal-card .gal-resume{width:100%;margin-top:10px;padding:9px 10px;border:1px solid rgba(240,43,145,.42);border-radius:10px;background:linear-gradient(100deg,rgba(240,43,145,.2),rgba(155,92,255,.16));color:#fff;font:700 11px Manrope,sans-serif;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.gal-card .gal-resume:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(240,43,145,.8);background:linear-gradient(100deg,rgba(240,43,145,.34),rgba(155,92,255,.28))}
+.gal-card .gal-resume:disabled{opacity:.5;cursor:default}
 .gal-f{padding:14px 16px;border-top:1px solid var(--line)}
 .gal-f .btn-clear{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.1);color:#fca5a5;font:700 12px Manrope,sans-serif;cursor:pointer}
 .gal-f .btn-clear.sure{background:var(--pink);border-color:var(--pink);color:#fff}
@@ -372,10 +385,118 @@
 .mode.on{border-color:var(--c);background:linear-gradient(110deg,rgba(var(--c-rgb),.3),rgba(var(--c-rgb),.08));box-shadow:0 0 0 3px rgba(var(--c-rgb),.22)}
 .mode.on .mi{background:var(--c)}
 .mode.on b:after{content:"ACTIVO";margin-left:8px;padding:2px 7px;border-radius:99px;background:var(--c);color:#07131a;font:800 9px Manrope,sans-serif;letter-spacing:.1em;vertical-align:middle}
-.redo{position:absolute;right:14px;top:14px;z-index:9;display:none;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--mc);background:rgba(0,0,0,.72);backdrop-filter:blur(8px);color:#fff;font:800 12px Manrope,sans-serif;cursor:pointer;transition:.2s}
-.redo:hover{background:var(--mc);color:#07131a;transform:translateY(-1px)}
-.sim.is-captured .redo,.sim.is-polishing .redo{display:inline-flex}
-@media(max-width:480px){.redo{padding:8px 11px;font-size:11px}}
+</style>
+<style>
+/* Navegación del taller: una acción principal y herramientas secundarias */
+.sim-tools{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px 22px}
+.sim-action-nav{display:none}
+.sim-sculpt-tools{display:none}
+.sim.is-captured .sim-action-nav,.sim.is-polishing .sim-action-nav{display:grid;grid-template-columns:minmax(260px,1fr) auto;align-items:center;gap:12px;order:1}
+.sim.is-captured #btn-buy,.sim.is-polishing #btn-buy{display:none!important}
+.sim-materials{order:2}
+.sim-sculpt-tools{order:3}
+.sim.is-polishing .sim-sculpt-tools{display:flex}
+.alchemy-cta{min-height:62px;display:flex;align-items:center;gap:12px;padding:10px 18px;border:1px solid rgba(255,255,255,.42);border-radius:17px;background:linear-gradient(105deg,#f02b91,#9b5cff 78%,#7342d3);color:#fff;text-align:left;font:800 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 9px 26px rgba(240,43,145,.22);transition:transform .2s,box-shadow .2s,border-color .2s}
+.alchemy-cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(240,43,145,.34);border-color:#fff}
+.cta-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:#ffffff24;font-size:20px}
+.cta-copy{display:grid;gap:3px}.cta-copy b{font-size:14px}.cta-copy small{font-size:11px;font-weight:600;color:#ffe4f3}
+.cta-arrow{margin-left:auto;font-size:21px}
+.utility-actions{justify-content:flex-end;gap:7px}
+.utility-actions .chip{min-height:40px;font-size:11px;background:#ffffff0a}
+.utility-actions #btn-reset{border-color:rgba(255,255,255,.22);color:#c8c3ce}
+.sim.is-captured .sim-tools{background:linear-gradient(180deg,#111014,#0b0b0d)}
+.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;flex-wrap:wrap}
+.preview-picks,.preview-tools{display:flex;align-items:center;gap:6px}
+.preview-pick,.preview-tools button{min-height:34px;padding:7px 10px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff08;color:#d8d3df;font:700 11px Manrope,sans-serif;cursor:pointer;transition:.18s}
+.preview-pick:hover,.preview-tools button:hover{border-color:#ff75ba;background:#ffffff12;color:#fff}
+.preview-pick.on{border-color:#f02b91;background:rgba(240,43,145,.2);color:#fff;box-shadow:0 0 0 2px rgba(240,43,145,.12)}
+.preview-tools button{min-width:36px;text-align:center;font-size:13px}
+.preview-tools button.locked{border-color:#4fd1ff;background:rgba(79,209,255,.16);color:#b9f0ff}
+.preview-edit-status{min-height:17px;margin:0 0 7px;color:#aaa6b0;font-size:11px}
+.custom-lead{margin:-6px 0 16px;color:#a9a4af;font-size:12px;line-height:1.55}
+.custom-footnote{padding-top:0;font-size:11px;color:#8f8b95;line-height:1.55}
+.surface-color{transition:opacity .2s}
+.sim.is-started .sim-start-panel{display:none!important}
+.sim:not(.is-started) .modes,.sim:not(.is-started) .flow,.sim:not(.is-started) .sim-panels,.sim:not(.is-started) .sim-tools,.sim:not(.is-started) .sim-note{display:none!important}
+.sim-start-panel{display:grid;grid-template-columns:minmax(220px,1fr) minmax(360px,1.4fr) auto;align-items:center;gap:20px;padding:25px 28px;background:radial-gradient(ellipse at 20% 0,rgba(60,200,255,.12),transparent 60%),linear-gradient(115deg,#151419,#0d0d10);border-bottom:1px solid var(--line)}
+.start-copy .start-kicker{margin:0 0 8px;color:#9de6ff;font:500 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.start-copy h2{margin:0 0 7px;font-size:clamp(20px,2.2vw,27px);letter-spacing:-.04em;line-height:1.08}
+.start-copy>p:last-child{max-width:360px;margin:0;color:#aaa6b0;font-size:12px;line-height:1.5}
+.start-mounts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.start-mount{position:relative;display:flex;align-items:center;gap:10px;min-height:76px;padding:12px 28px 12px 12px;border:1px solid #ffffff1f;border-radius:14px;background:#ffffff06;color:#fff;text-align:left;cursor:pointer;transition:.18s}
+.start-mount:hover{border-color:#ffffff55;background:#ffffff0d}
+.start-mount.on{border-color:#3cc8ff;background:rgba(60,200,255,.12);box-shadow:0 0 0 2px rgba(60,200,255,.12)}
+.mount-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:#ffffff12;color:#a9eaff;font-size:21px}
+.start-mount b,.start-mount small{display:block}.start-mount b{font-size:12px}.start-mount small{margin-top:4px;color:#aaa6b0;font-size:10px;line-height:1.35}
+.start-mount i{position:absolute;top:9px;right:10px;display:none;color:#73ddff;font-style:normal}.start-mount.on i{display:block}
+.start-cta{display:flex;align-items:center;gap:20px;min-height:52px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(100deg,#f02b91,#9b5cff);color:#fff;font:800 13px Manrope,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 10px 24px rgba(240,43,145,.2);transition:.2s}
+.start-cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(240,43,145,.34)}
+.start-cta b{font-size:20px}
+@media(max-width:900px){.sim-start-panel{grid-template-columns:1fr;gap:16px;padding:22px}.start-copy>p:last-child{max-width:600px}.start-cta{justify-content:space-between}}
+@media(max-width:600px){.sim-start-panel{padding:18px 14px}.start-mounts{grid-template-columns:1fr}.start-mount{min-height:65px}.start-cta{width:100%}}
+.cust-prev[data-selected="hand"]{outline:1px solid rgba(240,43,145,.72);outline-offset:2px}
+.cust-prev[data-selected="support"]{outline:1px solid rgba(79,209,255,.72);outline-offset:2px}
+.cust-prev{cursor:grab;touch-action:none}
+.cust-prev:active{cursor:grabbing}
+.cust-prev img,.cust-prev .tag,.cust-prev .dv,.cust-prev .dh{pointer-events:none}
+@media(max-width:700px){.sim.is-captured .sim-action-nav,.sim.is-polishing .sim-action-nav{grid-template-columns:1fr}.utility-actions{justify-content:flex-start}.alchemy-cta{min-height:58px}}
+@media(max-width:480px){.sim-tools{padding:12px 14px}.utility-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.utility-actions .chip{justify-content:center;padding:9px 6px;font-size:10px;white-space:nowrap}.cta-copy b{font-size:13px}.cta-copy small{font-size:10px}.preview-toolbar{align-items:stretch}.preview-picks{flex:1}.preview-pick{flex:1;padding:7px 5px;font-size:10px}.preview-tools button{padding:7px 8px}}
+</style>
+<style>
+/* Estudio de montaje: prioriza el ancho del viewport y mantiene la composición a la vista */
+.m-card.w5{width:min(calc(100vw - 28px),1480px);max-width:none;max-height:92vh;max-height:calc(100dvh - 28px)}
+.m-card.w5 .m-head{padding-top:13px;padding-bottom:13px}
+.m-card.w5 .cust{grid-template-columns:minmax(340px,.78fr) minmax(500px,1.22fr);gap:20px}
+.m-card.w5 .cust>section:first-child .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m-card.w5 .cust{padding:16px 22px}
+.m-card.w5 .custom-lead{margin-bottom:12px}
+.m-card.w5 .cust-prev{height:min(42vh,390px);aspect-ratio:auto}
+.m-card.w5 .cust-prev img{object-fit:contain}
+.m-card.w5 .info2{gap:8px;margin-top:9px}
+.m-card.w5 .info2>div{padding:9px 11px}
+.m-card.w5 .custom-footnote{padding:7px 22px 10px}
+.m-card.w5 .m-foot{position:sticky;bottom:0;z-index:3;padding:12px 22px;background:#101012}
+.m-card.w5 .emergence-control{grid-column:1/-1;padding:10px 12px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff05;font-size:12px}
+.emergence-help{display:block;margin:4px 0 8px;color:#96919d;font-size:10px;line-height:1.4}
+.emergence-control input[type="range"]{display:block;width:100%;height:18px;margin:5px 0 2px;accent-color:#f02b91;cursor:ew-resize}
+.emergence-control output{display:block;color:#ff9dcd;font-size:10px;font-weight:800}
+.emergence-range{display:flex;justify-content:space-between;margin-top:4px;color:#76717c;font-size:9px}
+.m-card.w5{animation:studio-in .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes studio-in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.m-card.w5 .cust>section:first-child .grid .fl:not(.emergence-control){padding:9px 10px;border:1px solid #ffffff12;border-radius:12px;background:linear-gradient(145deg,#ffffff07,#ffffff02);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.m-card.w5 .cust>section:first-child .grid .fl:not(.emergence-control):hover{transform:translateY(-1px);border-color:#ffffff32;background:#ffffff0a}
+.m-card.w5 .cust>section:first-child .grid .fl:focus-within{border-color:rgba(240,43,145,.7);box-shadow:0 0 0 3px rgba(240,43,145,.12)}
+.m-card.w5 .fl select,.m-card.w5 .fl input[type=color]{border-color:#ffffff20;background:linear-gradient(180deg,#222127,#17161b);transition:border-color .2s,box-shadow .2s,background .2s}
+.m-card.w5 .fl select:hover,.m-card.w5 .fl input[type=color]:hover{border-color:#ffffff48;background:#25232a}
+.m-card.w5 .fl select:focus-visible,.m-card.w5 .fl input[type=color]:focus-visible{outline:0;border-color:#f02b91;box-shadow:0 0 0 3px rgba(240,43,145,.2)}
+.m-card.w5 .fl input[type=color]{cursor:pointer}
+.m-card.w5 .fl input[type=color]::-webkit-color-swatch-wrapper{padding:3px}
+.m-card.w5 .fl input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.m-card.w5 .emergence-control input[type=range]{height:22px;margin:7px 0 3px;accent-color:#f02b91;filter:drop-shadow(0 0 5px rgba(240,43,145,.2));transition:filter .2s}
+.m-card.w5 .emergence-control input[type=range]:hover,.m-card.w5 .emergence-control input[type=range]:focus-visible{filter:drop-shadow(0 0 8px rgba(240,43,145,.48))}
+.m-card.w5 .emergence-control output{transition:color .2s,transform .2s}
+.m-card.w5 .emergence-control:focus-within output{color:#ffc0df;transform:translateX(2px)}
+.m-card.w5 .cust-prev{transition:border-color .2s,box-shadow .2s}
+.m-card.w5 .cust-prev[data-selected="background"]{outline:1px solid rgba(121,231,181,.78);outline-offset:2px}
+.m-card.w5 .preview-pick,.m-card.w5 .preview-tools button{transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.m-card.w5 .preview-pick:active,.m-card.w5 .preview-tools button:active{transform:scale(.96)}
+.m-card.w5 .preview-pick.on{box-shadow:0 0 0 2px rgba(240,43,145,.14),0 5px 18px rgba(240,43,145,.12)}
+.m-card.w5 .info2>div{transition:transform .2s,border-color .2s,background .2s}
+.m-card.w5 .info2>div:hover{transform:translateY(-2px);border-color:#ffffff35;background:#101014}
+.m-card.w5 .m-foot .btn-g,.m-card.w5 .m-foot .btn-t{transition:transform .18s,box-shadow .18s,filter .18s}
+.m-card.w5 .m-foot .btn-g:hover,.m-card.w5 .m-foot .btn-t:hover{transform:translateY(-1px);filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){.m-card.w5,.m-card.w5 *{animation:none!important;transition:none!important}}
+@media(max-width:980px){
+  .m-card.w5 .cust{grid-template-columns:1fr}
+  .m-card.w5 .cust-prev{height:min(36vh,320px)}
+}
+@media(max-width:560px){
+  .m-card.w5{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:15px}
+  .m-card.w5 .cust{padding:12px 14px;gap:16px}
+  .m-card.w5 .cust>section:first-child .grid{grid-template-columns:1fr 1fr;gap:8px}
+  .m-card.w5 .m-head{padding:12px 15px}
+  .m-card.w5 .m-foot{padding:10px 15px}
+}
 </style>
 </head>
 <body>
@@ -387,6 +508,14 @@
 
       <div class="sim" id="sim-window">
         <div class="sim-bar"><span class="tri">▲</span><span>ClayHand 3D · Simulador</span><span id="mode-badge" class="mode-badge">🔷 Modo facetado</span><span class="sp"></span><span id="sim-bar-state">Listo para capturar</span></div>
+        <section class="sim-start-panel" id="sim-start-panel" aria-labelledby="sim-start-title">
+          <div class="start-copy"><p class="start-kicker">Antes de empezar · 01</p><h2 id="sim-start-title">¿Dónde querés presentar tu gesto?</h2><p>Elegí el montaje inicial. Vas a poder ajustar color, escala y posición al terminar la captura.</p></div>
+          <div class="start-mounts" role="group" aria-label="Elegí el montaje de la obra">
+            <button type="button" class="start-mount on" data-start-surface="pedestal" aria-pressed="true"><span class="mount-icon">◈</span><span><b>Pedestal escultórico</b><small>Una pieza exenta, con volumen y presencia propia.</small></span><i>✓</i></button>
+            <button type="button" class="start-mount" data-start-surface="bastidor" aria-pressed="false"><span class="mount-icon">▣</span><span><b>Cuadro en la pared</b><small>Un bastidor mural con la mano emergiendo del plano.</small></span><i>✓</i></button>
+          </div>
+          <button type="button" class="start-cta" id="btn-begin-studio"><span>Comenzar obra</span><b>→</b></button>
+        </section>
         <div class="modes" role="tablist" aria-label="Elegí el modo del simulador">
           <span class="modes-label">Elegí cómo crear tu mano</span>
           <button class="mode on" role="tab" aria-selected="true" data-mode="facet" type="button"><span class="mi">🔷</span><span><b>Modo facetado</b><small>Tu mano se esculpe al instante, en piezas facetadas.</small></span></button>
@@ -409,6 +538,7 @@
               <video id="video" autoplay playsinline muted></video>
               <canvas id="skeleton" class="sk"></canvas>
               <div class="guide"><div><span>Mostrá tu mano abierta para escanearla</span></div></div>
+              <aside id="scan-reassurance" class="scan-reassurance" role="note" aria-label="Podés editar tu escaneo después" hidden><button type="button" id="btn-dismiss-scan-note" aria-label="Cerrar aviso">×</button><b>Tu gesto no tiene que quedar perfecto</b><p>Después vas a poder editar el escaneo y personalizar la obra.</p></aside>
               <div id="scanner-effect" class="scan hidden"></div>
               <div class="stat"><i id="camera-dot" class="warn"></i><span id="camera-status">Cámara apagada</span></div>
               <button id="btn-switch-camera" class="cam-sw" title="Cambiar cámara" aria-label="Cambiar cámara">⟲</button>
@@ -429,17 +559,16 @@
             <div class="sim-screen" id="canvas-3d-container">
               <div id="state-initial" class="ov ov-dark ov-init"><div class="ic">🏺</div><h3>Tu mano va a volverse arcilla</h3><p>Escaneá una mano: acá aparece como un cacho de arcilla sin forma. Con la otra mano lo vas puliendo y, de a poco, vuelve a ser tu mano.</p></div>
               <div id="state-loading" class="ov ov-load hidden"><div class="spin"></div><h4 id="loading-title" style="margin:0 0 4px;font-size:17px">Amasando la forma...</h4><p id="loading-description">Integrando el gesto en una masa de arcilla suave.</p><div class="bar"><i id="sculpt-progress"></i></div></div>
-              <div id="interactive-hint" class="hint">Arrastrá para rotar tu escultura</div>
-              <div id="polish-meter" class="pm"><span id="pm-text">Pulido 0%</span><small style="display:block;margin-top:4px;font-weight:500;color:#aaaab1">☝ pulir · 🤏 estirar · ✊ quitar</small><small style="display:block;margin-top:2px;font-weight:500;color:#8f8f96">Podés comprar en cualquier momento</small><div class="bar"><i id="pm-bar"></i></div></div>
+              <div id="interactive-hint" class="hint">Arrastrá para orbitar en horizontal y vertical · rueda para acercar</div>
+              <div id="polish-meter" class="pm"><span id="pm-text">Pulido 0%</span><small style="display:block;margin-top:4px;font-weight:500;color:#aaaab1">☝ pulir · 🤏 estirar · ✊ quitar</small><small style="display:block;margin-top:2px;font-weight:500;color:#8f8f96">Podés personalizar cuando quieras</small><div class="bar"><i id="pm-bar"></i></div></div>
               <div class="art"><small>Modelo digital · vista previa</small><h4 id="artwork-title">"Masa orgánica"</h4></div>
-              <button id="btn-redo" class="redo" type="button" title="Descartar esta escultura y volver a empezar en este modo">↺ Rehacer captura</button>
               <button id="btn-buy" class="sbtn is-off" type="button" aria-disabled="true">Comprar</button>
             </div>
           </div>
         </div>
 
         <div class="sim-tools">
-          <div class="tg">
+          <div class="tg sim-materials">
             <div class="swatches" aria-label="Material de arcilla">
               <button id="clay-terracotta" class="sw on" style="background:#b06c4d" title="Terracota" aria-label="Terracota"></button>
               <button id="clay-gray" class="sw" style="background:#8c8275" title="Gres gris" aria-label="Gres gris"></button>
@@ -447,16 +576,20 @@
             </div>
             <button id="btn-gallery-toggle" class="chip" type="button">🖼 Mi galería</button>
           </div>
-          <div class="tg">
+          <div class="sim-action-nav" aria-label="Acciones de la escultura">
+            <button id="btn-alchemy-cta" class="alchemy-cta cap-only" type="button"><span class="cta-icon">✨</span><span class="cta-copy"><b>Personalizar con alquimia</b><small>Elegí color, medidas y soporte</small></span><span class="cta-arrow">→</span></button>
+            <div class="tg utility-actions">
+              <button id="btn-save-gallery" class="chip cap-only" type="button">🔒 Guardar</button>
+              <button id="btn-download" class="chip cap-only" type="button" title="Descargar captura 3D">⬇ Descargar</button>
+              <button id="btn-reset" class="chip cap-only" type="button">↻ Rehacer captura</button>
+            </div>
+          </div>
+          <div class="tg sim-sculpt-tools">
             <button id="btn-tool-polish" class="chip mouse-only on" type="button">☝ Pulir</button>
             <button id="btn-tool-stretch" class="chip mouse-only" type="button">🤏 Estirar</button>
             <button id="btn-tool-carve" class="chip mouse-only" type="button">✊ Quitar</button>
             <button id="btn-mouse" class="chip polish-only" type="button" title="Pulir con el mouse en lugar de la cámara">🖱 Pulir con mouse</button>
             <button id="btn-finish" class="chip polish-only" type="button">✨ Dar forma final</button>
-            <button id="btn-alchemy-cta" class="chip alq cap-only" type="button">✨ Personalizar con alquimia</button>
-            <button id="btn-save-gallery" class="chip cap-only" type="button">🔒 Guardar escultura</button>
-            <button id="btn-download" class="chip cap-only" type="button" title="Descargar captura 3D">⬇ Descargar</button>
-            <button id="btn-reset" class="chip cap-only" type="button">↻ Nueva escultura</button>
           </div>
         </div>
         <p class="sim-note">La cámara lee la pose de tu mano y la convierte en una masa de arcilla; con la otra mano la pulís (☝ índice), la estirás (🤏 pellizco) o le sacás material (✊ puño) hasta que vuelve a ser mano. El modelo digital es una vista previa: al confirmar el encargo lo usamos como base para tu escultura en arcilla.</p>
@@ -560,20 +693,41 @@
   <!-- Simulador: personalización -->
   <div id="modal-customization" class="m hidden" role="dialog" aria-modal="true" aria-labelledby="customization-title">
     <div class="m-card w5">
-      <div class="m-head"><div><p class="k">Paso 1 de 2</p><h3 id="customization-title">Personalizá tu obra</h3></div><button id="btn-customization-close" class="m-x" aria-label="Cerrar">×</button></div>
+      <div class="m-head"><div><p class="k">ESTUDIO DE MONTAJE · 01 / 02</p><h3 id="customization-title">Definí escala, soporte y cromía</h3></div><button id="btn-customization-close" class="m-x" aria-label="Cerrar">×</button></div>
       <div class="m-body cust">
-        <section><p class="mini">Definí el acabado</p>
+        <section><p class="mini">Parámetros de la obra</p><p class="custom-lead">Ajustá la relación entre gesto, campo y soporte. Cada decisión se refleja en el estudio de montaje.</p>
           <div class="grid">
-            <label class="fl">Medidas<select id="custom-size"><option value="30 x 40 cm">30 x 40 cm</option><option value="50 x 70 cm" selected>50 x 70 cm</option><option value="70 x 100 cm">70 x 100 cm</option></select></label>
-            <label class="fl">Superficie<select id="custom-surface"><option value="pedestal">Pedestal</option><option value="bastidor">Bastidor sobre pared</option></select></label>
-            <label class="fl">Color de la mano<input id="custom-hand-color" type="color" value="#b06c4d"></label>
-            <label class="fl">Color de fondo<input id="custom-background-color" type="color" value="#ded6ca"></label>
-            <label class="fl">Terminación del fondo<select id="custom-pattern"><option value="solid">Liso</option><option value="spots">Manchas mezcladas</option><option value="stripes">Rayas</option><option value="geometric">Geométrico</option></select></label>
-            <label class="fl">Color de manchas / diseño<input id="custom-accent-color" type="color" value="#e4007c"></label>
+            <label class="fl">Formato<select id="custom-size"><option value="30 x 40 cm">30 × 40 cm</option><option value="50 x 70 cm" selected>50 × 70 cm</option><option value="70 x 100 cm">70 × 100 cm</option></select></label>
+            <label class="fl">Montaje<select id="custom-surface"><option value="pedestal">Pedestal escultórico</option><option value="bastidor">Bastidor mural</option></select></label>
+            <label class="fl">Tono de la mano<input id="custom-hand-color" type="color" value="#b06c4d"></label>
+            <label class="fl surface-color" data-surface-only="pedestal">Color del pedestal<input id="custom-pedestal-color" type="color" value="#3d271d"></label>
+            <label class="fl surface-color hidden" data-surface-only="bastidor">Color de la moldura<input id="custom-frame-color" type="color" value="#9a5b35"></label>
+            <label class="fl">Color del campo<input id="custom-background-color" type="color" value="#ded6ca"></label>
+            <label class="fl">Tratamiento del campo<select id="custom-pattern"><option value="solid">Liso</option><option value="spots">Manchas</option><option value="stripes">Franjas</option><option value="geometric">Geometría</option></select></label>
+            <label class="fl">Color de acento<input id="custom-accent-color" type="color" value="#e4007c"></label>
+            <label class="fl emergence-control">Límite de salida del brazo
+              <span class="emergence-help">Ajustá el plano de corte para definir cuánto emerge la mano del soporte.</span>
+              <input id="custom-emergence-depth" type="range" min="-18" max="18" step="1" value="0">
+              <output id="emergence-depth-output" for="custom-emergence-depth">A ras del soporte</output>
+              <span class="emergence-range"><span>Más brazo visible</span><span>Más recorte</span></span>
+            </label>
           </div>
         </section>
         <section style="min-width:0">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px"><div><p class="mini" style="margin:0">Croquis 360° en transformación</p><p class="ch-muted" style="margin:4px 0 0;font-size:12px">Previsualización del gesto que acabás de capturar.</p></div><span id="preview-surface-label" class="chip" style="cursor:default;font-size:10px;padding:5px 10px">Pedestal</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px"><div><p class="mini" style="margin:0">Estudio de montaje · 360°</p><p class="ch-muted" style="margin:4px 0 0;font-size:12px">Seleccioná mano, soporte o pared de luz. En Vista 360°, arrastrá y usá la rueda.</p></div><span id="preview-surface-label" class="chip" style="cursor:default;font-size:10px;padding:5px 10px">Pedestal</span></div>
+          <div class="preview-toolbar">
+            <div class="preview-picks" role="group" aria-label="Elegí qué editar">
+              <button type="button" class="preview-pick on" data-preview-object="hand">✋ Mano</button>
+              <button type="button" class="preview-pick" data-preview-object="support" id="preview-support-pick">⏣ Pedestal</button>
+              <button type="button" class="preview-pick" data-preview-object="background">✦ Pared de luz</button>
+              <button type="button" class="preview-pick" data-preview-object="view">◉ Vista 360°</button>
+            </div>
+            <div class="preview-tools">
+              <button id="btn-preview-transform" type="button" title="Cambiar entre mover y girar el soporte">↻ Girar</button>
+              <button id="btn-preview-lock" type="button" title="Fijar o liberar la posición">🔓 Libre</button>
+            </div>
+          </div>
+          <p class="preview-edit-status" id="preview-edit-status">Mano seleccionada · arrastrá para ubicarla</p>
           <div class="cust-prev">
             <img id="customization-preview" alt="Previsualización del croquis 360 grados personalizado">
             <div class="tag" style="left:12px;top:12px">VISTA 360°</div>
@@ -585,10 +739,10 @@
           <div class="info2"><div><span>Escala elegida</span><strong id="preview-size-label">50 x 70 cm</strong></div><div><span>Montaje</span><strong id="preview-mount-label">Pedestal escultórico</strong></div></div>
         </section>
       </div>
-      <div class="m-body" style="padding-top:0;font-size:12px;color:#8f8f96">Cada ajuste se aplica al croquis 360° antes de confirmar la obra.</div>
+      <div class="m-body custom-footnote">La imagen funciona como referencia de composición. La pieza se realizará artesanalmente y puede presentar variaciones de materia y acabado.</div>
       <div class="m-foot">
         <button id="btn-customization-cancel" class="btn-t" type="button">Volver al taller</button>
-        <button id="btn-customization-confirm" class="btn-g" type="button">Confirmar obra y continuar →</button>
+        <button id="btn-customization-confirm" class="btn-g" type="button">Aplicar decisiones y revisar encargo →</button>
       </div>
     </div>
   </div>
@@ -663,6 +817,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
   <script src="auth.js"></script>
   <script>
 
@@ -670,21 +825,28 @@
 const $=id=>document.getElementById(id);
 const video=$('video'),scannerEffect=$('scanner-effect'),cameraError=$('camera-error'),cameraErrorMessage=cameraError.querySelector('p'),cameraDot=$('camera-dot'),cameraStatusText=$('camera-status'),canvas3DContainer=$('canvas-3d-container');
 const btnCapture=$('btn-capture'),btnReset=$('btn-reset'),btnSwitchCamera=$('btn-switch-camera'),btnRetryCamera=$('btn-retry-camera');
+const scanReassurance=$('scan-reassurance');
+function showScanReassurance(){if(scanReassurance)scanReassurance.hidden=false}
+function hideScanReassurance(){if(scanReassurance)scanReassurance.hidden=true}
+$('btn-dismiss-scan-note').addEventListener('click',hideScanReassurance);
 const stateInitial=$('state-initial'),stateLoading=$('state-loading'),interactiveHint=$('interactive-hint');
 const sim=$('sim-window'),camScreen=$('cam-screen'),skeleton=$('skeleton'),skCtx=skeleton.getContext('2d'),camStart=$('cam-start'),btnStartCamera=$('btn-start-camera'),btnBuy=$('btn-buy'),simBarState=$('sim-bar-state');
+const btnBeginStudio=$('btn-begin-studio'),startMountChoices=[...document.querySelectorAll('[data-start-surface]')];
 const loadingTitle=$('loading-title'),loadingDescription=$('loading-description'),sculptProgress=$('sculpt-progress'),artworkTitle=$('artwork-title');
 const clayTerracotta=$('clay-terracotta'),clayGray=$('clay-gray'),clayWhite=$('clay-white');
 const btnGalleryToggle=$('btn-gallery-toggle'),btnGalleryClose=$('btn-gallery-close'),gallerySidebar=$('gallery-sidebar'),galleryOverlay=$('gallery-overlay'),galleryList=$('gallery-list'),galleryEmpty=$('gallery-empty'),btnClearGallery=$('btn-clear-gallery'),clearGalleryText=$('clear-gallery-text');
 const btnSaveGallery=$('btn-save-gallery'),btnDownload=$('btn-download');
 const btnAlchemyCTA=$('btn-alchemy-cta'),modalAlchemy=$('modal-alchemy'),btnModalClose=$('btn-modal-close'),btnModalCancel=$('btn-modal-cancel'),btnCheckout=$('btn-checkout'),btnWhatsAppOrder=$('btn-whatsapp-order'),btnDownloadOptional=$('btn-download-optional'),modalArtworkTitle=$('modal-artwork-title');
 const modalCustomization=$('modal-customization'),btnCustomizationClose=$('btn-customization-close'),btnCustomizationCancel=$('btn-customization-cancel'),btnCustomizationConfirm=$('btn-customization-confirm');
-const customizationInputs=['custom-size','custom-surface','custom-hand-color','custom-background-color','custom-pattern','custom-accent-color'].map($);
+const customizationInputs=['custom-size','custom-surface','custom-hand-color','custom-pedestal-color','custom-frame-color','custom-background-color','custom-pattern','custom-accent-color','custom-emergence-depth'].map($);
 const customizationPreview=$('customization-preview'),previewSurfaceLabel=$('preview-surface-label'),previewSizeLabel=$('preview-size-label'),previewMountLabel=$('preview-mount-label'),previewWidthLabel=$('preview-width-label'),previewHeightLabel=$('preview-height-label');
+const previewEditStatus=$('preview-edit-status'),previewLockButton=$('btn-preview-lock'),previewTransformButton=$('btn-preview-transform'),previewSupportPick=$('preview-support-pick'),previewToolbar=$('customization-preview').closest('.cust-prev');
+let handPlacementOffset={x:0,y:0};
 
 // --- Estado ---
 let stream=null,cameraStartQueue=Promise.resolve(),cameraFrameRequestId=null,cameraSessionId=0,lastCameraDeviceId=null,useFacingMode="user";
 let isCaptured=false,customized=false,currentClayColor=0xb06c4d,galleryItems=[],clearGalleryClickCount=0,artworkCustomization={};
-let scene,camera3D,renderer,controls,handMeshGroup,handSurface,pedestal,wallBackdrop,wallCanvasFrame,canvasPanel;
+let scene,camera3D,renderer,controls,handMeshGroup,handSurface,pedestal,wallBackdrop,wallCanvasFrame,canvasPanel,wallArtworkGroup,pedestalArtworkGroup,frameMaterial,emergenceClipPlane;
 let handKeyLight,handFillLight,handRimLight;
 let jointSpheres=[],boneCylinders=[],forearmCylinder,isRotatingPedestal=true,mode='facet',busy=false;
 
@@ -713,13 +875,17 @@ function drawSkeleton(input){
 function init3DStudio(){
   const width=canvas3DContainer.clientWidth||500,height=canvas3DContainer.clientHeight||450;
   scene=new THREE.Scene();scene.background=new THREE.Color(0x161514);scene.fog=new THREE.Fog(0x161514,250,500);
+  wallArtworkGroup=new THREE.Group();scene.add(wallArtworkGroup);
+  pedestalArtworkGroup=new THREE.Group();scene.add(pedestalArtworkGroup);
   camera3D=new THREE.PerspectiveCamera(45,width/height,1,1000);camera3D.position.set(0,40,320);
   renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
   renderer.setSize(width,height);renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.localClippingEnabled=true;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   canvas3DContainer.insertBefore(renderer.domElement,canvas3DContainer.firstChild);
   controls=new THREE.OrbitControls(camera3D,renderer.domElement);
-  controls.enableDamping=true;controls.dampingFactor=0.05;controls.maxPolarAngle=Math.PI/2+0.1;controls.minDistance=150;controls.maxDistance=500;
+  controls.enableDamping=true;controls.dampingFactor=0.12;controls.rotateSpeed=1.8;controls.zoomSpeed=1.25;
+  controls.minPolarAngle=0.12;controls.maxPolarAngle=Math.PI-0.12;controls.minDistance=150;controls.maxDistance=500;
 
   const key=new THREE.DirectionalLight(0xffebd6,1.9);key.position.set(-150,220,150);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.001;scene.add(key);
   const fill=new THREE.DirectionalLight(0xdbeafe,0.35);fill.position.set(150,50,100);scene.add(fill);
@@ -733,17 +899,18 @@ function init3DStudio(){
   wallCanvasFrame=new THREE.Group();
   canvasPanel=new THREE.Mesh(new THREE.BoxGeometry(220,290,8),new THREE.MeshStandardMaterial({color:0xf1e2cf,roughness:0.88,metalness:0.02}));
   canvasPanel.position.z=-113;canvasPanel.receiveShadow=true;wallCanvasFrame.add(canvasPanel);
-  const frameMat=new THREE.MeshStandardMaterial({color:0x9a5b35,roughness:0.62,metalness:0.03});
-  const addFrame=(w,h,x,y)=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,16),frameMat);p.position.set(x,y,-106);p.castShadow=true;p.receiveShadow=true;wallCanvasFrame.add(p)};
+  frameMaterial=new THREE.MeshStandardMaterial({color:0x9a5b35,roughness:0.62,metalness:0.03});
+  const addFrame=(w,h,x,y)=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,16),frameMaterial);p.position.set(x,y,-106);p.castShadow=true;p.receiveShadow=true;wallCanvasFrame.add(p)};
   addFrame(242,14,0,152);addFrame(242,14,0,-152);addFrame(14,304,-114,0);addFrame(14,304,114,0);
-  wallCanvasFrame.position.y=12;wallCanvasFrame.visible=false;scene.add(wallCanvasFrame);
+  wallCanvasFrame.position.y=12;wallCanvasFrame.visible=false;wallArtworkGroup.add(wallCanvasFrame);
 
   pedestal=new THREE.Mesh(new THREE.CylinderGeometry(85,95,25,12),new THREE.MeshStandardMaterial({color:0x3d271d,roughness:0.75,metalness:0.1,flatShading:true}));
-  pedestal.position.y=-105;pedestal.receiveShadow=true;scene.add(pedestal);
+  pedestal.position.y=-105;pedestal.receiveShadow=true;pedestalArtworkGroup.add(pedestal);
 
-  handMeshGroup=new THREE.Group();handMeshGroup.position.y=-25;scene.add(handMeshGroup);
+  handMeshGroup=new THREE.Group();handMeshGroup.position.y=-25;pedestalArtworkGroup.add(handMeshGroup);
   buildHandPlaceholders();
   createHandLighting();
+  attachEmergenceClipping();
   animate();
   window.addEventListener('resize',onWindowResize);
   if('ResizeObserver' in window)new ResizeObserver(onWindowResize).observe(canvas3DContainer);
@@ -775,7 +942,7 @@ function buildHandPlaceholders(){
   for(let i=0;i<21;i++){const s=new THREE.Mesh(jointGeo,mat);s.castShadow=true;s.receiveShadow=true;s.visible=false;handMeshGroup.add(s);jointSpheres.push(s)}
   const boneGeo=new THREE.CylinderGeometry(1,1,1,5);
   getHandConnections().forEach(()=>{const c=new THREE.Mesh(boneGeo,mat);c.castShadow=true;c.receiveShadow=true;c.visible=false;handMeshGroup.add(c);boneCylinders.push(c)});
-  forearmCylinder=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,8),mat);
+  forearmCylinder=new THREE.Mesh(new THREE.CylinderGeometry(1,1.12,1,8),mat);
   forearmCylinder.castShadow=true;forearmCylinder.receiveShadow=true;forearmCylinder.visible=false;handMeshGroup.add(forearmCylinder);
   const palmGeo=new THREE.SphereGeometry(1,5,4);
   for(let i=0;i<8;i++){const s=new THREE.Mesh(palmGeo,mat);s.castShadow=true;s.receiveShadow=true;s.visible=false;handMeshGroup.add(s);jointSpheres.push(s)}
@@ -792,11 +959,30 @@ function buildClaySurface(){
 }
 function createHandLighting(){
   handKeyLight=new THREE.PointLight(0xffe4c2,2.2,280,1.55);
-  handKeyLight.position.set(-80,105,115);handKeyLight.castShadow=false;handMeshGroup.add(handKeyLight);
-  handFillLight=new THREE.PointLight(0xd7e5ff,1.05,250,1.8);
+  handKeyLight.intensity=3;handKeyLight.position.set(-80,105,115);handKeyLight.castShadow=false;handMeshGroup.add(handKeyLight);
+  handFillLight=new THREE.PointLight(0xd7e5ff,1.5,280,1.8);
   handFillLight.position.set(95,10,80);handMeshGroup.add(handFillLight);
-  handRimLight=new THREE.PointLight(0xffbd83,1.7,300,1.6);
+  handRimLight=new THREE.PointLight(0xffbd83,2.2,320,1.6);
   handRimLight.position.set(15,80,-105);handMeshGroup.add(handRimLight);
+}
+function attachEmergenceClipping(){
+  emergenceClipPlane=new THREE.Plane();
+  handMeshGroup.traverse(n=>{
+    if(!n.material)return;
+    const materials=Array.isArray(n.material)?n.material:[n.material];
+    materials.forEach(m=>{m.clippingPlanes=[emergenceClipPlane];m.clipShadows=true;m.needsUpdate=true});
+  });
+  updateEmergenceClip();
+}
+function updateEmergenceClip(){
+  if(!emergenceClipPlane||!scene||!wallArtworkGroup||!pedestalArtworkGroup)return;
+  const surface=artworkCustomization.surface||(wallCanvasFrame.visible?'bastidor':'pedestal');
+  const depth=Number($('custom-emergence-depth').value)||0;
+  const wall=surface==='bastidor',support=wall?wallArtworkGroup:pedestalArtworkGroup;
+  scene.updateMatrixWorld(true);
+  const point=support.localToWorld(wall?new THREE.Vector3(0,12,-109+depth):new THREE.Vector3(0,-92.5+depth,0));
+  const normal=new THREE.Vector3(0,wall?0:1,wall?1:0).transformDirection(support.matrixWorld);
+  emergenceClipPlane.setFromNormalAndCoplanarPoint(normal,point);
 }
 function getHandConnections(){return[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[0,9],[9,10],[10,11],[11,12],[0,13],[13,14],[14,15],[15,16],[0,17],[17,18],[18,19],[19,20],[5,9],[9,13],[13,17]]}
 function getJointSize(i){
@@ -823,19 +1009,46 @@ function setActiveClayButton(active){
 });
 function animate(){
   requestAnimationFrame(animate);
-  if(isRotatingPedestal&&isCaptured){handMeshGroup.rotation.y+=0.005;pedestal.rotation.y+=0.005}
+  if(isRotatingPedestal&&isCaptured){
+    if(wallCanvasFrame&&wallCanvasFrame.visible)wallArtworkGroup.rotation.y+=0.01;
+    else if(pedestal&&pedestal.visible)pedestalArtworkGroup.rotation.y+=0.01;
+    else handMeshGroup.rotation.y+=0.01;
+  }
   tickPolish();
-  controls.update();renderer.render(scene,camera3D);
+  controls.update();updateEmergenceClip();renderer.render(scene,camera3D);
 }
 
 // --- MediaPipe ---
-let handsDetector,isHandsModelLoaded=false;
+let handsDetector,poseDetector,isHandsModelLoaded=false,poseFrameCount=0;
+let latestFacetWrist=null,poseForearmDirection=null,poseForearmLength=70,poseForearmUpdatedAt=0,smoothedForearmDirection=null,smoothedForearmLength=70;
 function initMediaPipe(){
   handsDetector=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
   handsDetector.setOptions({maxNumHands:mode==='clay'?2:1,modelComplexity:1,minDetectionConfidence:0.65,minTrackingConfidence:0.65});
   handsDetector.onResults(onHandResults);
+  initPoseDetector();
   setDot('warn');
   cameraStatusText.textContent='Cargando red neuronal...';
+}
+function initPoseDetector(){
+  if(!window.Pose)return;
+  try{
+    poseDetector=new Pose({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose/${f}`});
+    poseDetector.setOptions({modelComplexity:0,smoothLandmarks:true,enableSegmentation:false,smoothSegmentation:false,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
+    poseDetector.onResults(results=>{
+      const pose=results.poseLandmarks;
+      if(!pose||!latestFacetWrist)return;
+      const candidates=[[15,13],[16,14]].map(([wrist,elbow])=>({w:pose[wrist],e:pose[elbow]}))
+        .filter(a=>a.w&&a.e&&(a.w.visibility??0)>0.3&&(a.e.visibility??0)>0.25);
+      if(!candidates.length)return;
+      const arm=candidates.sort((a,b)=>Math.hypot(a.w.x-latestFacetWrist.x,a.w.y-latestFacetWrist.y)-Math.hypot(b.w.x-latestFacetWrist.x,b.w.y-latestFacetWrist.y))[0];
+      if(Math.hypot(arm.w.x-latestFacetWrist.x,arm.w.y-latestFacetWrist.y)>.2)return;
+      const toModel=p=>new THREE.Vector3(-(p.x-.5)*175*1.35,-(p.y-.5)*175,-(p.z||0)*175*1.15);
+      const axis=toModel(arm.e).sub(toModel(arm.w)),length=axis.length();
+      if(length<18)return;
+      poseForearmLength=THREE.MathUtils.clamp(length,30,105);
+      poseForearmDirection=axis.normalize();poseForearmUpdatedAt=performance.now();
+    });
+  }catch(e){console.warn('No se pudo cargar la estimación del antebrazo:',e);poseDetector=null}
 }
 // Fases: 'scan' (mostrar mano) -> 'scanning' (leyendo) -> 'polish' (pulir con la otra mano) -> 'done'
 let phase='scan',lastScan=null,scanFrames=[],targetField=null,scratch=null,polishers=[],finishing=false,finishTicks=0,polishTick=0,iou0=0;
@@ -895,9 +1108,9 @@ function onHandResultsClay(results){
       const bx=a.reduce((s,p)=>s+p.x,0)/a.length,by=a.reduce((s,p)=>s+p.y,0)/a.length;
       const lx=-(bx-.5)*k*1.35,ly=-(by-.5)*k,cx=(.5+lx/280)*size,cy=(.5+ly/280)*size,prev=polishers[idx];
       if(g==='stretch'&&prev&&prev.g==='stretch'&&now-prev.t<300){      // arrastrar: la arcilla acompaña al pellizco
-        let dx=cx-prev.cx,dy=cy-prev.cy;const m=Math.hypot(dx,dy);
-        if(m>3){dx*=3/m;dy*=3/m}
-        if(m>.05)advectAt(cx,cy,null,dx,dy,0,4);
+        let dx=(cx-prev.cx)*2.5,dy=(cy-prev.cy)*2.5;const m=Math.hypot(dx,dy);
+        if(m>8){dx*=8/m;dy*=8/m}
+        if(m>.08)advectAt(cx,cy,null,dx,dy,0,7);
       }
       updateHandOverlay(idx,lm,GESTURE_COLORS[g]);
       return{g,lx,ly,cx,cy,t:now};
@@ -1030,7 +1243,7 @@ function finishPolish(asIs){
   isCaptured=true;isRotatingPedestal=true;
   sim.classList.remove('is-polishing');sim.classList.add('is-captured');
   interactiveHint.classList.add('show');
-  btnBuy.classList.remove('is-off');btnBuy.setAttribute('aria-disabled','false');
+  btnBuy.classList.add('hidden');syncAlchemyCTA();
   artworkTitle.textContent=generarTituloEsculturaAleatorio();
   cameraStatusText.textContent='Escultura lista';drawSkeleton(null);camScreen.classList.remove('hand-on');
   setStep(3);showToast(asIs?'Dejamos tu arcilla tal como la pulíste. Personalizala.':'¡La arcilla volvió a ser tu mano! Personalizala.','check');
@@ -1054,9 +1267,9 @@ function bindMouseSculpt(){
     const l=handMeshGroup.worldToLocal(hit.clone()),size=handSurface.size;
     const n={lx:l.x,ly:l.y,lz:l.z,cx:(.5+l.x/280)*size,cy:(.5+l.y/280)*size,cz:(.5+l.z/280)*size};
     if(mouseTool==='stretch'&&mousePoint){
-      let dx=n.cx-mousePoint.cx,dy=n.cy-mousePoint.cy,dz=n.cz-mousePoint.cz;const m=Math.hypot(dx,dy,dz);
-      if(m>3){dx*=3/m;dy*=3/m;dz*=3/m}
-      if(m>.05)advectAt(n.cx,n.cy,n.cz,dx,dy,dz,4.2);
+      let dx=(n.cx-mousePoint.cx)*2.5,dy=(n.cy-mousePoint.cy)*2.5,dz=(n.cz-mousePoint.cz)*2.5;const m=Math.hypot(dx,dy,dz);
+      if(m>8){dx*=8/m;dy*=8/m;dz*=8/m}
+      if(m>.08)advectAt(n.cx,n.cy,n.cz,dx,dy,dz,7);
     }
     mousePoint=n;
   };
@@ -1080,7 +1293,36 @@ function drawHand3D(lm){
   const fillers=[mid(pts[0],pts[5],.55),mid(pts[0],pts[9],.55),mid(pts[0],pts[13],.55),mid(pts[0],pts[17],.55),mid(pts[2],pts[5],.5),mid(pts[5],pts[17],.5),mid(pts[0],pts[2],.5),mid(pts[9],pts[17],.5)];
   fillers.forEach((f,i)=>{const s=jointSpheres[21+i],size=getJointSize(21+i);s.position.copy(f);s.scale.set(size,size,size*0.5);s.visible=true});
   getHandConnections().forEach(([a,b],i)=>{alignCylinder(boneCylinders[i],pts[a],pts[b],getBoneThickness(a,b));boneCylinders[i].visible=true});
-  alignCylinder(forearmCylinder,pts[0],new THREE.Vector3(pts[0].x,-100,pts[0].z),11);forearmCylinder.visible=true;
+  const now=performance.now(),fallback=new THREE.Vector3(0,-1,0);
+  if(!smoothedForearmDirection)smoothedForearmDirection=fallback.clone();
+  if(poseForearmDirection&&now-poseForearmUpdatedAt<900){
+    smoothedForearmDirection.lerp(poseForearmDirection,.28).normalize();
+    smoothedForearmLength+=(poseForearmLength-smoothedForearmLength)*.24;
+  }else{
+    smoothedForearmDirection.lerp(fallback,.08).normalize();
+    smoothedForearmLength+=(70-smoothedForearmLength)*.08;
+  }
+  const forearmEnd=clipForearmAtWallOpening(pts[0],pts[0].clone().addScaledVector(smoothedForearmDirection,smoothedForearmLength));
+  alignCylinder(forearmCylinder,pts[0],forearmEnd,8.5);forearmCylinder.visible=true;
+}
+function clipForearmAtWallOpening(start,end){
+  if(!wallCanvasFrame||!wallCanvasFrame.visible||artworkCustomization.surface!=='bastidor')return end;
+  scene.updateMatrixWorld(true);
+  const a=wallArtworkGroup.worldToLocal(handMeshGroup.localToWorld(start.clone()));
+  const b=wallArtworkGroup.worldToLocal(handMeshGroup.localToWorld(end.clone()));
+  const delta=b.clone().sub(a);let t=1;
+  const limit=(from,change,min,max)=>{
+    if(change<0&&from+change<min)t=Math.min(t,(min-from)/change);
+    if(change>0&&from+change>max)t=Math.min(t,(max-from)/change);
+  };
+  limit(a.x,delta.x,-106,106);
+  limit(a.y,delta.y,-133,157);
+  // El antebrazo termina al llegar al reverso del bastidor; no sobresale por detrás.
+  if(delta.z<0&&b.z< -117)t=Math.min(t,(-117-a.z)/delta.z);
+  t=THREE.MathUtils.clamp(t,0,1);
+  if(t>=1)return end;
+  const clipped=a.addScaledVector(delta,t);
+  return handMeshGroup.worldToLocal(wallArtworkGroup.localToWorld(clipped));
 }
 function hideHand3D(){jointSpheres.forEach(s=>s.visible=false);boneCylinders.forEach(b=>b.visible=false);if(forearmCylinder)forearmCylinder.visible=false}
 function alignCylinder(c,a,b,t){
@@ -1097,8 +1339,9 @@ function onHandResultsFacet(results){
   }
   if(isCaptured)return;
   if(results.multiHandLandmarks&&results.multiHandLandmarks.length>0){
+    latestFacetWrist=results.multiHandLandmarks[0][0];
     drawHand3D(results.multiHandLandmarks[0]);drawSkeleton(results.multiHandLandmarks[0]);camScreen.classList.add('hand-on');
-  }else{hideHand3D();drawSkeleton(null);camScreen.classList.remove('hand-on')}
+  }else{latestFacetWrist=null;hideHand3D();drawSkeleton(null);camScreen.classList.remove('hand-on')}
 }
 function onHandResults(results){mode==='clay'?onHandResultsClay(results):onHandResultsFacet(results)}
 
@@ -1140,6 +1383,9 @@ function startFrameProcessing(sessionId){
   const loop=async()=>{
     if(sessionId!==cameraSessionId||!stream)return;
     if(!isCaptured&&handsDetector&&video.readyState>=HTMLMediaElement.HAVE_CURRENT_DATA){
+      if(mode==='facet'&&poseDetector&&++poseFrameCount%3===0){
+        try{await poseDetector.send({image:video})}catch(e){console.warn('Frame de brazo no analizado:',e);poseDetector=null}
+      }
       try{await handsDetector.send({image:video})}catch(e){console.warn('Frame no analizado:',e)}
     }
     if(sessionId===cameraSessionId&&stream)cameraFrameRequestId=requestAnimationFrame(loop);
@@ -1154,6 +1400,7 @@ async function startCameraSafely(facingMode){
     const track=stream.getVideoTracks()[0];
     lastCameraDeviceId=track&&track.getSettings?track.getSettings().deviceId:null;
     video.srcObject=stream;await video.play();
+    latestFacetWrist=null;poseForearmDirection=null;poseForearmUpdatedAt=0;smoothedForearmDirection=null;smoothedForearmLength=70;poseFrameCount=0;
     if(!handsDetector)initMediaPipe();
     startFrameProcessing(cameraSessionId);
     cameraStatusText.textContent='Cámara activa';
@@ -1176,10 +1423,21 @@ function startCamera(facingMode=useFacingMode){
 btnSwitchCamera.addEventListener('click',()=>{useFacingMode=useFacingMode==='user'?'environment':'user';startCamera()});
 btnRetryCamera.addEventListener('click',()=>startCamera());
 btnStartCamera.addEventListener('click',()=>startCamera());
+startMountChoices.forEach(b=>b.addEventListener('click',()=>{
+  startMountChoices.forEach(x=>{const selected=x===b;x.classList.toggle('on',selected);x.setAttribute('aria-pressed',selected?'true':'false')});
+}));
+btnBeginStudio.addEventListener('click',()=>{
+  const chosen=startMountChoices.find(b=>b.classList.contains('on'));
+  $('custom-surface').value=chosen?chosen.dataset.startSurface:'pedestal';
+  sim.classList.add('is-started');
+  applyCustomization();
+  startCamera();
+});
 window.addEventListener('pagehide',stopActiveCamera);
 
 // --- Escaneo ---
 function finishScan(){
+  hideScanReassurance();
   stateLoading.classList.add('hidden');scannerEffect.classList.add('hidden');sculptProgress.style.width='0%';
   if(scanFrames.length<3){phase='scan';showToast('No pudimos leer tu mano. Probá de nuevo, bien visible y quieta.','alert-triangle');return}
   const pts=buildHandField(averageLandmarks(scanFrames));
@@ -1187,7 +1445,7 @@ function finishScan(){
   buildClayLump(pts);iou0=clayMatch();             // lo que se ve es un cacho amorfo
   handSurface.visible=true;stateInitial.classList.add('off');
   phase='polish';finishing=false;polishers=[];isRotatingPedestal=false;
-  handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
+  handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);pedestalArtworkGroup.rotation.set(0,0,0);
   sim.classList.add('is-polishing');btnCapture.classList.add('hidden');
   btnBuy.classList.remove('is-off');btnBuy.setAttribute('aria-disabled','false');
   pmBar.style.width='0%';pmText.textContent='Pulido 0%';
@@ -1199,6 +1457,7 @@ btnCapture.addEventListener('click',()=>{
   if(window.ClayHandAuth&&!ClayHandAuth.requireLogin('generate'))return;
   if(!lastScan||performance.now()-lastScan.t>800){showToast('Poné tu mano abierta frente a la cámara para escanearla','alert-triangle');return}
   phase='scanning';scanFrames=[lastScan.lm];
+  showScanReassurance();
   scannerEffect.classList.remove('hidden');stateLoading.classList.remove('hidden');
   loadingTitle.textContent='Escaneando tu mano...';loadingDescription.textContent='Mantenela quieta: estamos leyendo su forma.';
   let progress=0;
@@ -1211,20 +1470,22 @@ btnCapture.addEventListener('click',()=>{
 });
 btnReset.addEventListener('click',()=>{
   if(mode!=='clay')return;
-  phase='scan';isCaptured=false;finishing=false;customized=false;artworkCustomization={};isRotatingPedestal=true;
+  hideScanReassurance();
+  phase='scan';isCaptured=false;finishing=false;customized=false;syncAlchemyCTA();artworkCustomization={};isRotatingPedestal=true;
   targetField=null;polishers=[];mouseDown=false;lastScan=null;scanFrames=[];
   if(mouseMode)setMouseMode(false);
   if(handSurface){handSurface.reset();handSurface.visible=false}
   polishCursors.forEach(c=>c.visible=false);hideOverlays();
   handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
-  handMeshGroup.scale.setScalar(1);handMeshGroup.position.y=-25;pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
+  pedestalArtworkGroup.add(handMeshGroup);pedestalArtworkGroup.rotation.set(0,0,0);wallArtworkGroup.rotation.set(0,0,0);
+  resetPreviewPlacement();handMeshGroup.scale.setScalar(1);handMeshGroup.position.set(0,-25,0);pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
   wallBackdrop.material.map=null;wallBackdrop.material.color.setHex(0xded6ca);wallBackdrop.material.needsUpdate=true;
   canvasPanel.material.map=null;canvasPanel.material.color.setHex(0xf1e2cf);canvasPanel.material.needsUpdate=true;
-  currentClayColor=0xb06c4d;setActiveClayButton(clayTerracotta);updateClayMaterials();
+  currentClayColor=0xb06c4d;setActiveClayButton(clayTerracotta);updateClayMaterials();resetSupportFinishes();
   sim.classList.remove('is-captured','is-polishing');stateInitial.classList.remove('off');
   interactiveHint.classList.remove('show');
   btnCapture.classList.remove('hidden');
-  btnBuy.classList.add('is-off');btnBuy.setAttribute('aria-disabled','true');
+  btnBuy.classList.remove('hidden');btnBuy.classList.add('is-off');btnBuy.setAttribute('aria-disabled','true');
   drawSkeleton(null);setStep(1);
   showToast('Listo para escanear otra mano','sparkles');
 });
@@ -1235,6 +1496,7 @@ btnCapture.addEventListener('click',()=>{
   if(window.ClayHandAuth&&!ClayHandAuth.requireLogin('generate'))return;
   if(!jointSpheres.some(s=>s.visible)){showToast('Poné tu mano en el visor antes de capturar','alert-triangle');return}
   isCaptured=true;isRotatingPedestal=false;busy=true;setStep(2);
+  showScanReassurance();
   scannerEffect.classList.remove('hidden');stateLoading.classList.remove('hidden');
   let progress=0;
   const timer=setInterval(()=>{
@@ -1246,10 +1508,11 @@ btnCapture.addEventListener('click',()=>{
     if(progress>=100){
       clearInterval(timer);busy=false;
       stateLoading.classList.add('hidden');scannerEffect.classList.add('hidden');
+      hideScanReassurance();
       sim.classList.add('is-captured');
       interactiveHint.classList.add('show');
       btnCapture.classList.add('hidden');
-      btnBuy.classList.remove('is-off');btnBuy.setAttribute('aria-disabled','false');
+      btnBuy.classList.add('hidden');syncAlchemyCTA();
       sculptProgress.style.width='0%';
       isRotatingPedestal=true;
       artworkTitle.textContent=generarTituloEsculturaAleatorio();
@@ -1260,16 +1523,17 @@ btnCapture.addEventListener('click',()=>{
 });
 btnReset.addEventListener('click',()=>{
   if(mode!=='facet')return;
-  isCaptured=false;customized=false;artworkCustomization={};isRotatingPedestal=true;
+  isCaptured=false;customized=false;syncAlchemyCTA();artworkCustomization={};isRotatingPedestal=true;
   handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
-  handMeshGroup.scale.setScalar(1);handMeshGroup.position.y=-25;pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
+  pedestalArtworkGroup.add(handMeshGroup);pedestalArtworkGroup.rotation.set(0,0,0);wallArtworkGroup.rotation.set(0,0,0);
+  resetPreviewPlacement();handMeshGroup.scale.setScalar(1);handMeshGroup.position.set(0,-25,0);pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
   wallBackdrop.material.map=null;wallBackdrop.material.color.setHex(0xded6ca);wallBackdrop.material.needsUpdate=true;
   canvasPanel.material.map=null;canvasPanel.material.color.setHex(0xf1e2cf);canvasPanel.material.needsUpdate=true;
-  currentClayColor=0xb06c4d;setActiveClayButton(clayTerracotta);updateClayMaterials();
+  currentClayColor=0xb06c4d;setActiveClayButton(clayTerracotta);updateClayMaterials();resetSupportFinishes();
   sim.classList.remove('is-captured');
   interactiveHint.classList.remove('show');
   btnCapture.classList.remove('hidden');
-  btnBuy.classList.add('is-off');btnBuy.setAttribute('aria-disabled','true');
+  btnBuy.classList.remove('hidden');btnBuy.classList.add('is-off');btnBuy.setAttribute('aria-disabled','true');
   drawSkeleton(null);setStep(1);
   showToast('Torno listo para una nueva pose','sparkles');
 });
@@ -1279,11 +1543,11 @@ const MODES={
   facet:{
     steps:{1:'Listo para capturar',2:'Generando tu escultura…',3:'Modelo listo · personalizá',4:'Confirmá tu encargo'},
     step1:['Diseño de mano','Mostrá tu mano abierta a la cámara.'],step2:['Captura 🔒 Guardá','Tu gesto queda guardado en tu cuenta.'],
-    guide:'Posicioná tu mano abierta',capture:'Capturar',
-    initTitle:'Acá vas a ver tu modelo 3D',initText:'Mostrá la mano abierta y capturá el gesto. Después vas a poder girarlo y personalizarlo antes de encargar tu pieza física.',
+    guide:'Mostrá la mano, muñeca y parte del antebrazo',capture:'Capturar',
+    initTitle:'Acá vas a ver tu modelo 3D',initText:'Mostrá la mano abierta junto con la muñeca y parte del antebrazo. Así el modelo puede seguir la dirección real del brazo, además del gesto de la mano.',
     loadTitle:'Refinando polígonos...',loadText:'Amasando el barro y aplicando facetas de diseño de alta precisión.',art:'"Estudio de Mano Facetada"',
-    note:'La IA extrae la pose de tus dedos y elimina el fondo real. El modelo digital es una vista previa: al confirmar el encargo lo usamos como base para tu escultura en arcilla.',
-    crear:'<b>Crear:</b> capturá el gesto y observá cómo se genera el modelo 3D.',
+    note:'La captura estima el gesto de la mano y la dirección del antebrazo visible; el fondo real no se conserva. El modelo digital es una referencia para la escultura artesanal.',
+    crear:'<b>Crear:</b> incluí la muñeca y parte del antebrazo para que el modelo siga la dirección del brazo.',
     buyHint:'Primero capturá tu mano para poder comprar',status:'Escultor 3D activo e inteligente',toast:'Modo facetado: tu mano se esculpe en vivo',badge:'🔷 Modo facetado',redo:'↺ Rehacer captura'
   },
   clay:{
@@ -1303,25 +1567,27 @@ function applyModeTexts(c){
   document.querySelector('.guide span').textContent=c.guide;btnCapture.textContent=c.capture;
   stateInitial.querySelector('h3').textContent=c.initTitle;stateInitial.querySelector('p').textContent=c.initText;
   loadingTitle.textContent=c.loadTitle;loadingDescription.textContent=c.loadText;artworkTitle.textContent=c.art;
-  document.querySelector('.sim-note').textContent=c.note;$('mode-badge').textContent=c.badge;$('btn-redo').textContent=c.redo;
+  document.querySelector('.sim-note').textContent=c.note;$('mode-badge').textContent=c.badge;$('btn-reset').textContent=c.redo;
   document.querySelectorAll('.guide-list li')[1].querySelector('span:last-child').innerHTML=c.crear;
 }
 // Deja el simulador en blanco (sin mezclar nada del modo anterior).
 function resetForMode(){
-  phase='scan';isCaptured=false;finishing=false;customized=false;artworkCustomization={};isRotatingPedestal=true;busy=false;
+  phase='scan';isCaptured=false;finishing=false;customized=false;syncAlchemyCTA();artworkCustomization={};isRotatingPedestal=true;busy=false;
   targetField=null;polishers=[];mouseDown=false;lastScan=null;scanFrames=[];
   if(mouseMode)setMouseMode(false);
   hideHand3D();hideOverlays();polishCursors.forEach(c=>c.visible=false);
   if(handSurface){handSurface.reset();handSurface.visible=false}
   handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
-  handMeshGroup.scale.setScalar(1);handMeshGroup.position.y=-25;pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
+  pedestalArtworkGroup.add(handMeshGroup);pedestalArtworkGroup.rotation.set(0,0,0);wallArtworkGroup.rotation.set(0,0,0);
+  resetPreviewPlacement();handMeshGroup.scale.setScalar(1);handMeshGroup.position.set(0,-25,0);pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
   wallBackdrop.material.map=null;wallBackdrop.material.color.setHex(0xded6ca);wallBackdrop.material.needsUpdate=true;
   canvasPanel.material.map=null;canvasPanel.material.color.setHex(0xf1e2cf);canvasPanel.material.needsUpdate=true;
-  currentClayColor=0xb06c4d;setActiveClayButton(clayTerracotta);updateClayMaterials();
+  currentClayColor=0xb06c4d;setActiveClayButton(clayTerracotta);updateClayMaterials();resetSupportFinishes();
   sim.classList.remove('is-captured','is-polishing','is-mouse');
   stateLoading.classList.add('hidden');scannerEffect.classList.add('hidden');sculptProgress.style.width='0%';
+  hideScanReassurance();
   interactiveHint.classList.remove('show');btnCapture.classList.remove('hidden');
-  btnBuy.classList.add('is-off');btnBuy.setAttribute('aria-disabled','true');
+  btnBuy.classList.remove('hidden');btnBuy.classList.add('is-off');btnBuy.setAttribute('aria-disabled','true');
   drawSkeleton(null);camScreen.classList.remove('hand-on');
 }
 function setMode(next,force){
@@ -1333,7 +1599,7 @@ function setMode(next,force){
   if(next==='clay'&&!handSurface){showToast('El modo arcilla no pudo cargar en este navegador','alert-triangle');return}
   mode=next;resetForMode();
   const c=MODES[mode];STEP_LABELS=c.steps;applyModeTexts(c);
-  [handKeyLight,handFillLight,handRimLight].forEach(l=>{if(l)l.visible=mode==='clay'});   // luces extra solo para la arcilla
+  [handKeyLight,handFillLight,handRimLight].forEach(l=>{if(l)l.visible=true});   // luz de volumen en ambos modos
   stateInitial.classList.toggle('off',mode==='facet'&&isHandsModelLoaded);
   sim.dataset.mode=mode;
   document.querySelectorAll('.mode').forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
@@ -1343,7 +1609,6 @@ function setMode(next,force){
   if(!force)showToast(c.toast,'sparkles');
 }
 function initModes(){
-  $('btn-redo').addEventListener('click',()=>btnReset.click());
   document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
   if(!handSurface){const b=document.querySelector('.mode[data-mode="clay"]');b.disabled=true;b.title='No cargó la librería de arcilla'}
   setMode('facet',true);
@@ -1351,7 +1616,12 @@ function initModes(){
 
 // --- Personalización y pedido ---
 function selectedCustomization(){
-  return{size:$('custom-size').value,surface:$('custom-surface').value,handColor:$('custom-hand-color').value,backgroundColor:$('custom-background-color').value,pattern:$('custom-pattern').value,accentColor:$('custom-accent-color').value};
+  const surface=$('custom-surface').value,support=surface==='bastidor'?wallArtworkGroup:pedestalArtworkGroup;
+  return{size:$('custom-size').value,surface,handColor:$('custom-hand-color').value,pedestalColor:$('custom-pedestal-color').value,frameColor:$('custom-frame-color').value,backgroundColor:$('custom-background-color').value,pattern:$('custom-pattern').value,accentColor:$('custom-accent-color').value,emergenceDepth:Number($('custom-emergence-depth').value),handPosition:{...handPlacementOffset},handRotation:{x:handMeshGroup.rotation.x,y:handMeshGroup.rotation.y},supportPosition:{x:support.position.x,y:support.position.y},supportRotation:{x:support.rotation.x,y:support.rotation.y},backgroundPosition:{x:wallBackdrop.position.x,y:wallBackdrop.position.y,z:wallBackdrop.position.z},backgroundScale:{x:wallBackdrop.scale.x,y:wallBackdrop.scale.y}};
+}
+function syncEmergenceOutput(){
+  const depth=Number($('custom-emergence-depth').value),output=$('emergence-depth-output');
+  output.textContent=depth<0?'Deja emerger más brazo':depth>0?'Recorta más al ras':'A ras del soporte';
 }
 function makeWallTexture(s){
   const c=document.createElement('canvas');c.width=c.height=700;const ctx=c.getContext('2d');
@@ -1365,27 +1635,145 @@ function makeWallTexture(s){
 function refreshCustomizationPreview(s){
   const[w,h]=s.size.split(' x '),onWall=s.surface==='bastidor';
   previewSurfaceLabel.textContent=onWall?'Bastidor sobre pared':'Pedestal';
+  document.querySelectorAll('[data-surface-only]').forEach(el=>el.classList.toggle('hidden',el.dataset.surfaceOnly!==s.surface));
   previewSizeLabel.textContent=s.size;previewMountLabel.textContent=onWall?'Bastidor sobre pared':'Pedestal escultórico';
   previewWidthLabel.textContent=/cm/.test(w)?w:w+' cm';previewHeightLabel.textContent=/cm/.test(h)?h:h+' cm';
+  syncEmergenceOutput();updateEmergenceClip();
   if(renderer&&scene&&camera3D){renderer.render(scene,camera3D);customizationPreview.src=renderer.domElement.toDataURL('image/png')}
 }
+// Seleccionar, mover, girar y fijar elementos de la composición desde el modal.
+let previewDrag=null,previewControlsWereEnabled=true,selectedPreviewObject='hand',previewManipulation='move';
+const previewLocks={hand:false,support:false,background:false};
+function previewTarget(){
+  if(selectedPreviewObject==='background')return wallBackdrop;
+  return artworkCustomization.surface==='bastidor'?wallArtworkGroup:pedestalArtworkGroup;
+}
+function renderPreviewFrame(){if(renderer&&scene&&camera3D){renderer.render(scene,camera3D);customizationPreview.src=renderer.domElement.toDataURL('image/png')}}
+function updatePreviewSelection(){
+  const supportName=artworkCustomization.surface==='bastidor'?'Bastidor':'Pedestal';
+  previewSupportPick.textContent=(artworkCustomization.surface==='bastidor'?'🖼 ':'⏣ ')+supportName;
+  document.querySelectorAll('[data-preview-object]').forEach(b=>b.classList.toggle('on',b.dataset.previewObject===selectedPreviewObject));
+  if(previewToolbar)previewToolbar.dataset.selected=selectedPreviewObject;
+  previewTransformButton.style.display=selectedPreviewObject==='view'?'none':'inline-flex';
+  previewTransformButton.textContent=previewManipulation==='rotate'?'↻ Girar':previewManipulation==='scale'?'↗ Escalar':'↕ Mover';
+  previewTransformButton.title=previewManipulation==='rotate'?'Arrastrá para girar el conjunto seleccionado':previewManipulation==='scale'?'Arrastrá para expandir o contraer la pared':'Arrastrá para ubicar el elemento seleccionado';
+  const isLocked=previewLocks[selectedPreviewObject];
+  previewLockButton.style.display=selectedPreviewObject==='view'?'none':'inline-flex';
+  previewLockButton.textContent=isLocked?'🔒 Fijada':'📌 Fijar';
+  previewLockButton.classList.toggle('locked',isLocked);previewLockButton.setAttribute('aria-pressed',isLocked?'true':'false');
+  const label=selectedPreviewObject==='hand'?'Mano':selectedPreviewObject==='view'?'Vista 360°':selectedPreviewObject==='background'?'Pared de luz':'Soporte · '+supportName;
+  const instruction=selectedPreviewObject==='view'?'arrastrá horizontal o vertical; rueda para zoom':previewManipulation==='rotate'?(selectedPreviewObject==='hand'?'arrastrá para girar mano y brazo como unidad':'arrastrá para girar 360°'):previewManipulation==='scale'?'arrastrá para escalar la pared':'arrastrá y después fijá';
+  previewEditStatus.textContent=isLocked?label+' · posición fijada':label+' · '+instruction;
+}
+function resetPreviewPlacement(){
+  handPlacementOffset={x:0,y:0};selectedPreviewObject='hand';previewManipulation='move';
+  previewLocks.hand=false;previewLocks.support=false;previewLocks.background=false;
+  if(wallArtworkGroup)wallArtworkGroup.position.set(0,0,0);
+  if(pedestalArtworkGroup)pedestalArtworkGroup.position.set(0,0,0);
+  if(wallBackdrop){wallBackdrop.position.set(0,15,-125);wallBackdrop.scale.set(1,1,1)}
+  updatePreviewSelection();
+}
+document.querySelectorAll('[data-preview-object]').forEach(b=>b.addEventListener('click',()=>{selectedPreviewObject=b.dataset.previewObject;previewManipulation=selectedPreviewObject==='support'?'rotate':'move';updatePreviewSelection()}));
+previewTransformButton.addEventListener('click',()=>{
+  if(selectedPreviewObject==='view')return;
+  if(selectedPreviewObject==='background')previewManipulation=previewManipulation==='scale'?'move':'scale';
+  else previewManipulation=previewManipulation==='rotate'?'move':'rotate';
+  updatePreviewSelection();
+});
+previewLockButton.addEventListener('click',()=>{previewLocks[selectedPreviewObject]=!previewLocks[selectedPreviewObject];isRotatingPedestal=false;updatePreviewSelection()});
+previewToolbar.addEventListener('pointerdown',e=>{
+  if(!isCaptured||!handMeshGroup)return;
+  if(selectedPreviewObject!=='view'&&previewLocks[selectedPreviewObject]){previewEditStatus.textContent='Posición fijada · liberala para mover';return}
+  previewDrag={x:e.clientX,y:e.clientY};previewControlsWereEnabled=controls?controls.enabled:false;
+  if(controls)controls.enabled=false;
+  isRotatingPedestal=false;previewToolbar.setPointerCapture(e.pointerId);e.preventDefault();
+  previewEditStatus.textContent=selectedPreviewObject==='view'?'Orbitando la vista…':selectedPreviewObject==='background'?(previewManipulation==='scale'?'Escalando la pared…':'Moviendo la pared…'):previewManipulation==='rotate'?(selectedPreviewObject==='hand'?'Girando mano y brazo como unidad…':'Girando '+(artworkCustomization.surface==='bastidor'?'el bastidor':'el pedestal')+'…'):selectedPreviewObject==='hand'?'Deslizando la mano…':'Deslizando el soporte…';
+});
+previewToolbar.addEventListener('pointermove',e=>{
+  if(!previewDrag)return;
+  const dx=e.clientX-previewDrag.x,dy=e.clientY-previewDrag.y;previewDrag={x:e.clientX,y:e.clientY};
+  if(selectedPreviewObject==='view'){
+    orbitCustomization(dx,dy);
+  }else if(previewManipulation==='move'){
+    const rect=customizationPreview.getBoundingClientRect(),units=300/Math.max(1,rect.width);
+    if(selectedPreviewObject==='hand'){
+      handPlacementOffset.x+=dx*units;handPlacementOffset.y-=dy*units;
+      handMeshGroup.position.x=handPlacementOffset.x;
+      handMeshGroup.position.y=(artworkCustomization.surface==='pedestal'?-25:-5)+handPlacementOffset.y;
+    }else{
+      const target=previewTarget();target.position.x+=dx*units;target.position.y-=dy*units;
+    }
+  }else if(selectedPreviewObject==='background'&&previewManipulation==='scale'){
+    wallBackdrop.scale.x=THREE.MathUtils.clamp(wallBackdrop.scale.x+dx*.004,.35,2.5);
+    wallBackdrop.scale.y=THREE.MathUtils.clamp(wallBackdrop.scale.y-dy*.004,.35,2.5);
+  }else{
+    const target=selectedPreviewObject==='hand'?handMeshGroup:previewTarget();
+    target.rotation.y+=dx*.018;
+    target.rotation.x=Math.max(-1.25,Math.min(1.25,target.rotation.x+dy*.014));
+  }
+  renderPreviewFrame();
+});
+function endPreviewDrag(){if(!previewDrag)return;previewDrag=null;if(controls)controls.enabled=previewControlsWereEnabled;updatePreviewSelection()}
+previewToolbar.addEventListener('pointerup',endPreviewDrag);
+previewToolbar.addEventListener('pointercancel',endPreviewDrag);
+function zoomCustomization(factor){
+  if(!camera3D)return;
+  const target=controls?controls.target:new THREE.Vector3(),offset=camera3D.position.clone().sub(target),distance=offset.length();
+  offset.setLength(THREE.MathUtils.clamp(distance*factor,controls?controls.minDistance:150,controls?controls.maxDistance:500));
+  camera3D.position.copy(target).add(offset);if(controls)controls.update();renderPreviewFrame();
+}
+function orbitCustomization(dx,dy){
+  if(!camera3D)return;
+  const target=controls?controls.target:new THREE.Vector3(),offset=camera3D.position.clone().sub(target);
+  const spherical=new THREE.Spherical().setFromVector3(offset);
+  spherical.theta-=dx*.01;spherical.phi=THREE.MathUtils.clamp(spherical.phi-dy*.01,.12,Math.PI-.12);
+  camera3D.position.copy(target).add(new THREE.Vector3().setFromSpherical(spherical));camera3D.lookAt(target);
+}
+previewToolbar.addEventListener('wheel',e=>{e.preventDefault();zoomCustomization(Math.exp(e.deltaY*.001));},{passive:false});
 function applyCustomization(){
   if(!scene||!handMeshGroup)return;
   const s=selectedCustomization();artworkCustomization=s;
   const hex=parseInt(s.handColor.slice(1),16);
   handMeshGroup.traverse(n=>{if((n.isMesh||n.isImmediateRenderObject)&&n.material)n.material.color.setHex(hex)});
+  pedestal.material.color.setHex(parseInt(s.pedestalColor.slice(1),16));
+  if(frameMaterial)frameMaterial.color.setHex(parseInt(s.frameColor.slice(1),16));
   const setTex=(mesh)=>{if(!mesh)return;const prev=mesh.material.map;mesh.material.map=makeWallTexture(s);mesh.material.color.setHex(0xffffff);mesh.material.needsUpdate=true;if(prev)prev.dispose()};
   setTex(wallBackdrop);setTex(canvasPanel);
   const scale=s.size==='30 x 40 cm'?0.78:s.size==='70 x 100 cm'?1.2:1;
   handMeshGroup.scale.setScalar(scale);
   pedestal.visible=s.surface==='pedestal';
-  if(wallCanvasFrame){wallCanvasFrame.visible=s.surface==='bastidor';wallCanvasFrame.scale.setScalar(scale)}
-  handMeshGroup.position.y=s.surface==='pedestal'?-25:-5;
+  if(wallCanvasFrame){
+    wallCanvasFrame.visible=s.surface==='bastidor';wallCanvasFrame.scale.setScalar(scale);
+    if(s.surface==='bastidor')wallArtworkGroup.add(handMeshGroup);
+    else pedestalArtworkGroup.add(handMeshGroup);
+  }
+  pedestalArtworkGroup.add(pedestal);
+  // El antebrazo nace dentro del bastidor y la mano avanza hacia el espectador.
+  // El frente del lienzo queda en z=-109; acercamos la escultura para que cruce ese plano.
+  handMeshGroup.position.set(handPlacementOffset.x,(s.surface==='pedestal'?-25:-5)+handPlacementOffset.y,s.surface==='bastidor'?-94:0);
+  syncEmergenceOutput();updateEmergenceClip();
+  previewSupportPick.textContent=s.surface==='bastidor'?'🖼 Bastidor':'⏣ Pedestal';
+  updatePreviewSelection();
   refreshCustomizationPreview(s);
+}
+function resetSupportFinishes(){
+  $('custom-pedestal-color').value='#3d271d';$('custom-frame-color').value='#9a5b35';$('custom-hand-color').value='#b06c4d';
+  $('custom-emergence-depth').value='0';syncEmergenceOutput();
+  if(pedestal)pedestal.material.color.setHex(0x3d271d);
+  if(frameMaterial)frameMaterial.color.setHex(0x9a5b35);
 }
 function openCustomization(){modalCustomization.classList.remove('hidden');applyCustomization();setStep(3)}
 function openOrder(){modalArtworkTitle.textContent=artworkTitle.textContent;modalAlchemy.classList.remove('hidden');setStep(4)}
-btnAlchemyCTA.addEventListener('click',openCustomization);
+function syncAlchemyCTA(){
+  const title=btnAlchemyCTA.querySelector('.cta-copy b'),detail=btnAlchemyCTA.querySelector('.cta-copy small');
+  if(!title||!detail)return;
+  title.textContent=customized?'Continuar con el pedido':'Personalizar con alquimia';
+  detail.textContent=customized?'Tu diseño está listo para encargar':'Elegí color, medidas y soporte';
+}
+btnAlchemyCTA.addEventListener('click',()=>{
+  if(mode==='clay'&&phase==='polish')finishPolish(true);
+  syncAlchemyCTA();customized?openOrder():openCustomization();
+});
 // COMPRAR: primero personalizá (paso 3), después el pedido (paso 4)
 btnBuy.addEventListener('click',()=>{
   if(mode==='clay'&&phase==='polish')finishPolish(true);
@@ -1398,7 +1786,7 @@ const closeCustomizationModal=()=>modalCustomization.classList.add('hidden');
 btnCustomizationClose.addEventListener('click',closeCustomizationModal);
 btnCustomizationCancel.addEventListener('click',closeCustomizationModal);
 modalCustomization.addEventListener('click',e=>{if(e.target===modalCustomization)closeCustomizationModal()});
-btnCustomizationConfirm.addEventListener('click',()=>{applyCustomization();customized=true;closeCustomizationModal();openOrder()});
+btnCustomizationConfirm.addEventListener('click',()=>{applyCustomization();customized=true;syncAlchemyCTA();closeCustomizationModal();openOrder()});
 const closeAlchemyModal=()=>modalAlchemy.classList.add('hidden');
 btnModalClose.addEventListener('click',closeAlchemyModal);
 btnModalCancel.addEventListener('click',closeAlchemyModal);
@@ -1438,10 +1826,39 @@ btnWhatsAppOrder.addEventListener('click',rememberDesignAndPrepareContact);
 btnDownloadOptional.addEventListener('click',()=>{downloadCurrentDesign();showToast('Imagen descargada. Es opcional para tu pedido.','download')});
 
 // --- Galería ---
-btnSaveGallery.addEventListener('click',()=>{
-  const item={id:Date.now(),title:artworkTitle.textContent,image:get3DCanvasScreenshot(),clayColor:currentClayColor,date:new Date().toLocaleDateString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
-  if(galleryItems.some(i=>i.image===item.image)){showToast('Esta pieza ya está en tu colección','info');return}
-  galleryItems.unshift(item);saveGallery();renderGallery();showToast('¡Pieza añadida a tu colección privada!','heart');openGallery();
+const GALLERY_STATE_DB='clay_gallery_state_v1',GALLERY_STATE_STORE='designs';
+let galleryStateDBPromise=null;
+function openGalleryStateDB(){
+  if(!('indexedDB'in window))return Promise.reject(new Error('IndexedDB no disponible'));
+  if(!galleryStateDBPromise)galleryStateDBPromise=new Promise((resolve,reject)=>{
+    const request=indexedDB.open(GALLERY_STATE_DB,1);
+    request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(GALLERY_STATE_STORE))db.createObjectStore(GALLERY_STATE_STORE,{keyPath:'id'})};
+    request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('No se pudo abrir la galería'));
+  });
+  return galleryStateDBPromise;
+}
+async function putGalleryState(id,state){const db=await openGalleryStateDB();return new Promise((resolve,reject)=>{const tx=db.transaction(GALLERY_STATE_STORE,'readwrite');tx.objectStore(GALLERY_STATE_STORE).put({id,state});tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error('No se pudo guardar el diseño'))})}
+async function getGalleryState(id){const db=await openGalleryStateDB();return new Promise((resolve,reject)=>{const tx=db.transaction(GALLERY_STATE_STORE,'readonly'),request=tx.objectStore(GALLERY_STATE_STORE).get(id);request.onsuccess=()=>resolve(request.result&&request.result.state||null);request.onerror=()=>reject(request.error||new Error('No se pudo leer el diseño'))})}
+async function removeGalleryState(id){try{const db=await openGalleryStateDB();await new Promise((resolve,reject)=>{const tx=db.transaction(GALLERY_STATE_STORE,'readwrite');tx.objectStore(GALLERY_STATE_STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}catch(e){}}
+async function clearGalleryStates(){try{const db=await openGalleryStateDB();await new Promise((resolve,reject)=>{const tx=db.transaction(GALLERY_STATE_STORE,'readwrite');tx.objectStore(GALLERY_STATE_STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}catch(e){}}
+function objectPose(o){return{position:o.position.toArray(),rotation:o.rotation.toArray(),scale:o.scale.toArray()}}
+function captureGalleryState(){
+  renderer.render(scene,camera3D);
+  return{
+    version:1,mode,phase,isCaptured,customized,title:artworkTitle.textContent,currentClayColor,
+    customization:Object.fromEntries(customizationInputs.map(input=>[input.id,input.value])),
+    artworkCustomization:JSON.parse(JSON.stringify(artworkCustomization)),handPlacementOffset:{...handPlacementOffset},
+    handPose:objectPose(handMeshGroup),wallArtworkPose:objectPose(wallArtworkGroup),pedestalArtworkPose:objectPose(pedestalArtworkGroup),wallBackdropPose:objectPose(wallBackdrop),pedestalPose:objectPose(pedestal),
+    handChildren:handMeshGroup.children.map(objectPose).map((pose,i)=>({...pose,visible:handMeshGroup.children[i].visible})),
+    clay:mode==='clay'&&handSurface?{field:handSurface.field.slice(),targetField:targetField&&targetField.slice(),visible:handSurface.visible,iou0}:null,
+    camera:{position:camera3D.position.toArray(),target:controls.target.toArray()},
+    preview:{selected:typeof selectedPreviewObject==='undefined'?'hand':selectedPreviewObject,manipulation:typeof previewManipulation==='undefined'?'move':previewManipulation,locks:typeof previewLocks==='undefined'?{}:{...previewLocks}}
+  };
+}
+btnSaveGallery.addEventListener('click',async()=>{
+  const image=get3DCanvasScreenshot(),existing=galleryItems.find(i=>i.image===image),id=existing?existing.id:Date.now(),item={id,title:artworkTitle.textContent,image,clayColor:currentClayColor,date:new Date().toLocaleDateString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),stateAvailable:false};
+  try{await putGalleryState(id,captureGalleryState());item.stateAvailable=true;galleryItems=[item,...galleryItems.filter(i=>i.id!==id)];saveGallery();renderGallery();showToast(existing?'Estado del taller actualizado en tu colección':'Obra y estado del taller guardados en tu colección','heart');openGallery()}
+  catch(e){showToast('No se pudo guardar el estado completo de la obra en este dispositivo','alert-triangle');console.error(e)}
 });
 btnDownload.addEventListener('click',()=>{downloadCurrentDesign();showToast('Imagen descargada en alta resolución','download')});
 function renderGallery(){
@@ -1451,12 +1868,39 @@ function renderGallery(){
   galleryItems.forEach(item=>{
     const card=document.createElement('div');
     card.className='gallery-card gal-card';
-    card.innerHTML=`<div class="im"><img src="${item.image}" alt="${item.title}"><button class="btn-delete del" data-id="${item.id}" title="Eliminar" aria-label="Eliminar">×</button></div><span>${item.date}</span><h4>${item.title}</h4>`;
+    card.innerHTML=`<div class="im"><img src="${item.image}" alt="${item.title}"><button class="btn-delete del" data-id="${item.id}" title="Eliminar" aria-label="Eliminar">×</button></div><span>${item.date}</span><h4></h4><button class="gal-resume" type="button" data-resume-id="${item.id}" ${item.stateAvailable?'':'disabled'}>${item.stateAvailable?'↗ Volver al taller':'Solo vista guardada'}</button>`;
+    card.querySelector('h4').textContent=item.title;
     galleryList.appendChild(card);
   });
   galleryList.querySelectorAll('.btn-delete').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();deleteGalleryItem(parseInt(b.dataset.id))}));
+  galleryList.querySelectorAll('.gal-resume:not(:disabled)').forEach(b=>b.addEventListener('click',()=>restoreGalleryItem(Number(b.dataset.resumeId))));
 }
-function deleteGalleryItem(id){galleryItems=galleryItems.filter(i=>i.id!==id);saveGallery();renderGallery();showToast('Escultura eliminada','trash-2')}
+async function restoreGalleryItem(id){
+  let state;try{state=await getGalleryState(id)}catch(e){showToast('No se pudo abrir el estado guardado','alert-triangle');return}
+  if(!state){showToast('Esta obra solo conserva la imagen. Guardá una nueva para conservar el taller completo.','info');return}
+  closeGallery();modalCustomization.classList.add('hidden');modalAlchemy.classList.add('hidden');sim.classList.add('is-started');
+  if(mode!==state.mode)setMode(state.mode,true);
+  if(state.customization)customizationInputs.forEach(input=>{if(state.customization[input.id]!=null)input.value=state.customization[input.id]});
+  currentClayColor=state.currentClayColor||0xb06c4d;setActiveClayButton(currentClayColor===0x8c8275?clayGray:currentClayColor===0xd9d2c5?clayWhite:clayTerracotta);
+  handPlacementOffset=state.handPlacementOffset||{x:0,y:0};
+  wallBackdrop.position.fromArray(state.wallBackdropPose?.position||[0,15,-125]);wallBackdrop.scale.fromArray(state.wallBackdropPose?.scale||[1,1,1]);
+  artworkCustomization=state.artworkCustomization||{};
+  applyCustomization();
+  if(state.clay&&handSurface){handSurface.field.set(state.clay.field);targetField=state.clay.targetField?new Float32Array(state.clay.targetField):null;handSurface.visible=!!state.clay.visible;iou0=state.clay.iou0||0;handSurface.isolation=72;handSurface.update()}
+  const applyPose=(object,pose)=>{if(!pose)return;object.position.fromArray(pose.position);object.rotation.fromArray(pose.rotation);object.scale.fromArray(pose.scale)};
+  applyPose(wallArtworkGroup,state.wallArtworkPose);applyPose(pedestalArtworkGroup,state.pedestalArtworkPose);applyPose(wallBackdrop,state.wallBackdropPose);applyPose(pedestal,state.pedestalPose);applyPose(handMeshGroup,state.handPose);
+  if(state.handChildren)state.handChildren.forEach((pose,i)=>{const child=handMeshGroup.children[i];if(child){applyPose(child,pose);child.visible=pose.visible}});
+  artworkCustomization=state.artworkCustomization||artworkCustomization;artworkTitle.textContent=state.title||'Obra guardada';isCaptured=!!state.isCaptured;customized=!!state.customized;phase=state.phase||'done';busy=false;finishing=false;isRotatingPedestal=false;
+  if(!customized)updateClayMaterials();
+  sim.classList.toggle('is-captured',isCaptured);sim.classList.toggle('is-polishing',phase==='polish');sim.classList.remove('is-mouse');
+  stateInitial.classList.toggle('off',isCaptured||phase==='polish');stateLoading.classList.add('hidden');scannerEffect.classList.add('hidden');hideScanReassurance();hideOverlays();polishCursors.forEach(c=>c.visible=false);
+  btnCapture.classList.toggle('hidden',isCaptured||phase==='polish');btnBuy.classList.add('hidden');btnBuy.classList.remove('is-off');btnBuy.setAttribute('aria-disabled','false');interactiveHint.classList.toggle('show',isCaptured);
+  syncAlchemyCTA();setStep(customized?4:isCaptured?3:phase==='polish'?2:1);
+  if(state.camera){camera3D.position.fromArray(state.camera.position);controls.target.fromArray(state.camera.target);controls.update()}
+  if(state.preview){selectedPreviewObject=state.preview.selected||'hand';previewManipulation=state.preview.manipulation||'move';Object.assign(previewLocks,state.preview.locks||{});updatePreviewSelection()}
+  modalCustomization.classList.remove('hidden');renderPreviewFrame();setStep(customized?4:3);showToast('Taller restaurado donde lo dejaste','sparkles');
+}
+function deleteGalleryItem(id){galleryItems=galleryItems.filter(i=>i.id!==id);removeGalleryState(id);saveGallery();renderGallery();showToast('Escultura eliminada','trash-2')}
 btnClearGallery.addEventListener('click',()=>{
   if(galleryItems.length===0)return;
   if(clearGalleryClickCount===0){
@@ -1464,7 +1908,7 @@ btnClearGallery.addEventListener('click',()=>{
     showToast('Hacé clic de nuevo para vaciar','alert-triangle');
     setTimeout(()=>{clearGalleryClickCount=0;clearGalleryText.textContent='Vaciar galería';btnClearGallery.classList.remove('sure')},4000);
   }else{
-    clearGalleryClickCount=0;galleryItems=[];saveGallery();renderGallery();
+    clearGalleryClickCount=0;galleryItems=[];clearGalleryStates();saveGallery();renderGallery();
     clearGalleryText.textContent='Vaciar galería';btnClearGallery.classList.remove('sure');showToast('Galería vaciada por completo','trash-2');
   }
 });
@@ -1516,10 +1960,7 @@ document.addEventListener('keydown',e=>{
   loadGallery();
   setActiveClayButton(clayTerracotta);
   initModes();
-  // La cámara se pide con un clic. Si el permiso ya estaba concedido, arranca sola.
-  if(navigator.permissions&&navigator.permissions.query){
-    navigator.permissions.query({name:'camera'}).then(p=>{if(p.state==='granted')startCamera()}).catch(()=>{});
-  }
+  // La cámara se activa recién cuando la persona elige el montaje y comienza la obra.
 })();
 
   </script>
