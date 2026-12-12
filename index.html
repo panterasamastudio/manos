@@ -331,6 +331,52 @@
 }
 @media(max-width:480px){.flow{padding:8px 10px}.flow .fs{padding:7px 9px}.flow .fs b{font-size:12px}}
 </style>
+<style>
+/* Escaneo -> arcilla -> pulido */
+.polish-only{display:none!important}
+.sim.is-polishing .polish-only{display:inline-flex!important}
+.pm{position:absolute;left:16px;bottom:16px;z-index:6;display:none;width:min(230px,calc(100% - 32px));padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);font-size:11px;font-weight:700;color:#e7e4eb;pointer-events:none}
+.sim.is-polishing .pm{display:block}
+.pm .bar{height:4px;margin-top:8px;border-radius:99px;background:#2a2a2f;overflow:hidden}
+.pm .bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .25s}
+.mouse-only{display:none!important}
+.sim.is-mouse.is-polishing .mouse-only{display:inline-flex!important}
+.chip.on{border-color:var(--pink);background:rgba(240,43,145,.2)}
+</style>
+<style>
+/* Selector de modo */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:#0d0d10;position:relative}
+.modes-label{grid-column:1/-1;font:500 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#96939d}
+.mode{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:#ffffff06;color:#cfcad6;text-align:left;cursor:pointer;font-family:Manrope,sans-serif;transition:.2s}
+.mode:hover{border-color:rgba(240,43,145,.6);background:#ffffff0d}
+.mode .mi{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#ffffff14;font-size:20px}
+.mode b{display:block;font-size:14px;letter-spacing:-.02em;color:#fff}
+.mode small{display:block;margin-top:2px;font-size:11px;line-height:1.4;color:#96939d}
+.mode.on{border-color:var(--pink);background:linear-gradient(110deg,rgba(240,43,145,.18),rgba(155,92,255,.12));box-shadow:0 0 0 3px rgba(240,43,145,.14)}
+.mode.on .mi{background:var(--pink)}
+.mode:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:600px){.modes{padding:10px 12px;gap:8px}.mode{padding:10px;gap:9px}.mode small{display:none}.mode .mi{width:32px;height:32px;font-size:17px}}
+</style>
+<style>
+/* Colores por modo (distintos del rosa de los pasos y botones de abajo) */
+.sim{--mc:#3cc8ff;--mc-rgb:60,200,255;border-color:rgba(var(--mc-rgb),.5);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(var(--mc-rgb),.2)}
+.sim[data-mode="clay"]{--mc:#ff8a3d;--mc-rgb:255,138,61}
+.sim-bar .tri{color:var(--mc)}
+.mode-badge{padding:3px 10px;border-radius:99px;border:1px solid var(--mc);background:rgba(var(--mc-rgb),.16);color:var(--mc);font:800 10px Manrope,sans-serif;letter-spacing:.08em;text-transform:none}
+.modes{background:linear-gradient(100deg,rgba(60,200,255,.08),rgba(255,138,61,.08) 100%)}
+.mode[data-mode="facet"]{--c:#3cc8ff;--c-rgb:60,200,255}
+.mode[data-mode="clay"]{--c:#ff8a3d;--c-rgb:255,138,61}
+.mode{border-color:rgba(var(--c-rgb),.35);background:rgba(var(--c-rgb),.05)}
+.mode .mi{background:rgba(var(--c-rgb),.2)}
+.mode:hover{border-color:var(--c);background:rgba(var(--c-rgb),.12)}
+.mode.on{border-color:var(--c);background:linear-gradient(110deg,rgba(var(--c-rgb),.3),rgba(var(--c-rgb),.08));box-shadow:0 0 0 3px rgba(var(--c-rgb),.22)}
+.mode.on .mi{background:var(--c)}
+.mode.on b:after{content:"ACTIVO";margin-left:8px;padding:2px 7px;border-radius:99px;background:var(--c);color:#07131a;font:800 9px Manrope,sans-serif;letter-spacing:.1em;vertical-align:middle}
+.redo{position:absolute;right:14px;top:14px;z-index:9;display:none;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--mc);background:rgba(0,0,0,.72);backdrop-filter:blur(8px);color:#fff;font:800 12px Manrope,sans-serif;cursor:pointer;transition:.2s}
+.redo:hover{background:var(--mc);color:#07131a;transform:translateY(-1px)}
+.sim.is-captured .redo,.sim.is-polishing .redo{display:inline-flex}
+@media(max-width:480px){.redo{padding:8px 11px;font-size:11px}}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQ28T4NC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -340,11 +386,16 @@
     <section class="hero" id="simulador"><div class="hero-wrap">
 
       <div class="sim" id="sim-window">
-        <div class="sim-bar"><span class="tri">▲</span><span>ClayHand 3D · Simulador</span><span class="sp"></span><span id="sim-bar-state">Listo para capturar</span></div>
+        <div class="sim-bar"><span class="tri">▲</span><span>ClayHand 3D · Simulador</span><span id="mode-badge" class="mode-badge">🔷 Modo facetado</span><span class="sp"></span><span id="sim-bar-state">Listo para capturar</span></div>
+        <div class="modes" role="tablist" aria-label="Elegí el modo del simulador">
+          <span class="modes-label">Elegí cómo crear tu mano</span>
+          <button class="mode on" role="tab" aria-selected="true" data-mode="facet" type="button"><span class="mi">🔷</span><span><b>Modo facetado</b><small>Tu mano se esculpe al instante, en piezas facetadas.</small></span></button>
+          <button class="mode" role="tab" aria-selected="false" data-mode="clay" type="button"><span class="mi">🏺</span><span><b>Modo arcilla</b><small>Tu mano se vuelve un cacho de arcilla y la pulís.</small></span></button>
+        </div>
         <ol class="flow" id="flow" aria-label="Pasos para crear tu obra">
-        <li class="fs on" data-step="1"><span class="n">1</span><b>Diseño de mano</b><small>Mostrá tu mano abierta a la cámara.</small></li>
+        <li class="fs on" data-step="1"><span class="n">1</span><b>Escaneá tu mano</b><small>Mostrala abierta y tocá Escanear.</small></li>
         <li class="ar" aria-hidden="true">→</li>
-        <li class="fs" data-step="2"><span class="n">2</span><b>Captura 🔒 Guardá</b><small>Tu gesto queda guardado en tu cuenta.</small></li>
+        <li class="fs" data-step="2"><span class="n">2</span><b>Pulí la arcilla 🔒</b><small>Con la otra mano, hasta que vuelva a ser mano.</small></li>
         <li class="ar" aria-hidden="true">→</li>
         <li class="fs" data-step="3"><span class="n">3</span><b>Alquimizado personalizado</b><small>Elegí color, fondo, medidas y soporte.</small></li>
         <li class="ar" aria-hidden="true">→</li>
@@ -357,7 +408,7 @@
             <div class="sim-screen" id="cam-screen">
               <video id="video" autoplay playsinline muted></video>
               <canvas id="skeleton" class="sk"></canvas>
-              <div class="guide"><div><span>Posicioná tu mano abierta</span></div></div>
+              <div class="guide"><div><span>Mostrá tu mano abierta para escanearla</span></div></div>
               <div id="scanner-effect" class="scan hidden"></div>
               <div class="stat"><i id="camera-dot" class="warn"></i><span id="camera-status">Cámara apagada</span></div>
               <button id="btn-switch-camera" class="cam-sw" title="Cambiar cámara" aria-label="Cambiar cámara">⟲</button>
@@ -369,17 +420,19 @@
                 <div class="ic">📷</div><h3>Cámara no disponible</h3><p>Conectá una cámara para moldear tu mano en 3D.</p>
                 <button id="btn-retry-camera" class="chip" style="margin-top:16px">Reintentar cámara</button>
               </div>
-              <button id="btn-capture" class="sbtn" type="button">Capturar</button>
+              <button id="btn-capture" class="sbtn" type="button">Escanear mano</button>
             </div>
           </div>
 
           <!-- Panel derecho: 3D alquimizado + comprar -->
           <div class="sim-panel">
             <div class="sim-screen" id="canvas-3d-container">
-              <div id="state-initial" class="ov ov-dark ov-init"><div class="ic">🏺</div><h3>Acá vas a ver tu modelo 3D</h3><p>Mostrá la mano abierta y capturá el gesto. Después vas a poder girarlo y personalizarlo antes de encargar tu pieza física.</p></div>
-              <div id="state-loading" class="ov ov-load hidden"><div class="spin"></div><h4 id="loading-title" style="margin:0 0 4px;font-size:17px">Refinando polígonos...</h4><p id="loading-description">Amasando el barro y aplicando facetas de diseño de alta precisión.</p><div class="bar"><i id="sculpt-progress"></i></div></div>
+              <div id="state-initial" class="ov ov-dark ov-init"><div class="ic">🏺</div><h3>Tu mano va a volverse arcilla</h3><p>Escaneá una mano: acá aparece como un cacho de arcilla sin forma. Con la otra mano lo vas puliendo y, de a poco, vuelve a ser tu mano.</p></div>
+              <div id="state-loading" class="ov ov-load hidden"><div class="spin"></div><h4 id="loading-title" style="margin:0 0 4px;font-size:17px">Amasando la forma...</h4><p id="loading-description">Integrando el gesto en una masa de arcilla suave.</p><div class="bar"><i id="sculpt-progress"></i></div></div>
               <div id="interactive-hint" class="hint">Arrastrá para rotar tu escultura</div>
-              <div class="art"><small>Modelo digital · vista previa</small><h4 id="artwork-title">"Estudio de Mano Facetada"</h4></div>
+              <div id="polish-meter" class="pm"><span id="pm-text">Pulido 0%</span><small style="display:block;margin-top:4px;font-weight:500;color:#aaaab1">☝ pulir · 🤏 estirar · ✊ quitar</small><small style="display:block;margin-top:2px;font-weight:500;color:#8f8f96">Podés comprar en cualquier momento</small><div class="bar"><i id="pm-bar"></i></div></div>
+              <div class="art"><small>Modelo digital · vista previa</small><h4 id="artwork-title">"Masa orgánica"</h4></div>
+              <button id="btn-redo" class="redo" type="button" title="Descartar esta escultura y volver a empezar en este modo">↺ Rehacer captura</button>
               <button id="btn-buy" class="sbtn is-off" type="button" aria-disabled="true">Comprar</button>
             </div>
           </div>
@@ -395,13 +448,18 @@
             <button id="btn-gallery-toggle" class="chip" type="button">🖼 Mi galería</button>
           </div>
           <div class="tg">
+            <button id="btn-tool-polish" class="chip mouse-only on" type="button">☝ Pulir</button>
+            <button id="btn-tool-stretch" class="chip mouse-only" type="button">🤏 Estirar</button>
+            <button id="btn-tool-carve" class="chip mouse-only" type="button">✊ Quitar</button>
+            <button id="btn-mouse" class="chip polish-only" type="button" title="Pulir con el mouse en lugar de la cámara">🖱 Pulir con mouse</button>
+            <button id="btn-finish" class="chip polish-only" type="button">✨ Dar forma final</button>
             <button id="btn-alchemy-cta" class="chip alq cap-only" type="button">✨ Personalizar con alquimia</button>
             <button id="btn-save-gallery" class="chip cap-only" type="button">🔒 Guardar escultura</button>
             <button id="btn-download" class="chip cap-only" type="button" title="Descargar captura 3D">⬇ Descargar</button>
             <button id="btn-reset" class="chip cap-only" type="button">↻ Nueva escultura</button>
           </div>
         </div>
-        <p class="sim-note">La IA extrae la pose de tus dedos y elimina el fondo real. El modelo digital es una vista previa: al confirmar el encargo lo usamos como base para tu escultura en arcilla.</p>
+        <p class="sim-note">La cámara lee la pose de tu mano y la convierte en una masa de arcilla; con la otra mano la pulís (☝ índice), la estirás (🤏 pellizco) o le sacás material (✊ puño) hasta que vuelve a ser mano. El modelo digital es una vista previa: al confirmar el encargo lo usamos como base para tu escultura en arcilla.</p>
       </div>
       <div class="hero-head">
         <div><p class="eyebrow">Identidad digital · materia viva</p><h1>Diseñá tu mano.<br><span class="grad">Recibí arte.</span></h1></div>
@@ -409,7 +467,7 @@
       </div>
       <section class="game-guide" aria-labelledby="game-guide-title">
         <div><p class="kicker">Modalidad del juego</p><h2 id="game-guide-title">Jugá con tu gesto y convertílo en una obra.</h2><p>Es una experiencia creativa guiada por cámara: explorás una versión 3D de tu mano, la transformás visualmente y, si querés, iniciás un encargo artesanal.</p></div>
-        <div><h3>Qué podés hacer</h3><ul class="guide-list"><li><span class="bullet">1</span><span><b>Explorar:</b> activá la cámara y probá distintas poses con la mano abierta.</span></li><li><span class="bullet">2</span><span><b>Crear:</b> capturá el gesto y observá cómo se genera el modelo 3D.</span></li><li><span class="bullet">3</span><span><b>Personalizar:</b> girá el modelo y elegí color, fondo, tamaño y soporte.</span></li><li><span class="bullet">4</span><span><b>Guardar o encargar:</b> conservá el diseño en tu galería o continuá con el pedido.</span></li></ul></div>
+        <div><h3>Qué podés hacer</h3><ul class="guide-list"><li><span class="bullet">1</span><span><b>Explorar:</b> activá la cámara y probá distintas poses con la mano abierta.</span></li><li><span class="bullet">2</span><span><b>Crear:</b> escaneá tu mano: se vuelve un cacho de arcilla y la pulís con la otra hasta que recupera su forma.</span></li><li><span class="bullet">3</span><span><b>Personalizar:</b> girá el modelo y elegí color, fondo, tamaño y soporte.</span></li><li><span class="bullet">4</span><span><b>Guardar o encargar:</b> conservá el diseño en tu galería o continuá con el pedido.</span></li></ul></div>
       </section>
       <aside class="reality-ad" aria-labelledby="reality-ad-title"><div><p class="ad-label">Del diseño digital a la obra hecha a mano</p><h3 id="reality-ad-title">Lo que ves acá es el croquis. <span class="grad">La pieza final es una escultura real.</span></h3><p>El modelo 3D es una guía visual para crear tu encargo: <b>no es el producto terminado ni una impresión del croquis.</b> La obra se realiza físicamente en arcilla, con trabajo y terminaciones artesanales. Mirá ejemplos reales del estudio en la galería.</p><div class="ad-proof"><img src="imagen13.png" alt="Ejemplo de obra real del estudio" loading="lazy"><span><b>Obras reales, hechas en el estudio</b>La pieza encargada se crea a partir de tu diseño y puede tener variaciones propias del trabajo artesanal.</span></div></div><a class="button primary" href="#obras">Ver obras reales ↓</a></aside>      <section class="funnel-guide" aria-labelledby="funnel-title"><h3 id="funnel-title">Del juego al encargo</h3><p>Este es el recorrido completo; podés disfrutar el simulador y guardar tu creación antes de decidir si querés pedir la pieza física.</p><ol class="funnel-list"><li><b>Entrá al simulador</b><br>Iniciá sesión para capturar y guardar diseños.</li><li><b>Capturá tu mano</b><br>La cámara detecta el gesto en tu dispositivo.</li><li><b>Diseñá tu pieza</b><br>Personalizá la vista 3D y confirmá los detalles.</li><li><b>Confirmá el pedido</b><br>Revisá el resumen y aboná la seña indicada.</li><li><b>Coordiná la entrega</b><br>El estudio acuerda saldo, producción y envío.</li></ol></section>
     </div></section>
@@ -601,6 +659,7 @@
   <div class="modal" id="modal"><button aria-label="Cerrar imagen" onclick="closeModal()">×</button><img id="modalImage" alt="Pieza ampliada"></div>
   <script>document.getElementById('menu').addEventListener('click',()=>document.getElementById('links').classList.toggle('open'));document.getElementById('waitlistForm').addEventListener('submit',e=>{e.preventDefault();const email=document.getElementById('userEmail').value;window.location.href=`mailto:panterasamastudio@tumanoenescultura.com?subject=Reserva de Cupo&body=Hola, quiero mas informacion. Email: ${encodeURIComponent(email)}`});const modal=document.getElementById('modal'),modalImage=document.getElementById('modalImage');function openModal(src){modalImage.src=src;modal.classList.add('active')}function closeModal(){modal.classList.remove('active')}modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
@@ -625,26 +684,29 @@ const customizationPreview=$('customization-preview'),previewSurfaceLabel=$('pre
 // --- Estado ---
 let stream=null,cameraStartQueue=Promise.resolve(),cameraFrameRequestId=null,cameraSessionId=0,lastCameraDeviceId=null,useFacingMode="user";
 let isCaptured=false,customized=false,currentClayColor=0xb06c4d,galleryItems=[],clearGalleryClickCount=0,artworkCustomization={};
-let scene,camera3D,renderer,controls,handMeshGroup,pedestal,wallBackdrop,wallCanvasFrame,canvasPanel,forearmCylinder;
-let jointSpheres=[],boneCylinders=[],isRotatingPedestal=true;
+let scene,camera3D,renderer,controls,handMeshGroup,handSurface,pedestal,wallBackdrop,wallCanvasFrame,canvasPanel;
+let handKeyLight,handFillLight,handRimLight;
+let jointSpheres=[],boneCylinders=[],forearmCylinder,isRotatingPedestal=true,mode='facet',busy=false;
 
 // --- Pasos del flujo (croquis) ---
-const STEP_LABELS={1:'Listo para capturar',2:'Generando tu escultura…',3:'Modelo listo · personalizá',4:'Confirmá tu encargo'};
+let STEP_LABELS={1:'Listo para capturar',2:'Generando tu escultura…',3:'Modelo listo · personalizá',4:'Confirmá tu encargo'};
 function setStep(n){
   document.querySelectorAll('#flow .fs').forEach(li=>{const k=+li.dataset.step;li.classList.toggle('on',k===n);li.classList.toggle('done',k<n)});
   simBarState.textContent=STEP_LABELS[n];
 }
 function setDot(kind){cameraDot.className=kind||''}
 function clearSkeleton(){skCtx.clearRect(0,0,skeleton.width,skeleton.height)}
-function drawSkeleton(lm){
+function drawSkeleton(input){
+  const list=!input?[]:Array.isArray(input[0])?input:[input];
   const w=video.videoWidth||640,h=video.videoHeight||480;
   if(skeleton.width!==w||skeleton.height!==h){skeleton.width=w;skeleton.height=h}
   skCtx.clearRect(0,0,w,h);
-  if(!lm)return;
-  skCtx.lineWidth=Math.max(2,w/220);skCtx.lineCap='round';skCtx.strokeStyle='rgba(240,43,145,.95)';skCtx.shadowColor='#f02b91';skCtx.shadowBlur=8;
-  getHandConnections().forEach(([a,b])=>{skCtx.beginPath();skCtx.moveTo(lm[a].x*w,lm[a].y*h);skCtx.lineTo(lm[b].x*w,lm[b].y*h);skCtx.stroke()});
-  skCtx.shadowBlur=0;skCtx.fillStyle='#fff';
-  lm.forEach(p=>{skCtx.beginPath();skCtx.arc(p.x*w,p.y*h,Math.max(2.5,w/190),0,Math.PI*2);skCtx.fill()});
+  list.forEach(lm=>{
+    skCtx.lineWidth=Math.max(2,w/220);skCtx.lineCap='round';skCtx.strokeStyle='rgba(240,43,145,.95)';skCtx.shadowColor='#f02b91';skCtx.shadowBlur=8;
+    getHandConnections().forEach(([a,b])=>{skCtx.beginPath();skCtx.moveTo(lm[a].x*w,lm[a].y*h);skCtx.lineTo(lm[b].x*w,lm[b].y*h);skCtx.stroke()});
+    skCtx.shadowBlur=0;skCtx.fillStyle='#fff';
+    lm.forEach(p=>{skCtx.beginPath();skCtx.arc(p.x*w,p.y*h,Math.max(2.5,w/190),0,Math.PI*2);skCtx.fill()});
+  });
 }
 
 // --- Motor 3D ---
@@ -681,6 +743,7 @@ function init3DStudio(){
 
   handMeshGroup=new THREE.Group();handMeshGroup.position.y=-25;scene.add(handMeshGroup);
   buildHandPlaceholders();
+  createHandLighting();
   animate();
   window.addEventListener('resize',onWindowResize);
   if('ResizeObserver' in window)new ResizeObserver(onWindowResize).observe(canvas3DContainer);
@@ -690,6 +753,22 @@ function onWindowResize(){
   if(!w||!h)return;
   camera3D.aspect=w/h;camera3D.updateProjectionMatrix();renderer.setSize(w,h);
 }
+function makeClayBumpTexture(){
+  const size=256,canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+  const ctx=canvas.getContext('2d'),image=ctx.createImageData(size,size);
+  // Relieve fino e irregular: pequeñas variaciones de arcilla amasada, sin aspecto granulado.
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const i=(y*size+x)*4;
+    const wave=Math.sin(x*.19+Math.sin(y*.09)*2.2)*2.2+Math.sin(y*.23+Math.sin(x*.07)*1.7)*1.8;
+    const noise=(Math.random()-.5)*5;
+    const value=Math.max(0,Math.min(255,128+wave+noise));
+    image.data[i]=image.data[i+1]=image.data[i+2]=value;image.data[i+3]=255;
+  }
+  ctx.putImageData(image,0,0);
+  const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(1.5,1.5);
+  texture.anisotropy=4;return texture;
+}
+// Modo facetado: constructor original (articulaciones, huesos y antebrazo facetados).
 function buildHandPlaceholders(){
   const mat=new THREE.MeshStandardMaterial({color:currentClayColor,roughness:0.95,metalness:0.02,flatShading:true});
   const jointGeo=new THREE.SphereGeometry(1,6,5);
@@ -700,6 +779,24 @@ function buildHandPlaceholders(){
   forearmCylinder.castShadow=true;forearmCylinder.receiveShadow=true;forearmCylinder.visible=false;handMeshGroup.add(forearmCylinder);
   const palmGeo=new THREE.SphereGeometry(1,5,4);
   for(let i=0;i<8;i++){const s=new THREE.Mesh(palmGeo,mat);s.castShadow=true;s.receiveShadow=true;s.visible=false;handMeshGroup.add(s);jointSpheres.push(s)}
+  buildClaySurface();
+}
+// Modo arcilla: superficie de arcilla (marching cubes).
+function buildClaySurface(){
+  if(!THREE.MarchingCubes)return;
+  const mat=new THREE.MeshStandardMaterial({color:currentClayColor,roughness:1,metalness:0,bumpMap:makeClayBumpTexture(),bumpScale:0.24});
+  // Marching Cubes une los volúmenes en una sola superficie orgánica, sin cortes entre falanges.
+  handSurface=new THREE.MarchingCubes(36,mat,true,false);
+  handSurface.isolation=72;handSurface.scale.set(140,140,140);handSurface.visible=false;
+  handSurface.castShadow=true;handSurface.receiveShadow=true;handMeshGroup.add(handSurface);
+}
+function createHandLighting(){
+  handKeyLight=new THREE.PointLight(0xffe4c2,2.2,280,1.55);
+  handKeyLight.position.set(-80,105,115);handKeyLight.castShadow=false;handMeshGroup.add(handKeyLight);
+  handFillLight=new THREE.PointLight(0xd7e5ff,1.05,250,1.8);
+  handFillLight.position.set(95,10,80);handMeshGroup.add(handFillLight);
+  handRimLight=new THREE.PointLight(0xffbd83,1.7,300,1.6);
+  handRimLight.position.set(15,80,-105);handMeshGroup.add(handRimLight);
 }
 function getHandConnections(){return[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[0,9],[9,10],[10,11],[11,12],[0,13],[13,14],[14,15],[15,16],[0,17],[17,18],[18,19],[19,20],[5,9],[9,13],[13,17]]}
 function getJointSize(i){
@@ -716,7 +813,7 @@ function getBoneThickness(s,e){
   if([3,7,11,15,19].includes(s))return 3.0;
   return 4.2;
 }
-function updateClayMaterials(){handMeshGroup.traverse(n=>{if(n.isMesh)n.material.color.setHex(currentClayColor)})}
+function updateClayMaterials(){handMeshGroup.traverse(n=>{if((n.isMesh||n.isImmediateRenderObject)&&n.material&&n.material.color)n.material.color.setHex(currentClayColor)})}
 function setActiveClayButton(active){
   [clayTerracotta,clayGray,clayWhite].forEach(b=>b.classList.remove('on'));
   active.classList.add('on');
@@ -727,6 +824,7 @@ function setActiveClayButton(active){
 function animate(){
   requestAnimationFrame(animate);
   if(isRotatingPedestal&&isCaptured){handMeshGroup.rotation.y+=0.005;pedestal.rotation.y+=0.005}
+  tickPolish();
   controls.update();renderer.render(scene,camera3D);
 }
 
@@ -734,23 +832,244 @@ function animate(){
 let handsDetector,isHandsModelLoaded=false;
 function initMediaPipe(){
   handsDetector=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
-  handsDetector.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:0.65,minTrackingConfidence:0.65});
+  handsDetector.setOptions({maxNumHands:mode==='clay'?2:1,modelComplexity:1,minDetectionConfidence:0.65,minTrackingConfidence:0.65});
   handsDetector.onResults(onHandResults);
   setDot('warn');
   cameraStatusText.textContent='Cargando red neuronal...';
 }
-function onHandResults(results){
-  if(!isHandsModelLoaded){
-    isHandsModelLoaded=true;
-    setDot('');
-    cameraStatusText.textContent='Escultor 3D activo e inteligente';
-    stateInitial.classList.add('off');
-  }
-  if(isCaptured)return;
-  if(results.multiHandLandmarks&&results.multiHandLandmarks.length>0){
-    drawHand3D(results.multiHandLandmarks[0]);drawSkeleton(results.multiHandLandmarks[0]);camScreen.classList.add('hand-on');
-  }else{hideHand3D();drawSkeleton(null);camScreen.classList.remove('hand-on')}
+// Fases: 'scan' (mostrar mano) -> 'scanning' (leyendo) -> 'polish' (pulir con la otra mano) -> 'done'
+let phase='scan',lastScan=null,scanFrames=[],targetField=null,scratch=null,polishers=[],finishing=false,finishTicks=0,polishTick=0,iou0=0;
+let mouseMode=false,mouseDown=false,mousePoint=null,mouseBound=false,polishCursors=[];
+const ISO=72,pmBar=$('pm-bar'),pmText=$('pm-text'),btnMouse=$('btn-mouse'),btnFinish=$('btn-finish');
+
+const GESTURE_COLORS={polish:0xf02b91,stretch:0x4fd1ff,carve:0xffa24d};
+const GESTURE_TEXT={polish:'☝ Puliendo con el índice',stretch:'🤏 Estirando la arcilla (pellizco)',carve:'✊ Quitando arcilla (puño)'};
+let handOverlays=[],mouseTool='polish';
+// ☝ índice = pulir · 🤏 pellizco pulgar+índice = estirar · ✊ puño = quitar
+function gestureOf(lm){
+  const d=(a,b)=>Math.hypot(lm[a].x-lm[b].x,lm[a].y-lm[b].y),palm=d(0,9)||1;
+  if(d(4,8)<palm*.25)return 'stretch';
+  if([[8,6],[12,10],[16,14],[20,18]].filter(([t,p])=>d(t,0)<d(p,0)).length>=4)return 'carve';
+  return 'polish';
 }
+// La mano que pule también se dibuja en el 3D (líneas + articulaciones) para ver dónde estás actuando.
+function ensureOverlays(){
+  if(handOverlays.length||!handMeshGroup)return;
+  for(let i=0;i<2;i++){
+    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(getHandConnections().length*6),3));
+    const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(63),3));
+    const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xf02b91,transparent:true,opacity:.95,depthTest:false}));
+    const points=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:5,transparent:true,depthTest:false}));
+    const g=new THREE.Group();[lines,points].forEach(o=>{o.frustumCulled=false;o.renderOrder=11;g.add(o)});
+    g.visible=false;handMeshGroup.add(g);handOverlays.push({g,lines,points});
+  }
+}
+function updateHandOverlay(i,lm,color){
+  ensureOverlays();const o=handOverlays[i];if(!o)return;
+  const k=175,P=lm.map(p=>[-(p.x-.5)*k*1.35,-(p.y-.5)*k,-p.z*k*1.15+36]);
+  const la=o.lines.geometry.attributes.position,pa=o.points.geometry.attributes.position;
+  getHandConnections().forEach(([a,b],n)=>la.array.set([...P[a],...P[b]],n*6));
+  P.forEach((p,n)=>pa.array.set(p,n*3));
+  la.needsUpdate=true;pa.needsUpdate=true;o.lines.material.color.setHex(color);o.g.visible=true;
+}
+function hideOverlays(){handOverlays.forEach(o=>o.g.visible=false)}
+
+function onHandResultsClay(results){
+  if(!isHandsModelLoaded){isHandsModelLoaded=true;setDot('');cameraStatusText.textContent='Mostrá tu mano abierta para escanearla'}
+  if(isCaptured)return;
+  const hands=results.multiHandLandmarks||[],now=performance.now();
+  if(!hands.length){
+    drawSkeleton(null);camScreen.classList.remove('hand-on');polishers=[];hideOverlays();
+    if(phase==='scan')cameraStatusText.textContent='Mostrá tu mano abierta para escanearla';
+    else if(phase==='polish')cameraStatusText.textContent='Acercá la otra mano a la arcilla';
+    return;
+  }
+  drawSkeleton(hands);camScreen.classList.add('hand-on');
+  const copy=lm=>lm.map(p=>({x:p.x,y:p.y,z:p.z}));
+  if(phase==='scan'){lastScan={lm:copy(hands[0]),t:now};cameraStatusText.textContent='Mano detectada · tocá "Escanear mano"'}
+  else if(phase==='scanning'){scanFrames.push(copy(hands[0]));cameraStatusText.textContent='Escaneando… mantené la mano quieta'}
+  else if(phase==='polish'){
+    const size=handSurface.size,k=175;
+    const next=hands.slice(0,2).map((lm,idx)=>{
+      const g=gestureOf(lm),a=g==='stretch'?[lm[4],lm[8]]:g==='carve'?[lm[9]]:[lm[8]];
+      const bx=a.reduce((s,p)=>s+p.x,0)/a.length,by=a.reduce((s,p)=>s+p.y,0)/a.length;
+      const lx=-(bx-.5)*k*1.35,ly=-(by-.5)*k,cx=(.5+lx/280)*size,cy=(.5+ly/280)*size,prev=polishers[idx];
+      if(g==='stretch'&&prev&&prev.g==='stretch'&&now-prev.t<300){      // arrastrar: la arcilla acompaña al pellizco
+        let dx=cx-prev.cx,dy=cy-prev.cy;const m=Math.hypot(dx,dy);
+        if(m>3){dx*=3/m;dy*=3/m}
+        if(m>.05)advectAt(cx,cy,null,dx,dy,0,4);
+      }
+      updateHandOverlay(idx,lm,GESTURE_COLORS[g]);
+      return{g,lx,ly,cx,cy,t:now};
+    });
+    for(let i=next.length;i<2;i++)if(handOverlays[i])handOverlays[i].g.visible=false;
+    polishers=next;cameraStatusText.textContent=GESTURE_TEXT[next[0].g];
+  }
+}
+
+// Los valores del campo de arcilla tienen picos enormes; se comprimen para que el pulido avance de forma gradual.
+function compressField(){const f=handSurface.field;for(let i=0;i<f.length;i++){const v=f[i];if(v>ISO)f[i]=ISO+Math.min(128,Math.log(v/ISO)*45)}}
+
+// Forma "objetivo": la mano escaneada como campo de arcilla (la misma geometría de antes).
+function buildHandField(lm){
+  const k=175,pts=[];
+  for(let i=0;i<21;i++)pts.push(new THREE.Vector3(-(lm[i].x-0.5)*k*1.35,-(lm[i].y-0.5)*k,-lm[i].z*k*1.15));
+  handSurface.reset();
+  const addVolume=(p,strength)=>handSurface.addBall(0.5+p.x/280,0.5+p.y/280,0.5+p.z/280,strength,32);
+  getHandConnections().forEach(([a,b])=>{
+    const from=pts[a],to=pts[b],steps=Math.max(1,Math.ceil(from.distanceTo(to)/10));
+    const palmLink=(a===0||a===5||a===9||a===13||a===17)&&(b===5||b===9||b===13||b===17);
+    for(let s=0;s<=steps;s++)addVolume(from.clone().lerp(to,s/steps),palmLink?0.30:0.23);
+  });
+  [[0,5,.45],[0,9,.48],[0,13,.5],[0,17,.48],[5,9,.5],[9,13,.5],[13,17,.5],[0,2,.5]].forEach(([a,b,t])=>addVolume(pts[a].clone().lerp(pts[b],t),.34));
+  handSurface.blur(0.22);compressField();
+  return pts;
+}
+// Punto de partida: un cacho de arcilla amorfo, centrado donde estaba la mano.
+function buildClayLump(pts){
+  const c=new THREE.Vector3();pts.forEach(p=>c.add(p));c.multiplyScalar(1/pts.length);
+  handSurface.reset();
+  const r=a=>(Math.random()-.5)*a,u=.045;
+  [[0,0,0,.95],[1.2,.8,.4,.62],[-1.3,.5,-.3,.6],[.6,-1.4,.6,.52],[-.7,-1.1,-.5,.5],[.3,1.6,-.4,.46]].forEach(([dx,dy,dz,s])=>{
+    handSurface.addBall(.5+c.x/280+(dx+r(.8))*u,.5+c.y/280+(dy+r(.8))*u,.5+c.z/280+(dz+r(.5))*u,s,32);
+  });
+  handSurface.blur(0.3);compressField();
+}
+function averageLandmarks(frames){
+  const n=frames.length;
+  return frames[0].map((_,i)=>({x:frames.reduce((s,f)=>s+f[i].x,0)/n,y:frames.reduce((s,f)=>s+f[i].y,0)/n,z:frames.reduce((s,f)=>s+f[i].z,0)/n}));
+}
+// Parecido entre la arcilla actual y la mano objetivo (0..1).
+function clayMatch(){
+  const f=handSurface.field,t=targetField;let inter=0,uni=0;
+  for(let i=0;i<f.length;i++){const a=f[i]>=ISO,b=t[i]>=ISO;if(a&&b)inter++;if(a||b)uni++}
+  return uni?inter/uni:1;
+}
+// Pulido: dentro del pincel la arcilla se alisa y se acerca a la mano. cz=null => pincel en columna (de punta a punta en profundidad).
+function polishAt(cx,cy,cz,radius,rate){
+  const size=handSurface.size,s2=size*size,f=handSurface.field,t=targetField;
+  if(!scratch||scratch.length!==f.length)scratch=new Float32Array(f.length);
+  scratch.set(f);const src=scratch;
+  const x0=Math.max(1,Math.floor(cx-radius)),x1=Math.min(size-2,Math.ceil(cx+radius)),y0=Math.max(1,Math.floor(cy-radius)),y1=Math.min(size-2,Math.ceil(cy+radius));
+  const z0=cz==null?1:Math.max(1,Math.floor(cz-radius)),z1=cz==null?size-2:Math.min(size-2,Math.ceil(cz+radius));
+  for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const dx=x-cx,dy=y-cy,dz=cz==null?0:z-cz,d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d>radius)continue;
+    const i=s2*z+size*y+x,q=1-d/radius,w=q*q*(3-2*q);
+    const nb=(src[i-1]+src[i+1]+src[i-size]+src[i+size]+src[i-s2]+src[i+s2])/6;
+    f[i]=src[i]+((nb*.3+t[i]*.7)-src[i])*rate*w;
+  }
+}
+// La arcilla "tiende" a ser mano: mientras se pule, toda la masa se acerca muy de a poco al objetivo.
+function drift(r){const f=handSurface.field,t=targetField;for(let i=0;i<f.length;i++)f[i]+=(t[i]-f[i])*r}
+// Estirar: la arcilla dentro del pincel se desplaza junto con el gesto (muestreo trilineal hacia atrás).
+function advectAt(cx,cy,cz,dx,dy,dz,radius){
+  const size=handSurface.size,s2=size*size,f=handSurface.field;
+  if(!scratch||scratch.length!==f.length)scratch=new Float32Array(f.length);
+  scratch.set(f);const src=scratch,lim=size-2.001;
+  const cl=v=>Math.max(1,Math.min(lim,v));
+  const x0=Math.max(1,Math.floor(cx-radius)),x1=Math.min(size-2,Math.ceil(cx+radius)),y0=Math.max(1,Math.floor(cy-radius)),y1=Math.min(size-2,Math.ceil(cy+radius));
+  const z0=cz==null?1:Math.max(1,Math.floor(cz-radius)),z1=cz==null?size-2:Math.min(size-2,Math.ceil(cz+radius));
+  for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const ex=x-cx,ey=y-cy,ez=cz==null?0:z-cz,d=Math.sqrt(ex*ex+ey*ey+ez*ez);if(d>radius)continue;
+    const q=1-d/radius,w=q*q*(3-2*q);
+    const sx=cl(x-dx*w),sy=cl(y-dy*w),sz=cl(z-dz*w),ix=Math.floor(sx),iy=Math.floor(sy),iz=Math.floor(sz),fx=sx-ix,fy=sy-iy,fz=sz-iz;
+    const b=s2*iz+size*iy+ix,L=(a,c,t)=>a+(c-a)*t;
+    const c00=L(src[b],src[b+1],fx),c10=L(src[b+size],src[b+size+1],fx),c01=L(src[b+s2],src[b+s2+1],fx),c11=L(src[b+size+s2],src[b+size+s2+1],fx);
+    f[s2*z+size*y+x]=L(L(c00,c10,fy),L(c01,c11,fy),fz);
+  }
+}
+// Quitar: la arcilla dentro del pincel se va desprendiendo.
+function carveAt(cx,cy,cz,radius,rate){
+  const size=handSurface.size,s2=size*size,f=handSurface.field;
+  const x0=Math.max(1,Math.floor(cx-radius)),x1=Math.min(size-2,Math.ceil(cx+radius)),y0=Math.max(1,Math.floor(cy-radius)),y1=Math.min(size-2,Math.ceil(cy+radius));
+  const z0=cz==null?1:Math.max(1,Math.floor(cz-radius)),z1=cz==null?size-2:Math.min(size-2,Math.ceil(cz+radius));
+  for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const ex=x-cx,ey=y-cy,ez=cz==null?0:z-cz,d=Math.sqrt(ex*ex+ey*ey+ez*ez);if(d>radius)continue;
+    const q=1-d/radius,i=s2*z+size*y+x;f[i]-=f[i]*rate*q*q*(3-2*q);
+  }
+}
+function ensureCursors(){
+  if(polishCursors.length||!scene)return;
+  for(let i=0;i<3;i++){
+    const m=new THREE.Mesh(new THREE.SphereGeometry(6,16,12),new THREE.MeshBasicMaterial({color:0xf02b91,transparent:true,opacity:.8,depthTest:false}));
+    m.renderOrder=10;m.visible=false;scene.add(m);polishCursors.push(m);
+  }
+}
+function tickPolish(){
+  if(phase!=='polish'||!handSurface||!targetField)return;
+  ensureCursors();
+  const now=performance.now(),spots=[];let tendency=false;
+  polishers.forEach(p=>{
+    if(now-p.t>=300)return;
+    if(p.g==='polish'){polishAt(p.cx,p.cy,null,3.6,.1);tendency=true}
+    else if(p.g==='carve')carveAt(p.cx,p.cy,null,4,.22);
+    spots.push([p.lx,p.ly,40,GESTURE_COLORS[p.g]]);
+  });
+  if(mouseDown&&mousePoint){
+    const m=mousePoint;
+    if(mouseTool==='polish'){polishAt(m.cx,m.cy,m.cz,4.2,.12);tendency=true}
+    else if(mouseTool==='carve')carveAt(m.cx,m.cy,m.cz,4,.22);
+    spots.push([m.lx,m.ly,m.lz,GESTURE_COLORS[mouseTool]]);
+  }
+  if(tendency)drift(.004);                       // solo al pulir la masa "tiende" a ser mano; estirar y quitar son libres
+  if(finishing){drift(.12);if(++finishTicks>45){finishPolish();return}}
+  polishCursors.forEach((c,i)=>{const s=spots[i];c.visible=!!s;if(s){c.material.color.setHex(s[3]);c.position.copy(handMeshGroup.localToWorld(new THREE.Vector3(s[0],s[1],s[2])))}});
+  if(++polishTick%6===0)updateProgress();
+}
+function updateProgress(){
+  const m=clayMatch(),pct=Math.max(0,Math.min(1,(m-iou0)/(.9-iou0)));
+  pmBar.style.width=Math.round(pct*100)+'%';pmText.textContent='Pulido '+Math.round(pct*100)+'%';
+  if(m>=.9)finishPolish();
+}
+function finishPolish(asIs){
+  if(phase!=='polish')return;
+  phase='done';finishing=false;polishers=[];mouseDown=false;
+  if(!asIs)handSurface.field.set(targetField);   // asIs: se queda tal como la dejaste
+  if(mouseMode)setMouseMode(false);
+  polishCursors.forEach(c=>c.visible=false);hideOverlays();
+  isCaptured=true;isRotatingPedestal=true;
+  sim.classList.remove('is-polishing');sim.classList.add('is-captured');
+  interactiveHint.classList.add('show');
+  btnBuy.classList.remove('is-off');btnBuy.setAttribute('aria-disabled','false');
+  artworkTitle.textContent=generarTituloEsculturaAleatorio();
+  cameraStatusText.textContent='Escultura lista';drawSkeleton(null);camScreen.classList.remove('hand-on');
+  setStep(3);showToast(asIs?'Dejamos tu arcilla tal como la pulíste. Personalizala.':'¡La arcilla volvió a ser tu mano! Personalizala.','check');
+}
+
+// Pulido con mouse (alternativa a la cámara): ☝ Pulir / 🤏 Estirar / ✊ Quitar
+function setMouseMode(on){
+  mouseMode=on;if(controls)controls.enabled=!on;
+  btnMouse.classList.toggle('on',on);sim.classList.toggle('is-mouse',on);
+  if(renderer){renderer.domElement.style.cursor=on?'crosshair':'';renderer.domElement.style.touchAction=on?'none':''}
+  showToast(on?'Elegí una herramienta y mantené el clic sobre la masa':'Volvés a girar la escultura con el mouse','paint-bucket');
+}
+function bindMouseSculpt(){
+  if(mouseBound)return;mouseBound=true;
+  const el=renderer.domElement,ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),plane=new THREE.Plane(),dir=new THREE.Vector3(),center=new THREE.Vector3(),hit=new THREE.Vector3();
+  const aim=e=>{
+    const r=el.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ndc,camera3D);camera3D.getWorldDirection(dir);handMeshGroup.getWorldPosition(center);
+    plane.setFromNormalAndCoplanarPoint(dir,center);
+    if(!ray.ray.intersectPlane(plane,hit))return;
+    const l=handMeshGroup.worldToLocal(hit.clone()),size=handSurface.size;
+    const n={lx:l.x,ly:l.y,lz:l.z,cx:(.5+l.x/280)*size,cy:(.5+l.y/280)*size,cz:(.5+l.z/280)*size};
+    if(mouseTool==='stretch'&&mousePoint){
+      let dx=n.cx-mousePoint.cx,dy=n.cy-mousePoint.cy,dz=n.cz-mousePoint.cz;const m=Math.hypot(dx,dy,dz);
+      if(m>3){dx*=3/m;dy*=3/m;dz*=3/m}
+      if(m>.05)advectAt(n.cx,n.cy,n.cz,dx,dy,dz,4.2);
+    }
+    mousePoint=n;
+  };
+  el.addEventListener('pointerdown',e=>{if(!mouseMode||phase!=='polish')return;mouseDown=true;mousePoint=null;el.setPointerCapture(e.pointerId);aim(e)});
+  el.addEventListener('pointermove',e=>{if(mouseDown)aim(e)});
+  const up=()=>{mouseDown=false;mousePoint=null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+}
+btnMouse.addEventListener('click',()=>{if(phase!=='polish')return;bindMouseSculpt();setMouseMode(!mouseMode)});
+const toolBtns={polish:$('btn-tool-polish'),stretch:$('btn-tool-stretch'),carve:$('btn-tool-carve')};
+Object.entries(toolBtns).forEach(([k,b])=>b.addEventListener('click',()=>{mouseTool=k;Object.values(toolBtns).forEach(x=>x.classList.toggle('on',x===b))}));
+btnFinish.addEventListener('click',()=>{if(phase!=='polish')return;finishing=true;finishTicks=0;showToast('Dándole la forma final…','sparkles')});
+
+// --- Modo facetado (original) ---
 function drawHand3D(lm){
   const k=175,pts=[];
   for(let i=0;i<21;i++){
@@ -763,12 +1082,25 @@ function drawHand3D(lm){
   getHandConnections().forEach(([a,b],i)=>{alignCylinder(boneCylinders[i],pts[a],pts[b],getBoneThickness(a,b));boneCylinders[i].visible=true});
   alignCylinder(forearmCylinder,pts[0],new THREE.Vector3(pts[0].x,-100,pts[0].z),11);forearmCylinder.visible=true;
 }
-function hideHand3D(){jointSpheres.forEach(s=>s.visible=false);boneCylinders.forEach(b=>b.visible=false);forearmCylinder.visible=false}
+function hideHand3D(){jointSpheres.forEach(s=>s.visible=false);boneCylinders.forEach(b=>b.visible=false);if(forearmCylinder)forearmCylinder.visible=false}
 function alignCylinder(c,a,b,t){
   const d=new THREE.Vector3().subVectors(b,a),len=d.length();
   c.scale.set(t,len,t);c.position.copy(new THREE.Vector3().addVectors(a,b).multiplyScalar(0.5));
   d.normalize();c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d);
 }
+function onHandResultsFacet(results){
+  if(!isHandsModelLoaded){
+    isHandsModelLoaded=true;
+    setDot('');
+    cameraStatusText.textContent='Escultor 3D activo e inteligente';
+    stateInitial.classList.add('off');
+  }
+  if(isCaptured)return;
+  if(results.multiHandLandmarks&&results.multiHandLandmarks.length>0){
+    drawHand3D(results.multiHandLandmarks[0]);drawSkeleton(results.multiHandLandmarks[0]);camScreen.classList.add('hand-on');
+  }else{hideHand3D();drawSkeleton(null);camScreen.classList.remove('hand-on')}
+}
+function onHandResults(results){mode==='clay'?onHandResultsClay(results):onHandResultsFacet(results)}
 
 // --- Cámara ---
 const CAMERA_RETRY_DELAYS=[350,900];
@@ -846,11 +1178,63 @@ btnRetryCamera.addEventListener('click',()=>startCamera());
 btnStartCamera.addEventListener('click',()=>startCamera());
 window.addEventListener('pagehide',stopActiveCamera);
 
-// --- Captura ---
+// --- Escaneo ---
+function finishScan(){
+  stateLoading.classList.add('hidden');scannerEffect.classList.add('hidden');sculptProgress.style.width='0%';
+  if(scanFrames.length<3){phase='scan';showToast('No pudimos leer tu mano. Probá de nuevo, bien visible y quieta.','alert-triangle');return}
+  const pts=buildHandField(averageLandmarks(scanFrames));
+  targetField=handSurface.field.slice();           // la mano escaneada queda como "memoria" de la arcilla
+  buildClayLump(pts);iou0=clayMatch();             // lo que se ve es un cacho amorfo
+  handSurface.visible=true;stateInitial.classList.add('off');
+  phase='polish';finishing=false;polishers=[];isRotatingPedestal=false;
+  handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
+  sim.classList.add('is-polishing');btnCapture.classList.add('hidden');
+  btnBuy.classList.remove('is-off');btnBuy.setAttribute('aria-disabled','false');
+  pmBar.style.width='0%';pmText.textContent='Pulido 0%';
+  setStep(2);cameraStatusText.textContent='Pulí con la punta del índice de la otra mano';
+  showToast('Tu mano ya es un cacho de arcilla. Pulila con la otra mano.','sparkles');
+}
 btnCapture.addEventListener('click',()=>{
+  if(mode!=='clay'||phase!=='scan')return;
+  if(window.ClayHandAuth&&!ClayHandAuth.requireLogin('generate'))return;
+  if(!lastScan||performance.now()-lastScan.t>800){showToast('Poné tu mano abierta frente a la cámara para escanearla','alert-triangle');return}
+  phase='scanning';scanFrames=[lastScan.lm];
+  scannerEffect.classList.remove('hidden');stateLoading.classList.remove('hidden');
+  loadingTitle.textContent='Escaneando tu mano...';loadingDescription.textContent='Mantenela quieta: estamos leyendo su forma.';
+  let progress=0;
+  const timer=setInterval(()=>{
+    progress+=5;sculptProgress.style.width=progress+'%';
+    if(progress>=70){loadingTitle.textContent='Amasando la arcilla...';loadingDescription.textContent='Preparando la masa para que la pulas.'}
+    else if(progress>=35){loadingTitle.textContent='Pasando el gesto a materia...';loadingDescription.textContent='La forma se funde en un cacho de arcilla.'}
+    if(progress>=100){clearInterval(timer);finishScan()}
+  },80);
+});
+btnReset.addEventListener('click',()=>{
+  if(mode!=='clay')return;
+  phase='scan';isCaptured=false;finishing=false;customized=false;artworkCustomization={};isRotatingPedestal=true;
+  targetField=null;polishers=[];mouseDown=false;lastScan=null;scanFrames=[];
+  if(mouseMode)setMouseMode(false);
+  if(handSurface){handSurface.reset();handSurface.visible=false}
+  polishCursors.forEach(c=>c.visible=false);hideOverlays();
+  handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
+  handMeshGroup.scale.setScalar(1);handMeshGroup.position.y=-25;pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
+  wallBackdrop.material.map=null;wallBackdrop.material.color.setHex(0xded6ca);wallBackdrop.material.needsUpdate=true;
+  canvasPanel.material.map=null;canvasPanel.material.color.setHex(0xf1e2cf);canvasPanel.material.needsUpdate=true;
+  currentClayColor=0xb06c4d;setActiveClayButton(clayTerracotta);updateClayMaterials();
+  sim.classList.remove('is-captured','is-polishing');stateInitial.classList.remove('off');
+  interactiveHint.classList.remove('show');
+  btnCapture.classList.remove('hidden');
+  btnBuy.classList.add('is-off');btnBuy.setAttribute('aria-disabled','true');
+  drawSkeleton(null);setStep(1);
+  showToast('Listo para escanear otra mano','sparkles');
+});
+
+// --- Captura (modo facetado, original) ---
+btnCapture.addEventListener('click',()=>{
+  if(mode!=='facet')return;
   if(window.ClayHandAuth&&!ClayHandAuth.requireLogin('generate'))return;
   if(!jointSpheres.some(s=>s.visible)){showToast('Poné tu mano en el visor antes de capturar','alert-triangle');return}
-  isCaptured=true;isRotatingPedestal=false;setStep(2);
+  isCaptured=true;isRotatingPedestal=false;busy=true;setStep(2);
   scannerEffect.classList.remove('hidden');stateLoading.classList.remove('hidden');
   let progress=0;
   const timer=setInterval(()=>{
@@ -860,7 +1244,7 @@ btnCapture.addEventListener('click',()=>{
     else if(progress<95){loadingTitle.textContent='Cociendo en el horno cerámico...';loadingDescription.textContent='Vitrificando material mate áspero de terracota.'}
     else loadingTitle.textContent='Montando en pedestal...';
     if(progress>=100){
-      clearInterval(timer);
+      clearInterval(timer);busy=false;
       stateLoading.classList.add('hidden');scannerEffect.classList.add('hidden');
       sim.classList.add('is-captured');
       interactiveHint.classList.add('show');
@@ -875,6 +1259,7 @@ btnCapture.addEventListener('click',()=>{
   },80);
 });
 btnReset.addEventListener('click',()=>{
+  if(mode!=='facet')return;
   isCaptured=false;customized=false;artworkCustomization={};isRotatingPedestal=true;
   handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
   handMeshGroup.scale.setScalar(1);handMeshGroup.position.y=-25;pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
@@ -888,6 +1273,81 @@ btnReset.addEventListener('click',()=>{
   drawSkeleton(null);setStep(1);
   showToast('Torno listo para una nueva pose','sparkles');
 });
+
+// --- Selector de modo: facetado (original) / arcilla (escanear + pulir) ---
+const MODES={
+  facet:{
+    steps:{1:'Listo para capturar',2:'Generando tu escultura…',3:'Modelo listo · personalizá',4:'Confirmá tu encargo'},
+    step1:['Diseño de mano','Mostrá tu mano abierta a la cámara.'],step2:['Captura 🔒 Guardá','Tu gesto queda guardado en tu cuenta.'],
+    guide:'Posicioná tu mano abierta',capture:'Capturar',
+    initTitle:'Acá vas a ver tu modelo 3D',initText:'Mostrá la mano abierta y capturá el gesto. Después vas a poder girarlo y personalizarlo antes de encargar tu pieza física.',
+    loadTitle:'Refinando polígonos...',loadText:'Amasando el barro y aplicando facetas de diseño de alta precisión.',art:'"Estudio de Mano Facetada"',
+    note:'La IA extrae la pose de tus dedos y elimina el fondo real. El modelo digital es una vista previa: al confirmar el encargo lo usamos como base para tu escultura en arcilla.',
+    crear:'<b>Crear:</b> capturá el gesto y observá cómo se genera el modelo 3D.',
+    buyHint:'Primero capturá tu mano para poder comprar',status:'Escultor 3D activo e inteligente',toast:'Modo facetado: tu mano se esculpe en vivo',badge:'🔷 Modo facetado',redo:'↺ Rehacer captura'
+  },
+  clay:{
+    steps:{1:'Listo para escanear',2:'Pulí la arcilla con la otra mano',3:'Modelo listo · personalizá',4:'Confirmá tu encargo'},
+    step1:['Escaneá tu mano','Mostrala abierta y tocá Escanear.'],step2:['Pulí la arcilla 🔒','Con la otra mano, hasta que vuelva a ser mano.'],
+    guide:'Mostrá tu mano abierta para escanearla',capture:'Escanear mano',
+    initTitle:'Tu mano va a volverse arcilla',initText:'Escaneá una mano: acá aparece como un cacho de arcilla sin forma. Con la otra mano lo vas puliendo y, de a poco, vuelve a ser tu mano.',
+    loadTitle:'Escaneando tu mano...',loadText:'Mantenela quieta: estamos leyendo su forma.',art:'"Masa orgánica"',
+    note:'La cámara lee la pose de tu mano y la convierte en una masa de arcilla; con la otra mano la pulís (☝ índice), la estirás (🤏 pellizco) o le sacás material (✊ puño) hasta que vuelve a ser mano. El modelo digital es una vista previa: al confirmar el encargo lo usamos como base para tu escultura en arcilla.',
+    crear:'<b>Crear:</b> escaneá tu mano: se vuelve un cacho de arcilla y la pulís con la otra hasta que recupera su forma.',
+    buyHint:'Primero escaneá tu mano para poder comprar',status:'Mostrá tu mano abierta para escanearla',toast:'Modo arcilla: escaneá tu mano y pulila con la otra',badge:'🏺 Modo arcilla',redo:'↺ Rehacer escaneo'
+  }
+};
+function applyModeTexts(c){
+  const s=n=>document.querySelector('#flow [data-step="'+n+'"]');
+  [[1,c.step1],[2,c.step2]].forEach(([n,t])=>{s(n).querySelector('b').textContent=t[0];s(n).querySelector('small').textContent=t[1]});
+  document.querySelector('.guide span').textContent=c.guide;btnCapture.textContent=c.capture;
+  stateInitial.querySelector('h3').textContent=c.initTitle;stateInitial.querySelector('p').textContent=c.initText;
+  loadingTitle.textContent=c.loadTitle;loadingDescription.textContent=c.loadText;artworkTitle.textContent=c.art;
+  document.querySelector('.sim-note').textContent=c.note;$('mode-badge').textContent=c.badge;$('btn-redo').textContent=c.redo;
+  document.querySelectorAll('.guide-list li')[1].querySelector('span:last-child').innerHTML=c.crear;
+}
+// Deja el simulador en blanco (sin mezclar nada del modo anterior).
+function resetForMode(){
+  phase='scan';isCaptured=false;finishing=false;customized=false;artworkCustomization={};isRotatingPedestal=true;busy=false;
+  targetField=null;polishers=[];mouseDown=false;lastScan=null;scanFrames=[];
+  if(mouseMode)setMouseMode(false);
+  hideHand3D();hideOverlays();polishCursors.forEach(c=>c.visible=false);
+  if(handSurface){handSurface.reset();handSurface.visible=false}
+  handMeshGroup.rotation.set(0,0,0);pedestal.rotation.set(0,0,0);
+  handMeshGroup.scale.setScalar(1);handMeshGroup.position.y=-25;pedestal.visible=true;wallCanvasFrame.visible=false;wallCanvasFrame.scale.setScalar(1);
+  wallBackdrop.material.map=null;wallBackdrop.material.color.setHex(0xded6ca);wallBackdrop.material.needsUpdate=true;
+  canvasPanel.material.map=null;canvasPanel.material.color.setHex(0xf1e2cf);canvasPanel.material.needsUpdate=true;
+  currentClayColor=0xb06c4d;setActiveClayButton(clayTerracotta);updateClayMaterials();
+  sim.classList.remove('is-captured','is-polishing','is-mouse');
+  stateLoading.classList.add('hidden');scannerEffect.classList.add('hidden');sculptProgress.style.width='0%';
+  interactiveHint.classList.remove('show');btnCapture.classList.remove('hidden');
+  btnBuy.classList.add('is-off');btnBuy.setAttribute('aria-disabled','true');
+  drawSkeleton(null);camScreen.classList.remove('hand-on');
+}
+function setMode(next,force){
+  if(!force){
+    if(next===mode)return;
+    if(busy||phase==='scanning'){showToast('Esperá un momento: se está generando la escultura','info');return}
+    if((isCaptured||phase==='polish')&&!confirm('Cambiar de modo reinicia la escultura actual. ¿Querés seguir?'))return;
+  }
+  if(next==='clay'&&!handSurface){showToast('El modo arcilla no pudo cargar en este navegador','alert-triangle');return}
+  mode=next;resetForMode();
+  const c=MODES[mode];STEP_LABELS=c.steps;applyModeTexts(c);
+  [handKeyLight,handFillLight,handRimLight].forEach(l=>{if(l)l.visible=mode==='clay'});   // luces extra solo para la arcilla
+  stateInitial.classList.toggle('off',mode==='facet'&&isHandsModelLoaded);
+  sim.dataset.mode=mode;
+  document.querySelectorAll('.mode').forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+  if(handsDetector)handsDetector.setOptions({maxNumHands:mode==='clay'?2:1});
+  if(isHandsModelLoaded)cameraStatusText.textContent=c.status;
+  setStep(1);
+  if(!force)showToast(c.toast,'sparkles');
+}
+function initModes(){
+  $('btn-redo').addEventListener('click',()=>btnReset.click());
+  document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  if(!handSurface){const b=document.querySelector('.mode[data-mode="clay"]');b.disabled=true;b.title='No cargó la librería de arcilla'}
+  setMode('facet',true);
+}
 
 // --- Personalización y pedido ---
 function selectedCustomization(){
@@ -913,7 +1373,7 @@ function applyCustomization(){
   if(!scene||!handMeshGroup)return;
   const s=selectedCustomization();artworkCustomization=s;
   const hex=parseInt(s.handColor.slice(1),16);
-  handMeshGroup.traverse(n=>{if(n.isMesh&&n.material)n.material.color.setHex(hex)});
+  handMeshGroup.traverse(n=>{if((n.isMesh||n.isImmediateRenderObject)&&n.material)n.material.color.setHex(hex)});
   const setTex=(mesh)=>{if(!mesh)return;const prev=mesh.material.map;mesh.material.map=makeWallTexture(s);mesh.material.color.setHex(0xffffff);mesh.material.needsUpdate=true;if(prev)prev.dispose()};
   setTex(wallBackdrop);setTex(canvasPanel);
   const scale=s.size==='30 x 40 cm'?0.78:s.size==='70 x 100 cm'?1.2:1;
@@ -928,7 +1388,8 @@ function openOrder(){modalArtworkTitle.textContent=artworkTitle.textContent;moda
 btnAlchemyCTA.addEventListener('click',openCustomization);
 // COMPRAR: primero personalizá (paso 3), después el pedido (paso 4)
 btnBuy.addEventListener('click',()=>{
-  if(!isCaptured){showToast('Primero capturá tu mano para poder comprar','alert-triangle');return}
+  if(mode==='clay'&&phase==='polish')finishPolish(true);
+  if(!isCaptured){showToast(MODES[mode].buyHint,'alert-triangle');return}
   if(!customized){openCustomization();return}
   openOrder();
 });
@@ -1054,7 +1515,7 @@ document.addEventListener('keydown',e=>{
   init3DStudio();
   loadGallery();
   setActiveClayButton(clayTerracotta);
-  setStep(1);
+  initModes();
   // La cámara se pide con un clic. Si el permiso ya estaba concedido, arranca sola.
   if(navigator.permissions&&navigator.permissions.query){
     navigator.permissions.query({name:'camera'}).then(p=>{if(p.state==='granted')startCamera()}).catch(()=>{});
@@ -1064,4 +1525,3 @@ document.addEventListener('keydown',e=>{
   </script>
 </body>
 </html>
-
