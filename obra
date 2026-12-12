@@ -79,9 +79,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <!-- PIEZA INSIGNIA -->
   <article class="flag" aria-labelledby="flag-t">
     <div class="flag-img">
-      <img src="img/insignia-1.jpg" alt="Dos manos de arcilla, una rosada y una gris, entrelazadas sobre franjas de color y resina" onclick="openModal(this.src)">
-      <img src="img/insignia-2.jpg" alt="Detalle de rosas secas fijadas en resina dorada" onclick="openModal(this.src)">
-      <img src="img/insignia-3.jpg" alt="Detalle de la mano rosada con textura de arcilla" onclick="openModal(this.src)">
+      <img src="pulsoyceniza.jpg" alt="Dos manos de arcilla, una rosada y una gris, entrelazadas sobre franjas de color y resina" onclick="openModal(this.src)">
+      <img src="pulsoycenizadetalle.jpg" alt="Detalle de rosas secas fijadas en resina dorada" onclick="openModal(this.src)">
+      <img src="pulzoycenizacollage.jpg" alt="Detalle de la mano rosada con textura de arcilla" onclick="openModal(this.src)">
     </div>
     <div class="flag-info">
       <h3 id="flag-t">Dos manos, una sola materia: pieza insignia</h3>
@@ -99,32 +99,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <!-- SERIES -->
   <div class="serie"><div><h3>Manos y materia</h3><p>Arcilla, resina y color. El gesto de la mano se vuelve volumen y queda fijado.</p></div>
     <ul class="fotos">
-      <li><figure><img src="img/mano-azul-resina.jpg" alt="Mano azul en relieve emergiendo de una superficie de agua" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mano azul</b>Relieve en resina sobre pintura</figcaption></figure></li>
-      <li><figure><img src="img/manos-2011.jpg" alt="Pintura con muchas manos de colores sobre fondo blanco" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Manos, 2011</b>Pintura, primera serie de manos</figcaption></figure></li>
+      <li><figure><img src="masalladeloceano.jpeg" alt="Mano azul en relieve emergiendo de una superficie de agua" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mano azul</b>Relieve en resina sobre pintura</figcaption></figure></li>
+      <li><figure><img src="manosconcursoganadortorneosbonaerenses.jpg" alt="Pintura con muchas manos de colores sobre fondo blanco" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Manos, 2011</b>Pintura, primera serie de manos</figcaption></figure></li>
     </ul></div>
 
   <div class="serie"><div><h3>Agua, luna y umbral</h3><p>Superficies que envuelven y lunas que miran. Lo inconsciente aparece como agua profunda o como cielo.</p></div>
     <ul class="fotos">
-      <li><figure><img src="img/retrato-agua.jpg" alt="Retrato de una mujer con los ojos cerrados bajo el agua, blusa blanca" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Bajo el agua, 2023</b>Óleo y acrílico</figcaption></figure></li>
-      <li><figure><img src="img/luna-serpientes.jpg" alt="Figura sentada en una mano gigante frente a la luna, con serpientes y chakras" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Figura y luna</b>Pintura con serpientes y chakras</figcaption></figure></li>
-      <li><figure><img src="img/luna-roja.jpg" alt="Luna roja texturada sobre un mar oscuro, en marco negro" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Luna roja</b>Técnica mixta con textura, marco negro</figcaption></figure></li>
-      <li><figure><img src="img/nebulosa-azul.jpg" alt="Abstracto azul y turquesa con dos puntos de luz" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Nebulosa azul</b>Acrílico sobre tela</figcaption></figure></li>
+      <li><figure><img src="dentrodeloceanoobra.jpg" alt="Retrato de una mujer con los ojos cerrados bajo el agua, blusa blanca" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Bajo el agua, 2023</b>Óleo y acrílico</figcaption></figure></li>
+      <!-- FALTA FOTO: <li><figure><img src="img/luna-serpientes.jpg" alt="Figura sentada en una mano gigante frente a la luna, con serpientes y chakras" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Figura y luna</b>Pintura con serpientes y chakras</figcaption></figure></li> -->
+      <li><figure><img src="lunarojaobra.jpeg" alt="Luna roja texturada sobre un mar oscuro, en marco negro" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Luna roja</b>Técnica mixta con textura, marco negro</figcaption></figure></li>
+      <li><figure><img src="aguaobra.jpg" alt="Abstracto azul y turquesa con dos puntos de luz" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Nebulosa azul</b>Acrílico sobre tela</figcaption></figure></li>
     </ul></div>
 
   <div class="serie"><div><h3>Cosmos y felinos</h3><p>Siluetas de gato sobre cielos de aerosol y constelaciones dibujadas a mano.</p></div>
     <ul class="fotos">
-      <li><figure><img src="img/gato-rosa.jpg" alt="Silueta negra de gato sobre fondo rosa y amarillo con constelaciones naranjas" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Gato y constelaciones</b>Aerosol y acrílico</figcaption></figure></li>
-      <li><figure><img src="img/gato-luna-blanca.jpg" alt="Gato blanco junto a una esfera luminosa en un cielo estrellado" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Gato blanco</b>Aerosol sobre fondo negro</figcaption></figure></li>
+      <li><figure><img src="gatonegro.jpeg" alt="Silueta negra de gato sobre fondo rosa y amarillo con constelaciones naranjas" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Gato y constelaciones</b>Aerosol y acrílico</figcaption></figure></li>
+      <li><figure><img src="obragatoblanco.jpeg" alt="Gato blanco junto a una esfera luminosa en un cielo estrellado" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Gato blanco</b>Aerosol sobre fondo negro</figcaption></figure></li>
     </ul></div>
 
   <div class="serie"><div><h3>Mente y cuerpo</h3><p>Neuroquímica, ADN y psicología en acuarela y tinta. Un puente entre la ciencia y el sueño.</p></div>
     <ul class="fotos">
-      <li><figure><img src="img/mente-adn.jpg" alt="Rostro con ojos cerrados, moléculas, hélices de ADN y manchas de acuarela" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mente y moléculas</b>Acuarela y tinta, marco de aluminio</figcaption></figure></li>
-      <li><figure><img src="img/mariposa.jpg" alt="Dibujo a tinta de una mariposa grande sobre una rama" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mariposa</b>Dibujo a tinta</figcaption></figure></li>
+      <li><figure><img src="paradigmaobra.jpeg" alt="Rostro con ojos cerrados, moléculas, hélices de ADN y manchas de acuarela" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mente y moléculas</b>Acuarela y tinta, marco de aluminio</figcaption></figure></li>
+      <li><figure><img src="ensayodemariposa.jpeg" alt="Dibujo a tinta de una mariposa grande sobre una rama" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mariposa</b>Dibujo a tinta</figcaption></figure></li>
     </ul></div>
 
-  <div class="serie"><div><h3>Colección Surrealismo</h3><p>Siete piezas enmarcadas en grafito y lápices de color sobre papel, A4. Mirada, cuerpo fragmentado, agua y naturaleza liberada.</p></div>
-    <ul class="fotos">
+  <div class="serie"><div><h3>Colección Surrealismo</h3><p>Siete piezas enmarcadas en grafito y lápices de color sobre papel, A4. Mirada, cuerpo fragmentado, agua y naturaleza liberada.</p><a class="button primary" style="margin-top:22px" href="pequeno-formato-surrealismo.pdf" download="Coleccion-Surrealismo-Pequeno-Formato-PanteraSama.pdf">Obra pequeño formato · Descargar catálogo</a></div>
+    <!-- FALTAN FOTOS (surrealismo-1 a 7): <ul class="fotos">
       <li><figure><img src="img/surrealismo-1.jpg" alt="Pieza 1 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
       <li><figure><img src="img/surrealismo-2.jpg" alt="Pieza 2 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
       <li><figure><img src="img/surrealismo-3.jpg" alt="Pieza 3 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
@@ -132,11 +132,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <li><figure><img src="img/surrealismo-5.jpg" alt="Pieza 5 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
       <li><figure><img src="img/surrealismo-6.jpg" alt="Pieza 6 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
       <li><figure><img src="img/surrealismo-7.jpg" alt="Pieza 7 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
-    </ul></div>
+    </ul> -->
+  </div>
 
   <div class="serie"><div><h3>Calle y origen</h3><p>Los primeros murales y cuadros, de 2011 y 2012, con aerosol, esmalte y humor.</p></div>
     <ul class="fotos">
-      <li><figure><img src="img/muro-2012.jpg" alt="Cuadro de un muro de ladrillos con un graffiti naranja y un rodillo de pintura" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Muro, 2012</b>Técnica mixta con rodillo en relieve</figcaption></figure></li>
+      <li><figure><img src="censuraobraganadorajuegosnacionalesevita.jpg" alt="Cuadro de un muro de ladrillos con un graffiti naranja y un rodillo de pintura" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Muro, 2012</b>Técnica mixta con rodillo en relieve</figcaption></figure></li>
     </ul></div>
 </div></section>
 </main>
