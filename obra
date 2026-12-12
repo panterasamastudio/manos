@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>Colección · PanteraSama Studio</title>
+<meta name="description" content="Obras de Constanza Tubio: arcilla, resina, pintura y dibujo. Pieza insignia y colección por series.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f02b91;--violet:#9b5cff;--ink:#050505;--line:rgba(255,255,255,.14);--muted:#aaaab1;--white:#fafafa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--white);font-family:Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;min-height:76px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:-1.4px;font-size:20px}.brand b{color:var(--pink)}
+.brand small{font:500 10px 'DM Mono',monospace;letter-spacing:.07em;color:var(--muted);margin-left:9px}
+.links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700;color:#cacacf}
+.links a:hover,.links a.on{color:#fff}.links a.on{box-shadow:0 2px 0 var(--pink)}
+.nav-cta,.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;border-radius:999px;font-weight:800;transition:.2s ease}
+.nav-cta{color:#fff;background:var(--pink);padding:11px 17px}
+.button{padding:15px 22px;background:#fff;color:#090909;font-size:14px}.button.primary{color:#fff;background:var(--pink)}
+.nav-cta:hover,.button:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(240,43,145,.25)}
+.menu{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.games-menu{position:relative}.games-menu summary{cursor:pointer;list-style:none}.games-menu summary::-webkit-details-marker{display:none}.games-menu summary:after{content:"⌄";margin-left:6px}
+.games-options{position:absolute;top:calc(100% + 14px);left:-14px;min-width:220px;padding:8px;display:grid;gap:2px;background:#101012;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px #0009}
+.games-options a{padding:10px 12px;border-radius:8px}.games-options a:hover{background:#ffffff12}
+.footer{padding:32px 26px;color:#888890;text-align:center;font:11px 'DM Mono',monospace}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:26px;background:rgba(0,0,0,.9)}.modal.active{display:grid}
+.modal img{max-width:92vw;max-height:86vh;border-radius:12px}.modal button{position:absolute;top:18px;right:24px;color:#fff;background:none;border:0;font-size:34px;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media(max-width:900px){.links{display:none}.menu{display:block}
+.links.open{display:flex;position:absolute;left:0;right:0;top:76px;z-index:10;flex-direction:column;align-items:stretch;padding:20px 26px;background:#0a0a0c;border-bottom:1px solid var(--line)}
+.links.open .nav-cta{text-align:center}.games-options{position:static;min-width:0;margin:8px 0 0 12px;background:#ffffff08;box-shadow:none}}
+</style>
+<style>
+.cur{--p:var(--pink,#f02b91);--v:var(--violet,#9b5cff);background:#0a0809;color:#f4f1f6;border-top:1px solid rgba(255,255,255,.14)}
+.cur .w{max-width:1240px;margin:auto;padding:112px 26px}
+.cur h2{font-size:clamp(34px,4.6vw,64px);letter-spacing:-.05em;line-height:1;margin:0 0 18px;max-width:780px}
+.cur .lede{color:#b9b4c0;line-height:1.7;max-width:620px;margin:0}
+/* Pieza insignia */
+.flag{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;margin-top:56px}
+.flag-img{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:4/3.2}
+.flag-img img{width:100%;height:100%;object-fit:cover;border-radius:6px;cursor:zoom-in;display:block}
+.flag-img img:first-child{grid-row:1/3}
+.flag-info h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;line-height:1.05;margin:0 0 16px}
+.flag-info p{color:#c1bec8;line-height:1.7;margin:0 0 18px;font-size:15px}
+.flag-info dl{margin:0 0 24px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:13px;color:#d6d3da}
+.flag-info dt{color:#8f8a96}
+.flag-price{display:flex;align-items:baseline;gap:12px;margin:0 0 22px}
+.flag-price b{font-size:clamp(34px,4vw,50px);letter-spacing:-.05em;background:linear-gradient(100deg,var(--p),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.flag-price span{font-size:12px;color:#8f8a96}
+/* Series */
+.serie{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:56px 0;border-top:1px solid rgba(255,255,255,.14)}
+.serie:first-of-type{margin-top:96px}
+.serie h3{font-size:22px;letter-spacing:-.03em;margin:0 0 10px}
+.serie>div>p{margin:0;color:#aaa6b0;font-size:14px;line-height:1.7}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.fotos figure{margin:0}
+.fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;cursor:zoom-in;background:#1a1620}
+.fotos figcaption{margin-top:8px;font-size:12px;line-height:1.5;color:#9a95a2}
+.fotos figcaption b{color:#e7e4eb;font-weight:600;display:block}
+@media(max-width:900px){.flag{grid-template-columns:1fr;gap:32px}.serie{grid-template-columns:1fr;gap:22px}}
+@media(max-width:540px){.cur .w{padding:76px 20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav"><a class="brand" href="index.html">PANTERA<b>SAMA</b><small>CLAYHAND 3D</small></a><button class="menu" aria-label="Abrir menú" id="menu">☰</button>
+<div class="links" id="links"><a href="index.html">Inicio</a>
+<details class="games-menu"><summary>Juegos</summary><div class="games-options"><a href="simulador.html#sim-window">Simulador de croquis</a><a href="laboratorioalquimia.html">Sesión de alquimia</a><a href="jardin-de-luciernagas.html">Jardín de luciérnagas</a><a href="guerra-de-energia.html">Guerra de energía</a><a href="lunaria-3d.html">Lunaria 3D</a><a href="manos-en-compas.html">Manos en compás</a></div></details>
+<a href="simulador.html#proceso">El proceso</a><a href="simulador.html#obras">Obras</a><a class="on" href="coleccion.html" aria-current="page">Colección</a><a href="simulador.html#quien-soy">Quién soy</a><a href="simulador.html#talleres">Talleres</a><a href="blog_alquimia_y_mudras.html">Blog</a><a href="metododepago.html">Medios de pago</a><a href="cv.html">CV</a><a href="perfil.html">Ingresar</a><a class="nav-cta" href="simulador.html#sim-window">Crear mi escultura <span>→</span></a></div></nav></header>
+<main>
+<section class="cur" id="coleccion"><div class="w">
+  <h2>Quince años de gesto, materia y mirada.</h2>
+  <p class="lede">Todas las obras son de Constanza Tubio. Van de la pintura de calle de 2011 a las manos en arcilla de hoy; la mano, el agua y la luna vuelven una y otra vez.</p>
+
+  <!-- PIEZA INSIGNIA -->
+  <article class="flag" aria-labelledby="flag-t">
+    <div class="flag-img">
+      <img src="img/insignia-1.jpg" alt="Dos manos de arcilla, una rosada y una gris, entrelazadas sobre franjas de color y resina" onclick="openModal(this.src)">
+      <img src="img/insignia-2.jpg" alt="Detalle de rosas secas fijadas en resina dorada" onclick="openModal(this.src)">
+      <img src="img/insignia-3.jpg" alt="Detalle de la mano rosada con textura de arcilla" onclick="openModal(this.src)">
+    </div>
+    <div class="flag-info">
+      <h3 id="flag-t">Dos manos, una sola materia: pieza insignia</h3>
+      <p>Dos manos modeladas en arcilla, una rosada y una gris, se encuentran sobre franjas violetas, verdes y azules. La resina dorada fluye alrededor y fija rosas secas. Es la obra más completa del estudio: reúne el gesto, la materia y el tiempo detenido.</p>
+      <dl>
+        <dt>Técnica</dt><dd>Arcilla secada al aire, acrílico, óleo, resina epoxi y barniz</dd>
+        <dt>Pieza</dt><dd>Única, certificada y numerada</dd>
+        <dt>Autora</dt><dd>Constanza Tubio · PanteraSama Studio</dd>
+      </dl>
+      <p class="flag-price"><b id="PRECIO">AR$ 350.000</b><span>precio de la obra</span></p>
+      <a class="button primary" target="_blank" rel="noopener" href="https://wa.me/5491166545235?text=Hola!%20Quiero%20consultar%20por%20la%20pieza%20insignia%20%22Dos%20manos%2C%20una%20sola%20materia%22">Consultar por esta obra</a>
+    </div>
+  </article>
+
+  <!-- SERIES -->
+  <div class="serie"><div><h3>Manos y materia</h3><p>Arcilla, resina y color. El gesto de la mano se vuelve volumen y queda fijado.</p></div>
+    <ul class="fotos">
+      <li><figure><img src="img/mano-azul-resina.jpg" alt="Mano azul en relieve emergiendo de una superficie de agua" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mano azul</b>Relieve en resina sobre pintura</figcaption></figure></li>
+      <li><figure><img src="img/manos-2011.jpg" alt="Pintura con muchas manos de colores sobre fondo blanco" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Manos, 2011</b>Pintura, primera serie de manos</figcaption></figure></li>
+    </ul></div>
+
+  <div class="serie"><div><h3>Agua, luna y umbral</h3><p>Superficies que envuelven y lunas que miran. Lo inconsciente aparece como agua profunda o como cielo.</p></div>
+    <ul class="fotos">
+      <li><figure><img src="img/retrato-agua.jpg" alt="Retrato de una mujer con los ojos cerrados bajo el agua, blusa blanca" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Bajo el agua, 2023</b>Óleo y acrílico</figcaption></figure></li>
+      <li><figure><img src="img/luna-serpientes.jpg" alt="Figura sentada en una mano gigante frente a la luna, con serpientes y chakras" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Figura y luna</b>Pintura con serpientes y chakras</figcaption></figure></li>
+      <li><figure><img src="img/luna-roja.jpg" alt="Luna roja texturada sobre un mar oscuro, en marco negro" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Luna roja</b>Técnica mixta con textura, marco negro</figcaption></figure></li>
+      <li><figure><img src="img/nebulosa-azul.jpg" alt="Abstracto azul y turquesa con dos puntos de luz" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Nebulosa azul</b>Acrílico sobre tela</figcaption></figure></li>
+    </ul></div>
+
+  <div class="serie"><div><h3>Cosmos y felinos</h3><p>Siluetas de gato sobre cielos de aerosol y constelaciones dibujadas a mano.</p></div>
+    <ul class="fotos">
+      <li><figure><img src="img/gato-rosa.jpg" alt="Silueta negra de gato sobre fondo rosa y amarillo con constelaciones naranjas" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Gato y constelaciones</b>Aerosol y acrílico</figcaption></figure></li>
+      <li><figure><img src="img/gato-luna-blanca.jpg" alt="Gato blanco junto a una esfera luminosa en un cielo estrellado" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Gato blanco</b>Aerosol sobre fondo negro</figcaption></figure></li>
+    </ul></div>
+
+  <div class="serie"><div><h3>Mente y cuerpo</h3><p>Neuroquímica, ADN y psicología en acuarela y tinta. Un puente entre la ciencia y el sueño.</p></div>
+    <ul class="fotos">
+      <li><figure><img src="img/mente-adn.jpg" alt="Rostro con ojos cerrados, moléculas, hélices de ADN y manchas de acuarela" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mente y moléculas</b>Acuarela y tinta, marco de aluminio</figcaption></figure></li>
+      <li><figure><img src="img/mariposa.jpg" alt="Dibujo a tinta de una mariposa grande sobre una rama" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Mariposa</b>Dibujo a tinta</figcaption></figure></li>
+    </ul></div>
+
+  <div class="serie"><div><h3>Colección Surrealismo</h3><p>Siete piezas enmarcadas en grafito y lápices de color sobre papel, A4. Mirada, cuerpo fragmentado, agua y naturaleza liberada.</p></div>
+    <ul class="fotos">
+      <li><figure><img src="img/surrealismo-1.jpg" alt="Pieza 1 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
+      <li><figure><img src="img/surrealismo-2.jpg" alt="Pieza 2 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
+      <li><figure><img src="img/surrealismo-3.jpg" alt="Pieza 3 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
+      <li><figure><img src="img/surrealismo-4.jpg" alt="Pieza 4 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
+      <li><figure><img src="img/surrealismo-5.jpg" alt="Pieza 5 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
+      <li><figure><img src="img/surrealismo-6.jpg" alt="Pieza 6 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
+      <li><figure><img src="img/surrealismo-7.jpg" alt="Pieza 7 de la colección Surrealismo" loading="lazy" onclick="openModal(this.src)"><figcaption><b>S/N</b>Grafito y color · 21 × 29,7 cm</figcaption></figure></li>
+    </ul></div>
+
+  <div class="serie"><div><h3>Calle y origen</h3><p>Los primeros murales y cuadros, de 2011 y 2012, con aerosol, esmalte y humor.</p></div>
+    <ul class="fotos">
+      <li><figure><img src="img/muro-2012.jpg" alt="Cuadro de un muro de ladrillos con un graffiti naranja y un rodillo de pintura" loading="lazy" onclick="openModal(this.src)"><figcaption><b>Muro, 2012</b>Técnica mixta con rodillo en relieve</figcaption></figure></li>
+    </ul></div>
+</div></section>
+</main>
+<footer class="footer">2026 © PanteraSama. Todos los derechos reservados.</footer>
+<div class="modal" id="modal"><button aria-label="Cerrar imagen" onclick="closeModal()">×</button><img id="modalImage" alt="Obra ampliada"></div>
+<script>
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('links').classList.toggle('open'));
+const modal=document.getElementById('modal'),modalImage=document.getElementById('modalImage');
+function openModal(s){modalImage.src=s;modal.classList.add('active')}function closeModal(){modal.classList.remove('active')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
