@@ -865,6 +865,47 @@ body#ps :is(p.sim-note,.hint,.stat){color:var(--cd-muted)!important}
 body#ps :is(.quien-foto figcaption){margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--cl-muted)!important}
 @media(max-width:900px){.quien-foto{justify-self:center;max-width:380px;position:static;order:-1}}
 
+/* ---------- Más espaciado ---------- */
+body#ps main>section:not(.hero){padding-top:clamp(112px,13vw,208px)!important;padding-bottom:clamp(112px,13vw,208px)!important}
+body#ps .section-head{margin-bottom:clamp(48px,6vw,88px)!important}
+body#ps .section-head h2,body#ps .section h2{margin-bottom:28px!important}
+body#ps :is(.section-intro,.sub-intro,.paint-lead,.lead){line-height:1.95!important}
+body#ps :is(.section,.hero-wrap) p{line-height:1.9}
+body#ps .quien .bio p,body#ps .manos-texto p{margin-bottom:26px!important}
+body#ps .quien .tags{gap:14px!important;margin:40px 0 44px!important}
+body#ps .quien .tags li,body#ps .painting .paint-tags li{padding:12px 18px!important}
+body#ps :is(.step,.game-card,.simbolo){padding:38px 34px!important}
+body#ps :is(#proceso .steps,.game-cards,.obras-gallery,.simbolos){gap:clamp(28px,3.4vw,44px)!important}
+body#ps .game-card .icon{margin-bottom:30px!important}
+body#ps :is(.game-guide,.funnel-guide,.reality-ad,.modes){padding:clamp(30px,4vw,48px)!important;margin-top:28px!important}
+body#ps .guide-list{gap:18px!important}
+body#ps .funnel-list{gap:18px!important}
+body#ps .funnel-list li{padding:20px!important}
+body#ps .painting .paint-panel{padding:clamp(30px,4vw,48px)!important}
+body#ps .painting .paint-layout{gap:34px!important}
+body#ps .painting .paint-contact{gap:30px!important}
+body#ps .payment-steps{gap:12px!important}
+body#ps .payment-steps span{padding:15px 17px!important}
+body#ps .delivery-note{padding:28px 32px!important;gap:20px!important}
+body#ps .critica{padding:clamp(40px,5vw,72px)!important;gap:clamp(40px,6vw,88px)!important}
+body#ps .ejes{gap:36px!important}
+body#ps .eje{padding-top:28px!important}
+body#ps .quien .item{padding:28px 0!important}
+body#ps .research-card{padding:clamp(40px,6vw,72px)!important}
+body#ps .waitlist .form{padding:8px!important;margin-top:36px!important}
+body#ps .footer{padding:56px 24px!important}
+body#ps .footer p{margin:0 0 14px!important}
+body#ps .band-inner{padding-top:22px!important;padding-bottom:22px!important;line-height:2!important}
+body#ps .proceso-obra{gap:16px!important;margin-top:64px!important}
+body#ps .obras-tech{padding:26px 30px!important;margin-top:44px!important}
+body#ps .obras h3.sub{margin-top:128px!important}
+body#ps .critica{margin-top:96px!important}
+body#ps :is(.button,.nav-cta){padding-left:26px!important;padding-right:26px!important}
+body#ps .actions{gap:16px!important}
+body#ps .quien-foto{max-width:480px}
+@media(max-width:900px){body#ps .quien .section{gap:64px!important}}
+@media(max-width:600px){body#ps :is(.step,.game-card,.simbolo){padding:30px 24px!important}body#ps .critica{padding:36px 24px!important}}
+
 /* ---------- Foco visible (teclado) ---------- */
 body#ps :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--cl-focus)!important;outline-offset:3px!important;border-radius:6px}
 body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov,.stat,.hint,.sim-note,.sim-screen) :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline-color:var(--cd-focus)!important}
@@ -1080,7 +1121,7 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
         <ul class="tags"><li>UX/UI y Product Design</li><li>Investigación de usuarios</li><li>Design Systems</li><li>IA aplicada al diseño</li><li>Psicología analítica</li><li>Arte y curaduría</li></ul>
         <a class="button primary" href="cv.html">Ver mi CV completo →</a>
       </div>
-      <figure class="quien-foto"><img src="artistaconstanzatubio.jpg" alt="Constanza Tubio, artista y diseñadora, fundadora de PanteraSama Studio" loading="lazy" onclick="openModal(this.src)"><figcaption>Constanza Tubio · PanteraSama Studio</figcaption></figure>
+      <figure class="quien-foto"><img src="artistaconstanzatubio.jpeg" alt="Constanza Tubio, artista y diseñadora, fundadora de PanteraSama Studio" loading="lazy" onclick="openModal(this.src)"><figcaption>Constanza Tubio · PanteraSama Studio</figcaption></figure>
     </div></section>
 
     <section class="research" id="investigacion"><div class="research-card"><p class="kicker">Investigación artística</p><h2>¿Cómo estás? Te robo solo un minutito.</h2><p>Si estás haciendo producción artística, nos ayudás muchísimo completando esta encuesta. Investigamos los procesos artísticos psicológicamente.</p><a class="button primary" target="_blank" rel="noopener" href="https://forms.gle/eZ8ZCPXYVJZwGsdr9">Completar encuesta ↗</a></div></section>
