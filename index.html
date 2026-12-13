@@ -859,6 +859,12 @@ body#ps :is(.hint,.stat,.stat *,.sim-screen>span,.sim-note,.fs small,.fs .pill){
 
 body#ps :is(p.sim-note,.hint,.stat){color:var(--cd-muted)!important}
 
+/* Foto de Constanza (sección Quién soy) */
+.quien-foto{margin:0;justify-self:end;width:100%;max-width:460px;position:sticky;top:110px}
+.quien-foto img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--cl-line);box-shadow:0 24px 60px rgba(35,20,45,.16);background:var(--cl-surface-2);cursor:zoom-in}
+body#ps :is(.quien-foto figcaption){margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--cl-muted)!important}
+@media(max-width:900px){.quien-foto{justify-self:center;max-width:380px;position:static;order:-1}}
+
 /* ---------- Foco visible (teclado) ---------- */
 body#ps :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--cl-focus)!important;outline-offset:3px!important;border-radius:6px}
 body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov,.stat,.hint,.sim-note,.sim-screen) :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline-color:var(--cd-focus)!important}
@@ -1074,6 +1080,7 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
         <ul class="tags"><li>UX/UI y Product Design</li><li>Investigación de usuarios</li><li>Design Systems</li><li>IA aplicada al diseño</li><li>Psicología analítica</li><li>Arte y curaduría</li></ul>
         <a class="button primary" href="cv.html">Ver mi CV completo →</a>
       </div>
+      <figure class="quien-foto"><img src="artistaconstanzatubio.jpg" alt="Constanza Tubio, artista y diseñadora, fundadora de PanteraSama Studio" loading="lazy" onclick="openModal(this.src)"><figcaption>Constanza Tubio · PanteraSama Studio</figcaption></figure>
     </div></section>
 
     <section class="research" id="investigacion"><div class="research-card"><p class="kicker">Investigación artística</p><h2>¿Cómo estás? Te robo solo un minutito.</h2><p>Si estás haciendo producción artística, nos ayudás muchísimo completando esta encuesta. Investigamos los procesos artísticos psicológicamente.</p><a class="button primary" target="_blank" rel="noopener" href="https://forms.gle/eZ8ZCPXYVJZwGsdr9">Completar encuesta ↗</a></div></section>
