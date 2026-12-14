@@ -1012,7 +1012,7 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
           <p>Encuentros de 60 minutos para explorar, experimentar y desarrollar una práctica creativa. La actividad se conversa y coordina previamente.</p>
           <div class="paint-media paint-media--video">
             <span class="paint-media-tag">Así se vive el taller</span>
-            <video autoplay muted loop playsinline controls preload="metadata" aria-label="Video de los talleres de PanteraSama Studio"><source src="./manos/videotalleres.mp4" type="video/mp4">Tu navegador no puede reproducir el video.</video>
+            <video id="video-talleres" autoplay muted loop playsinline controls preload="auto" aria-label="Video de los talleres de PanteraSama Studio"><source src="./manos/videotalleres.mp4" type="video/mp4">Tu navegador no puede reproducir el video.</video>
           </div>
           <div class="price-line"><strong>AR$ 7.000</strong><span>Valor total por encuentro</span></div>
           <div class="payment-steps"><span><b>AR$ 3.500</b> · seña para reservar</span><span><b>AR$ 3.500</b> · saldo al llegar al taller</span></div>
@@ -2630,6 +2630,17 @@ main>section:not(.hero){padding-top:var(--ps-space-section)!important;padding-bo
 })();
 </script>
 
-</body>
+<script id="video-talleres-autoplay">
+(()=>{
+  const video=document.getElementById('video-talleres');
+  if(!video)return;
+  const start=()=>video.play().catch(()=>{});
+  video.addEventListener('canplay',start,{once:true});
+  video.addEventListener('loadeddata',start,{once:true});
+  if(video.readyState>=2)start();
+})();
+</script></body>
 </html>
+
+
 
