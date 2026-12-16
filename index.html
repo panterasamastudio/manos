@@ -396,9 +396,9 @@
 /* Media en la sección de talleres / obras */
 .painting .paint-contact .paint-artist{display:flex;align-items:center;gap:14px}
 .painting .paint-contact .paint-avatar{flex:0 0 auto;width:64px;height:64px;border-radius:50%;overflow:hidden;padding:2px;background:linear-gradient(135deg,#f02b91,#9b5cff);box-shadow:0 8px 22px rgba(240,43,145,.25);display:block}
-.painting .paint-contact .paint-avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:60% 40%;transform:translate(-9%,6%) scale(2.3);transform-origin:59% 44%;border:2px solid #0d0b10;box-sizing:border-box}
+.painting .paint-contact .paint-avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:60% 34%;transform:none;border:2px solid #0d0b10;box-sizing:border-box}
 .painting .paint-media{width:100%;height:clamp(240px,28vw,310px);margin:0 0 26px;border-radius:18px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 44px rgba(0,0,0,.35);background:#0d0b10}
-.painting .paint-media video{display:block;width:100%;height:100%;object-fit:cover;background:#0d0b10}
+.painting .paint-media video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .painting .paint-media--duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;box-shadow:none;background:none;overflow:visible}
 .painting .paint-media--duo figure{margin:0;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.4);background:#0d0b10;isolation:isolate}
 .painting .paint-media--duo figure:first-child{transform:rotate(-1.4deg)}
@@ -1012,7 +1012,7 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
           <p>Encuentros de 60 minutos para explorar, experimentar y desarrollar una práctica creativa. La actividad se conversa y coordina previamente.</p>
           <div class="paint-media paint-media--video">
             <span class="paint-media-tag">Así se vive el taller</span>
-            <video id="video-talleres" autoplay muted loop playsinline controls preload="auto" aria-label="Video de los talleres de PanteraSama Studio"><source src="./manos/videotalleres.mp4" type="video/mp4">Tu navegador no puede reproducir el video.</video>
+            <video id="video-talleres" autoplay muted loop playsinline controls preload="metadata" aria-label="Video de los talleres de PanteraSama Studio"><source src="./videotalleres.mp4" type="video/mp4">Tu navegador no puede reproducir el video.</video>
           </div>
           <div class="price-line"><strong>AR$ 7.000</strong><span>Valor total por encuentro</span></div>
           <div class="payment-steps"><span><b>AR$ 3.500</b> · seña para reservar</span><span><b>AR$ 3.500</b> · saldo al llegar al taller</span></div>
@@ -1032,7 +1032,7 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
       </div>
       <div class="delivery-note"><span class="delivery-icon">✦</span><p><b>Envío incluido en el precio.</b> Para entregas en CABA y GBA, el saldo se abona al recibir la obra. Para el resto del país, el saldo se abona antes del despacho. Coordinamos los detalles por WhatsApp.</p></div>
       <div class="paint-contact">
-        <div class="paint-artist"><span class="paint-avatar"><img src="./manos/artistaconstanzatubio.jpg" alt="Constanza Tubio, artista y fundadora de PanteraSama Studio" loading="lazy"></span><div><small>Artista</small><span>Constanza Tubio · PanteraSama Studio</span></div></div>
+        <div class="paint-artist"><span class="paint-avatar"><img src="./artistaconstanzatubio.jpg" alt="Constanza Tubio, artista y fundadora de PanteraSama Studio" loading="lazy"></span><div><small>Artista</small><span>Constanza Tubio · PanteraSama Studio</span></div></div>
         <div><small>WhatsApp</small><a href="https://wa.me/5491168269724" target="_blank" rel="noopener">+54 9 11 6826-9724 ↗</a></div>
         <div><small>Web</small><a href="https://www.tumanoenescultura.com" target="_blank" rel="noopener noreferrer">tumanoenescultura.com ↗</a></div>
         <div><small>Estudio</small><span>Av. Cabildo 2230, local 138 · Galería Las Vegas</span></div>
@@ -1108,7 +1108,7 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
         <ul class="tags"><li>UX/UI y Product Design</li><li>Investigación de usuarios</li><li>Design Systems</li><li>IA aplicada al diseño</li><li>Psicología analítica</li><li>Arte y curaduría</li></ul>
         <a class="button primary" href="cv.html">Ver mi CV completo →</a>
       </div>
-      <figure class="quien-foto"><img src="./manos/artistaconstanzatubio.png" alt="Constanza Tubio, artista y diseñadora, fundadora de PanteraSama Studio" loading="lazy" onclick="openModal(this.src)"><figcaption>Constanza Tubio · PanteraSama Studio</figcaption></figure>
+      <figure class="quien-foto"><img src="./artistaconstanzatubio.jpg" alt="Constanza Tubio, artista y diseñadora, fundadora de PanteraSama Studio" loading="lazy" onclick="openModal(this.src)"><figcaption>Constanza Tubio · PanteraSama Studio</figcaption></figure>
     </div></section>
 
     <section class="research" id="investigacion"><div class="research-card"><p class="kicker">Investigación artística</p><h2>¿Cómo estás? Te robo solo un minutito.</h2><p>Si estás haciendo producción artística, nos ayudás muchísimo completando esta encuesta. Investigamos los procesos artísticos psicológicamente.</p><a class="button primary" target="_blank" rel="noopener" href="https://forms.gle/eZ8ZCPXYVJZwGsdr9">Completar encuesta ↗</a></div></section>
@@ -2641,6 +2641,8 @@ main>section:not(.hero){padding-top:var(--ps-space-section)!important;padding-bo
 })();
 </script></body>
 </html>
+
+
 
 
 
