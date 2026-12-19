@@ -55,7 +55,13 @@
         .hashtag { background-color: #1f1f1f; color: var(--fucsia); padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.85rem; border: 1px solid #333; }
     </style>
 <style>.games-menu{position:relative;color:#cacacf;font-size:13px;font-weight:700}.games-menu summary{cursor:pointer;list-style:none}.games-menu summary::-webkit-details-marker{display:none}.games-menu summary:after{content:"⌄";margin-left:6px}.games-options{position:absolute;top:calc(100% + 14px);left:-14px;min-width:220px;padding:8px;display:grid;gap:2px;background:#101012;border:1px solid rgba(255,255,255,.14);border-radius:12px;box-shadow:0 16px 40px #0009;z-index:80}.games-options a{padding:10px 12px;border-radius:8px}.games-options a:hover{background:#ffffff12;color:#fff}.ps-links.open .games-menu{width:100%}.ps-links.open .games-menu summary{padding:8px 0}.ps-links.open .games-options{position:static;min-width:0;margin:8px 0 0 12px;background:#ffffff08;box-shadow:none;border-color:#ffffff18}.ps-links.open .games-options a{text-align:left;padding:9px 12px}</style>
-</head>
+<style>
+  .engagement-panel{background:linear-gradient(135deg,#17121b,#111);border:1px solid #3c2944;border-radius:18px;padding:20px;margin:28px 0;color:#e5e5e5}
+  .engagement-panel button{cursor:pointer}.engagement-chip{border:1px solid #403447;border-radius:999px;padding:8px 12px;background:#17141a;color:#ddd;transition:.2s}.engagement-chip:hover,.engagement-chip.selected{border-color:#f02b91;color:#fff;background:#f02b9118}
+  .progress-track{height:7px;border-radius:99px;background:#29232d;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#6c2483,#f02b91);transition:width .2s}
+  .note-item{border-left:2px solid #6c2483;padding:8px 12px;margin-top:8px;background:#ffffff08;border-radius:0 8px 8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  @media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style></head>
 <body class="antialiased">
 
     <div id="ch-notification" class="ch-notification-banner">
@@ -123,7 +129,10 @@
         <div id="blog-list-container" class="transition-opacity duration-500">
             <header class="text-center mb-12">
                 <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">El Códice de las Manos</h1>
-                <p class="text-gray-400 max-w-2xl mx-auto text-lg">342 artículos sobre alquimia, mudras, escultura, arte, talleres de expresión visual, psicología creativa, música y diseño de experiencias.</p>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">342 artículos sobre alquimia, mudras, escultura, arte, talleres de expresión visual, psicología creativa, música y diseño de experiencias.</p>                <section id="codex-progress" class="engagement-panel max-w-3xl mx-auto text-left" aria-label="Tu progreso en el Códice">
+                    <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-xs uppercase tracking-widest text-fuchsia-300">Tu viaje creativo</p><h2 class="text-lg font-bold text-white">Nivel <span id="player-level">Explorador</span></h2></div><div class="flex gap-3 text-sm"><span>✦ <b id="player-xp">0</b> puntos</span><span>🔥 <b id="player-streak">0</b> días</span></div></div>
+                    <div class="progress-track mt-3"><div id="level-progress" class="progress-fill"></div></div><p id="level-hint" class="mt-2 text-xs text-gray-400">Lee, reacciona y completa retos para avanzar. Tu progreso queda guardado en este dispositivo.</p>
+                </section>
             </header>
 
             <div class="search-wrap">
@@ -189,9 +198,19 @@
                     <span id="action-feedback" class="self-center text-xs text-gray-400" role="status" aria-live="polite"></span>
                 </div>
                 <div class="h-px w-full bg-gradient-to-r from-fucsia-custom via-violeta to-transparent mb-8"></div>
+                <div class="mb-7" aria-label="Progreso de lectura"><div class="flex justify-between text-xs text-gray-500 mb-2"><span>Progreso de lectura</span><span id="reading-progress-label">0%</span></div><div class="progress-track"><div id="reading-progress-fill" class="progress-fill"></div></div></div>
                 <div id="article-body" class="article-content text-lg">
                     <!-- Contenido del artículo inyectado por JS -->
                 </div>
+                <section id="article-engagement" class="engagement-panel" aria-label="Participa en este artículo">
+                    <h2 class="text-xl font-bold text-white mb-2">Hazlo tuyo</h2>
+                    <p class="text-sm text-gray-400 mb-4">Elige qué idea te llevas. Cada acción suma a tu recorrido creativo.</p>
+                    <div class="flex flex-wrap gap-2 mb-5" id="article-challenge" aria-label="Reto de reflexión">
+                        <button class="engagement-chip" type="button" data-challenge="observar">🔎 Quiero observar</button><button class="engagement-chip" type="button" data-challenge="crear">✍️ Quiero crear</button><button class="engagement-chip" type="button" data-challenge="compartir">💬 Quiero conversar</button>
+                    </div><p id="challenge-feedback" class="text-xs text-gray-400 mb-5" role="status" aria-live="polite"></p>
+                    <p class="text-sm font-semibold text-white mb-2">¿Qué sensación te deja?</p><div id="article-reactions" class="flex flex-wrap gap-2 mb-5"><button class="engagement-chip" type="button" data-reaction="inspiró">✨ Me inspiró</button><button class="engagement-chip" type="button" data-reaction="pensar">🌀 Me hizo pensar</button><button class="engagement-chip" type="button" data-reaction="probar">🌱 Quiero probarlo</button></div>
+                    <label for="reflection-input" class="text-sm font-semibold text-white">Tu cuaderno personal <span class="text-xs text-gray-500">(solo queda guardado en este dispositivo)</span></label><textarea id="reflection-input" maxlength="500" rows="3" class="mt-2 w-full rounded-xl border border-[#39333e] bg-[#101010] p-3 text-sm text-white" placeholder="Anota una idea, pregunta o algo que quieras poner en práctica…"></textarea><div class="flex items-center gap-3 mt-2"><button id="save-reflection" class="article-action" type="button">Guardar reflexión · +5</button><span id="reflection-feedback" class="text-xs text-gray-400" role="status" aria-live="polite"></span></div><div id="reflection-list" class="mt-3"></div>
+                </section>
                 <div id="article-hashtags" class="hashtag-container">
                     <!-- Hashtags inyectados por JS -->
                 </div>
@@ -2571,6 +2590,20 @@
 
         ];
 
+        let currentArticleId = null;
+        const progressKey = 'panterasama-codex-progress-v1';
+        function readProgress(){ try { return JSON.parse(localStorage.getItem(progressKey)) || {xp:0,events:{},days:[],read:[],challenges:{},reactions:{},notes:{}}; } catch(e){ return {xp:0,events:{},days:[],read:[],challenges:{},reactions:{},notes:{}}; } }
+        function writeProgress(data){ try { localStorage.setItem(progressKey,JSON.stringify(data)); return true; } catch(e){ return false; } }
+        function localDayStamp(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
+        function awardProgress(key,points){ const p=readProgress(); if(p.events[key]) return false; p.events[key]=true; p.xp+=points; const today=localDayStamp(); if(!p.days.includes(today)) p.days.push(today); p.days=p.days.sort().slice(-60); writeProgress(p); renderGamification(); return true; }
+        function renderGamification(){ const p=readProgress(); const xp=p.xp||0; const levels=[['Explorador',0],['Aprendiz',50],['Alquimista',150],['Maestro de las manos',300]]; let ix=0; levels.forEach((l,i)=>{if(xp>=l[1])ix=i}); const next=levels[ix+1]; document.getElementById('player-xp').textContent=xp; document.getElementById('player-level').textContent=levels[ix][0]; const start=levels[ix][1], end=next?next[1]:start+150; document.getElementById('level-progress').style.width=(next?Math.min(100,((xp-start)/(end-start))*100):100)+'%'; document.getElementById('level-hint').textContent=next?`${next[1]-xp} puntos para llegar a ${next[0]}. Tu progreso queda guardado en este dispositivo.`:'¡Nivel máximo alcanzado! Sigue explorando el Códice.'; let streak=0; const days=new Set(p.days||[]); const d=new Date(); while(days.has(localDayStamp(d))){streak++;d.setDate(d.getDate()-1)} if(streak===0){const y=new Date();y.setDate(y.getDate()-1);if(days.has(localDayStamp(y)))streak=1} document.getElementById('player-streak').textContent=streak; }
+        function renderArticleEngagement(id){ const p=readProgress(); const challenge=p.challenges[id]; document.querySelectorAll('[data-challenge]').forEach(b=>{b.classList.toggle('selected',challenge===b.dataset.challenge);b.disabled=!!challenge}); document.getElementById('challenge-feedback').textContent=challenge?`Reto completado: elegiste ${challenge}. +10 puntos.`:'Reto: elige una acción que quieras llevar a tu práctica.'; const reaction=p.reactions[id]; document.querySelectorAll('[data-reaction]').forEach(b=>{b.classList.toggle('selected',reaction===b.dataset.reaction);b.disabled=!!reaction}); const notes=p.notes[id]||[]; const list=document.getElementById('reflection-list'); list.innerHTML=''; notes.slice().reverse().forEach(note=>{const item=document.createElement('div');item.className='note-item text-sm text-gray-300';item.textContent=note;list.appendChild(item)}); document.getElementById('reflection-input').value=''; document.getElementById('reflection-feedback').textContent=notes.length?`${notes.length} reflexión${notes.length===1?'':'es'} guardada${notes.length===1?'':'s'} aquí.`:''; }
+        document.querySelectorAll('[data-challenge]').forEach(button=>button.addEventListener('click',()=>{if(currentArticleId===null)return;const p=readProgress();if(p.challenges[currentArticleId])return;p.challenges[currentArticleId]=button.dataset.challenge;writeProgress(p);awardProgress(`challenge-${currentArticleId}`,10);renderArticleEngagement(currentArticleId)}));
+        document.querySelectorAll('[data-reaction]').forEach(button=>button.addEventListener('click',()=>{if(currentArticleId===null)return;const p=readProgress();if(p.reactions[currentArticleId])return;p.reactions[currentArticleId]=button.dataset.reaction;writeProgress(p);awardProgress(`reaction-${currentArticleId}`,3);renderArticleEngagement(currentArticleId)}));
+        document.getElementById('save-reflection').addEventListener('click',()=>{if(currentArticleId===null)return;const input=document.getElementById('reflection-input');const value=input.value.trim();if(!value){document.getElementById('reflection-feedback').textContent='Escribe una idea antes de guardar.';return}const p=readProgress();p.notes[currentArticleId]=p.notes[currentArticleId]||[];p.notes[currentArticleId].push(value);const first=!p.events[`reflection-${currentArticleId}`];writeProgress(p);if(first)awardProgress(`reflection-${currentArticleId}`,5);renderArticleEngagement(currentArticleId);document.getElementById('reflection-feedback').textContent=first?'Reflexión guardada · +5 puntos.':'Reflexión guardada en tu cuaderno.';});
+        function markArticleRead(id){const p=readProgress();if((p.read||[]).includes(id))return;p.read.push(id);writeProgress(p);awardProgress(`read-${id}`,15);document.getElementById('reading-progress-label').textContent='100% · ¡Completado!';document.getElementById('reading-progress-fill').style.width='100%';}
+        function updateReadingProgress(){if(currentArticleId===null)return;const body=document.getElementById('article-body');const rect=body.getBoundingClientRect();const progress=Math.max(0,Math.min(100,((window.innerHeight-rect.top)/(rect.height||1))*100));document.getElementById('reading-progress-label').textContent=`${Math.round(progress)}%`;document.getElementById('reading-progress-fill').style.width=progress+'%';if(progress>=85)markArticleRead(currentArticleId)}
+        window.addEventListener('scroll',updateReadingProgress,{passive:true});
         let currentPage = 1;
         const itemsPerPage = 9;
         let currentFilter = 'Todos';
@@ -2681,6 +2714,7 @@
         }
 
         function updateView() {
+            renderGamification();
             const savedIds = getSavedArticles();
             const categoryData = (currentFilter === 'Todos' ? articlesData : articlesData.filter(item => item.category === currentFilter)).filter(item => !showSavedOnly || savedIds.includes(item.id));
             const query = searchQuery.trim().toLocaleLowerCase('es');
@@ -2708,12 +2742,15 @@
 
         function openArticle(id) {
             const article = articlesData.find(a => a.id === id);
+            currentArticleId = id;
             if(!article) return;
 
             document.getElementById('article-title').innerText = article.title;
             document.getElementById('article-category-badge').innerText = article.category.toUpperCase();
             document.getElementById('article-read-time').innerText = article.readTime;
             document.getElementById('article-body').innerHTML = article.content;
+            renderArticleEngagement(id);
+            const alreadyRead=readProgress().read.includes(id); document.getElementById('reading-progress-label').textContent=alreadyRead?'100% · ¡Completado!':'0%'; document.getElementById('reading-progress-fill').style.width=alreadyRead?'100%':'0%';
             document.getElementById('action-feedback').textContent = '';
             const saved = getSavedArticles();
             const saveButton = document.getElementById('save-article');
@@ -2758,6 +2795,7 @@
         }
 
         function backToList() {
+            currentArticleId = null;
             try { history.replaceState(null, '', location.pathname + location.search); } catch(error) { /* entorno restringido */ }
             articleContainer.classList.add('opacity-0');
             
