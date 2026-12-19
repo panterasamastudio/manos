@@ -1088,7 +1088,7 @@ body#ps .painting .tn-pack .tn-link{color:var(--cd-accent)!important;font-weight
         var txt="Hola, quiero reservar la pieza S/N · "+num+" de la colección Surrealismo (pequeño formato, "+PRECIO+"). ¿Sigue disponible?";
         var label=ok?"Reservar esta pieza":(p.e==="reservada"?"Reservada":"Vendida");
         var btn=ok?'<a class="buy" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+WA+'?text='+encodeURIComponent(txt)+'">'+label+' ↗</a>':'<span class="buy">'+label+'</span>';
-        return '<article class="tn-piece'+(ok?'':' off')+'"><div class="ph"><img src="img/surrealismo-'+p.n+'.jpg" alt="S/N '+num+': '+p.t+', grafito y color sobre papel, enmarcada" loading="lazy"></div><div class="info"><h4>S/N · '+num+'</h4><small>'+p.t+'<br>21 × 29,7 cm · enmarcada</small>'+btn+'</div></article>';
+        return '<article class="tn-piece'+(ok?'':' off')+'"><div class="ph"><img src="surrealismo-+p.n+'.jpg" alt="S/N '+num+': '+p.t+', grafito y color sobre papel, enmarcada" loading="lazy"></div><div class="info"><h4>S/N · '+num+'</h4><small>'+p.t+'<br>21 × 29,7 cm · enmarcada</small>'+btn+'</div></article>';
       }).join("");
       html+='<aside class="tn-note"><div><b>Cómo se reserva</b>Escribinos por la pieza que elegiste. La guardamos 48 horas mientras se acredita el pago completo.</div><div><b>Entrega</b>Retiro sin cargo en Galería Las Vegas, Av. Cabildo 2230. Envío al resto del país: se cotiza y se suma al valor.</div><a href="pequeno-formato-surrealismo.pdf" download="Coleccion-Surrealismo-Pequeno-Formato-PanteraSama.pdf">Descargar catálogo en PDF ↓</a></aside>';
       grid.innerHTML=html;
