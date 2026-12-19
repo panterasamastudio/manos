@@ -891,11 +891,58 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
 @media(forced-colors:active){body#ps :is(.button,.nav-cta,.paint-book){border:2px solid ButtonText!important}}
 </style>
 
+<style>
+/* Tienda: escalera de precios (pequeño formato · pack de clases · obra original). Tema claro del sitio. */
+body#ps .tienda{background:var(--cl-paper);border-top:1px solid var(--cl-line);color:var(--cl-ink)}
+.tienda .section{max-width:1180px;padding-top:96px;padding-bottom:104px}
+body#ps .tienda :is(h2,h3,h4,b,strong){color:var(--cl-ink)!important}
+body#ps .tienda :is(p,small,span){color:var(--cl-muted)}
+body#ps .tienda .section-intro{font-size:17px;line-height:1.7;max-width:640px}
+.tn-ladder{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border:1px solid var(--cl-line);border-radius:22px;overflow:hidden;background:var(--cl-surface)}
+body#ps .tienda .tn-step{display:flex;flex-direction:column;gap:8px;padding:28px 30px;background:var(--cl-surface)!important;transition:background .2s}
+.tn-step+.tn-step{border-left:1px solid var(--cl-line)}
+body#ps .tienda .tn-step:hover{background:var(--cl-surface-2)!important}
+.tn-step b{font-size:16px;letter-spacing:-.02em}
+.tn-step strong{font-size:clamp(28px,3vw,40px);letter-spacing:-.06em;line-height:1.05}
+body#ps .tienda .tn-step span{font-size:14.5px;line-height:1.6}
+body#ps .tienda .tn-step em{margin-top:auto;padding-top:14px;font-style:normal;font-weight:800;font-size:14px;color:var(--cl-accent);text-decoration:underline;text-underline-offset:3px}
+.tn-block{margin-top:96px;scroll-margin-top:96px}
+.tn-head{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.tn-head h3{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.05em;line-height:1.05;margin:0 0 12px}
+body#ps .tienda .tn-head p{font-size:16px;line-height:1.7;max-width:620px;margin:0}
+.tn-price{text-align:right}
+.tn-price strong{display:block;font-size:clamp(32px,4vw,48px);letter-spacing:-.06em;line-height:1}
+body#ps .tienda .tn-price span{display:block;margin-top:6px;font-size:14px}
+.tn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+body#ps .tienda .tn-piece{display:flex;flex-direction:column;border:1px solid var(--cl-line);border-radius:16px;overflow:hidden;background:var(--cl-surface)!important}
+.tn-piece .ph{aspect-ratio:1/1;background:var(--cl-surface-2);cursor:zoom-in;overflow:hidden}
+.tn-piece img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.tn-piece .ph:hover img{transform:scale(1.04)}
+.tn-piece .info{display:flex;flex-direction:column;gap:4px;flex:1;padding:16px 18px 18px}
+.tn-piece h4{margin:0;font-size:16px;letter-spacing:-.01em}
+body#ps .tienda .tn-piece small{font-size:14px;line-height:1.55}
+body#ps .tienda .tn-piece .buy{margin-top:14px;padding:12px 14px;border-radius:999px;text-align:center;font-size:13.5px;font-weight:800;color:#fff!important;background:linear-gradient(100deg,var(--cl-btn-a),var(--cl-btn-b))!important;transition:transform .18s,box-shadow .18s}
+body#ps .tienda .tn-piece a.buy:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(212,19,124,.25)}
+.tn-piece.off img{filter:grayscale(.9) brightness(.85)}
+body#ps .tienda .tn-piece.off .buy{background:var(--cl-surface-2)!important;color:var(--cl-muted)!important;pointer-events:none}
+body#ps .tienda .tn-note{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px dashed var(--cl-muted);border-radius:16px;font-size:14.5px;line-height:1.65;background:transparent!important}
+.tn-note b{display:block;font-size:15px;margin-bottom:3px}
+body#ps .tienda .tn-note a{color:var(--cl-accent);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+/* pack dentro del bloque oscuro de talleres */
+.painting .tn-pack{margin-top:16px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:clamp(24px,3vw,38px);border:1px solid rgba(240,43,145,.5);border-radius:24px;background:linear-gradient(100deg,rgba(240,43,145,.12),rgba(155,92,255,.08));scroll-margin-top:96px}
+body#ps .painting .tn-pack h3{margin:0 0 12px;font-size:clamp(24px,3vw,34px);letter-spacing:-.05em;line-height:1.05;text-transform:none;color:var(--cd-text)!important}
+body#ps .painting .tn-pack p{margin:0 0 16px;max-width:520px}
+body#ps .painting .tn-pack .tn-link{color:var(--cd-accent)!important;font-weight:800;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.painting .tn-pack .price-line{margin-top:0}
+@media(max-width:900px){.tn-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.tn-ladder{grid-template-columns:1fr}.tn-step+.tn-step{border-left:0;border-top:1px solid var(--cl-line)}.tn-head{grid-template-columns:1fr}.tn-price{text-align:left}.painting .tn-pack{grid-template-columns:1fr;gap:22px}.tienda .section{padding-top:72px;padding-bottom:78px}.tn-block{margin-top:72px}}
+@media(max-width:480px){.tn-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="ps">
   <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQ28T4NC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="notice" id="notice"><span><strong>ClayHand 3D:</strong> habilitá los permisos de cámara para simular tus manos en 3D. Usaremos la cámara únicamente para detectar tu gesto en este dispositivo: <strong>no grabamos ni guardamos imágenes.</strong></span><button aria-label="Cerrar aviso" onclick="document.getElementById('notice').remove()">×</button></div>
-<header class="topbar"><nav class="nav"><a class="brand" href="index.html">PANTERA<b>SAMA</b><small>CLAYHAND 3D</small></a><button class="menu" aria-label="Abrir menú" id="menu">☰</button><div class="links" id="links"><a href="index.html">Inicio</a><details class="games-menu"><summary>Juegos</summary><div class="games-options"><a href="#sim-window">Simulador de croquis</a><a href="laboratorioalquimia.html">Sesión de alquimia</a><a href="jardin-de-luciernagas.html">Jardín de luciérnagas</a><a href="guerra-de-energia.html">Guerra de energía</a><a href="lunaria-3d.html">Lunaria 3D</a><a href="manos-en-compas.html">Manos en compás</a></div></details><a href="#proceso">El proceso</a><a href="#obras">Obras</a><a href="#quien-soy">Quién soy</a><a href="#talleres">Talleres</a><a href="blog_alquimia_y_mudras.html">Blog</a><a href="metododepago.html">Medios de pago</a><a href="cv.html">CV</a><a href="perfil.html" data-ch-logged-out>Ingresar</a><a href="perfil.html" data-ch-logged-in class="hidden">Mi perfil</a><a class="nav-cta" href="obra.html">Ver colección completa <span>→</span></a></div></nav></header>
+<header class="topbar"><nav class="nav"><a class="brand" href="index.html">PANTERA<b>SAMA</b><small>CLAYHAND 3D</small></a><button class="menu" aria-label="Abrir menú" id="menu">☰</button><div class="links" id="links"><a href="index.html">Inicio</a><details class="games-menu"><summary>Juegos</summary><div class="games-options"><a href="#sim-window">Simulador de croquis</a><a href="laboratorioalquimia.html">Sesión de alquimia</a><a href="jardin-de-luciernagas.html">Jardín de luciérnagas</a><a href="guerra-de-energia.html">Guerra de energía</a><a href="lunaria-3d.html">Lunaria 3D</a><a href="manos-en-compas.html">Manos en compás</a></div></details><a href="#proceso">El proceso</a><a href="#obras">Obras</a><a href="#quien-soy">Quién soy</a><a href="#tienda">Tienda</a><a href="#talleres">Talleres</a><a href="blog_alquimia_y_mudras.html">Blog</a><a href="metododepago.html">Medios de pago</a><a href="cv.html">CV</a><a href="perfil.html" data-ch-logged-out>Ingresar</a><a href="perfil.html" data-ch-logged-in class="hidden">Mi perfil</a><a class="nav-cta" href="obra.html">Ver colección completa <span>→</span></a></div></nav></header>
   <main>
     <section class="hero" id="simulador"><div class="hero-wrap">
 
@@ -1000,6 +1047,54 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
       </section>
       <aside class="reality-ad" aria-labelledby="reality-ad-title"><div><p class="ad-label">Del diseño digital a la obra hecha a mano</p><h3 id="reality-ad-title">Lo que ves acá es el croquis. <span class="grad">La pieza final es una escultura real.</span></h3><p>El modelo 3D es una guía visual para crear tu encargo: <b>no es el producto terminado ni una impresión del croquis.</b> La obra se realiza físicamente en arcilla, con trabajo y terminaciones artesanales. Mirá ejemplos reales del estudio en la galería.</p><div class="ad-proof"><img src="imagen13.png" alt="Ejemplo de obra real del estudio" loading="lazy"><span><b>Obras reales, hechas en el estudio</b>La pieza encargada se crea a partir de tu diseño y puede tener variaciones propias del trabajo artesanal.</span></div></div><a class="button primary" href="#obras">Ver obras reales ↓</a></aside>      <section class="funnel-guide" aria-labelledby="funnel-title"><h3 id="funnel-title">Del juego al encargo</h3><p>Este es el recorrido completo; podés disfrutar el simulador y guardar tu creación antes de decidir si querés pedir la pieza física.</p><ol class="funnel-list"><li><b>Entrá al simulador</b><br>Iniciá sesión para capturar y guardar diseños.</li><li><b>Capturá tu mano</b><br>La cámara detecta el gesto en tu dispositivo.</li><li><b>Diseñá tu pieza</b><br>Personalizá la vista 3D y confirmá los detalles.</li><li><b>Confirmá el pedido</b><br>Revisá el resumen y aboná la seña indicada.</li><li><b>Coordiná la entrega</b><br>El estudio acuerda saldo, producción y envío.</li></ol></section>
     </div></section>
+    <section class="tienda" id="tienda"><div class="section">
+      <div class="section-head">
+        <p class="kicker">Tienda y clases · PanteraSama Studio</p>
+        <h2>Una obra para cada momento.</h2>
+        <p class="section-intro">Podés empezar con una pieza chica, aprender a modelar la tuya o llevarte una obra original. Todo se coordina por WhatsApp y se paga por Mercado Pago o transferencia.</p>
+      </div>
+      <div class="tn-ladder">
+        <a class="tn-step" href="#pequeno-formato"><b>Pequeño formato</b><strong>AR$ 30.000</strong><span>Original enmarcada en grafito y color, 21 × 29,7 cm. Para empezar a coleccionar.</span><em>Ver las 7 piezas →</em></a>
+        <a class="tn-step" href="#pack-clases"><b>Pack de 4 clases</b><strong>AR$ 26.000</strong><span>Cuatro encuentros de 60 minutos para trabajar con continuidad. AR$ 6.500 cada uno.</span><em>Ver el pack →</em></a>
+        <a class="tn-step" href="#talleres"><b>Obra original</b><strong>AR$ 350.000</strong><span>Pieza única en arcilla, óleo y acrílico, con certificado y envío incluido.</span><em>Consultar obras →</em></a>
+      </div>
+      <div class="tn-block" id="pequeno-formato">
+        <div class="tn-head">
+          <div>
+            <h3>Pequeño formato: Colección Surrealismo</h3>
+            <p>Siete piezas únicas, enmarcadas, en grafito y lápices de color sobre papel. Mirada, cuerpo fragmentado, agua y naturaleza liberada. Cada una se vende una sola vez.</p>
+          </div>
+          <div class="tn-price"><strong>AR$ 30.000</strong><span>por pieza · enmarcada</span></div>
+        </div>
+        <div class="tn-grid" id="tn-grid" aria-live="polite"></div>
+      </div>
+    </div></section>
+    <script>
+    (function(){
+      var WA="5491168269724",PRECIO="AR$ 30.000";
+      /* Cuando se venda o reserve una pieza, cambiá su estado a "reservada" o "vendida". */
+      var piezas=[
+        {n:1,t:"Rostro y peces naranjas",e:"disponible"},
+        {n:2,t:"El ojo",e:"disponible"},
+        {n:3,t:"Mano y globos",e:"disponible"},
+        {n:4,t:"Cuerpo y manchas de tinta",e:"disponible"},
+        {n:5,t:"Brazo y lápices",e:"disponible"},
+        {n:6,t:"Mano, caballito de mar y cadenas",e:"disponible"},
+        {n:7,t:"Pies y mariquitas",e:"disponible"}
+      ];
+      var grid=document.getElementById("tn-grid");if(!grid)return;
+      var html=piezas.map(function(p){
+        var num="0"+p.n,ok=p.e==="disponible";
+        var txt="Hola, quiero reservar la pieza S/N · "+num+" de la colección Surrealismo (pequeño formato, "+PRECIO+"). ¿Sigue disponible?";
+        var label=ok?"Reservar esta pieza":(p.e==="reservada"?"Reservada":"Vendida");
+        var btn=ok?'<a class="buy" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+WA+'?text='+encodeURIComponent(txt)+'">'+label+' ↗</a>':'<span class="buy">'+label+'</span>';
+        return '<article class="tn-piece'+(ok?'':' off')+'"><div class="ph"><img src="img/surrealismo-'+p.n+'.jpg" alt="S/N '+num+': '+p.t+', grafito y color sobre papel, enmarcada" loading="lazy"></div><div class="info"><h4>S/N · '+num+'</h4><small>'+p.t+'<br>21 × 29,7 cm · enmarcada</small>'+btn+'</div></article>';
+      }).join("");
+      html+='<aside class="tn-note"><div><b>Cómo se reserva</b>Escribinos por la pieza que elegiste. La guardamos 48 horas mientras se acredita el pago completo.</div><div><b>Entrega</b>Retiro sin cargo en Galería Las Vegas, Av. Cabildo 2230. Envío al resto del país: se cotiza y se suma al valor.</div><a href="pequeno-formato-surrealismo.pdf" download="Coleccion-Surrealismo-Pequeno-Formato-PanteraSama.pdf">Descargar catálogo en PDF ↓</a></aside>';
+      grid.innerHTML=html;
+      grid.addEventListener("click",function(e){var ph=e.target.closest(".ph");if(ph&&typeof openModal==="function")openModal(ph.querySelector("img").src)});
+    })();
+    </script>
     <section class="painting" id="talleres"><div class="section">
       <div class="section-head">
         <p class="kicker">Encuentros creativos · PanteraSama Studio</p>
@@ -1029,6 +1124,18 @@ body#ps :is(.sim-start-panel,.painting,.research,.waitlist,.critica,.gal,.fs,.ov
           <div class="payment-steps"><span><b>AR$ 175.000</b> · seña del 50% para reservar</span><span><b>AR$ 175.000</b> · saldo del 50% al finalizar</span></div>
           <a class="paint-book" href="https://wa.me/5491168269724?text=Hola%2C%20quiero%20consultar%20por%20una%20obra%20original%20de%20PanteraSama%20Studio.%20Entiendo%20que%20el%20valor%20de%20referencia%20es%20AR%24%20350.000%2C%20con%20una%20se%C3%B1a%20de%20AR%24%20175.000%20y%20un%20saldo%20de%20AR%24%20175.000%20al%20finalizar.%20%C2%BFQu%C3%A9%20obras%20est%C3%A1n%20disponibles%3F" target="_blank" rel="noopener noreferrer">Consultar obras disponibles ↗</a>
         </article>
+      </div>
+      <div class="tn-pack" id="pack-clases">
+        <div>
+          <h3>Pack de 4 clases</h3>
+          <p>Cuatro encuentros de 60 minutos para trabajar una misma práctica con continuidad, a tu ritmo y con la propuesta que acordemos antes de empezar.</p>
+          <a class="tn-link" href="#pequeno-formato">¿Preferís llevarte una obra? Ver pequeño formato →</a>
+        </div>
+        <div>
+          <div class="price-line"><strong>AR$ 26.000</strong><span>AR$ 6.500 por encuentro, en vez de AR$ 7.000</span></div>
+          <div class="payment-steps"><span><b>Pago completo</b> al reservar, con link de Mercado Pago</span><span><b>Vigencia de 60 días</b> · reprogramación con 24 horas de aviso</span></div>
+          <a class="paint-book" href="https://wa.me/5491168269724?text=Hola%2C%20quiero%20reservar%20el%20Pack%20de%204%20clases%20%28AR%24%2026.000%2C%20pago%20completo%20al%20reservar%29.%20%C2%BFQu%C3%A9%20horarios%20hay%20disponibles%3F" target="_blank" rel="noopener noreferrer">Reservar el pack ↗</a>
+        </div>
       </div>
       <div class="delivery-note"><span class="delivery-icon">✦</span><p><b>Envío incluido en el precio.</b> Para entregas en CABA y GBA, el saldo se abona al recibir la obra. Para el resto del país, el saldo se abona antes del despacho. Coordinamos los detalles por WhatsApp.</p></div>
       <div class="paint-contact">
