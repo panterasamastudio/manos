@@ -1074,6 +1074,53 @@ body#ps .painting .tn-pack .tn-link{color:var(--cd-accent)!important;font-weight
 #sorteo-arte #arte-decision .button.primary{border:0}
 #sorteo-arte #arte-decision .button:not(.primary){border:1px solid #ffffff22;background:#ffffff0d;color:#f4eef6}
 </style>
+<style id="panterasama-sorteo-tension">
+/* Bolillero: ráfagas, pausas y suspenso */
+#sorteo-arte #arte-bolillero.mixing.surge{animation:ps-shake-hard .085s linear infinite}
+#sorteo-arte #arte-bolillero.mixing.lull{animation:none}
+@keyframes ps-shake-hard{0%{translate:0 0}20%{translate:3px -2px}40%{translate:-3px 2px}60%{translate:2px 3px}80%{translate:-2px -3px}100%{translate:0 0}}
+#sorteo-arte #arte-bolillero.mixing:before{animation:ps-glass .85s ease-in-out infinite alternate}
+#sorteo-arte #arte-bolillero.mixing.surge:before{animation-duration:.26s}
+#sorteo-arte #arte-bolillero.tense:before{animation:ps-glass-tense .55s ease-in-out infinite alternate}
+#sorteo-arte #arte-bolillero.tense:after{opacity:1;animation:vent-pulse .22s ease-in-out infinite alternate}
+#sorteo-arte #arte-bolillero.reveal-hit:before{animation:none;border-bottom-color:#3ddc97;box-shadow:inset 0 -18px 60px #3ddc9755,0 0 46px #3ddc9780,0 14px 34px #0008}
+#sorteo-arte #arte-bolillero.reveal-miss:before{animation:none;box-shadow:inset 0 -18px 50px #f02b9150,0 0 34px #f02b9150,0 14px 34px #0008}
+@keyframes ps-glass{from{box-shadow:inset 0 -18px 40px #f02b9118,0 14px 34px #0008,0 0 0 #f02b9100}to{box-shadow:inset 0 -18px 60px #9b5cff44,0 14px 34px #0008,0 0 38px #f02b9160}}
+@keyframes ps-glass-tense{from{box-shadow:inset 0 -18px 40px #f02b9122,0 14px 34px #0008,0 0 10px #f02b9120}to{box-shadow:inset 0 -18px 70px #f02b9166,0 14px 34px #0008,0 0 46px #f02b9190}}
+#sorteo-arte .bolillero-stage{transition:box-shadow .6s ease}
+#sorteo-arte .bolillero-stage:has(#arte-bolillero.tense){box-shadow:inset 0 0 80px #000d}
+/* Bolilla elegida */
+#sorteo-arte #arte-bolillero .bolilla.ps-winner.ps-lock{font-size:13px;animation:ps-lock .6s ease-out!important}
+@keyframes ps-lock{0%{filter:brightness(2.4) saturate(.6)}100%{filter:brightness(1) saturate(1)}}
+#sorteo-arte #arte-bolillero .bolilla.ps-winner.ps-hit{background:radial-gradient(circle at 32% 25%,#fff,#d8ffec 38%,#3ddc97 78%,#1b9c68);box-shadow:0 0 0 7px #3ddc9726,0 0 42px #3ddc97b8}
+.ps-spark{position:absolute;z-index:8;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;animation:ps-spark .95s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ps-spark{0%{transform:translate(0,0) scale(1) rotate(0);opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 46px)) scale(.2) rotate(var(--rot));opacity:0}}
+.ps-ring{position:absolute;z-index:7;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #ff9dcd;pointer-events:none;animation:ps-ring .85s ease-out forwards}
+.ps-ring.hit{border-color:#7ff0bd}
+@keyframes ps-ring{from{transform:scale(.6);opacity:.95}to{transform:scale(8);opacity:0}}
+/* Casilleros, botón y mensaje */
+body#ps #sorteo-arte .serie-slot.is-spin{animation:ps-slot-pulse .6s ease-in-out infinite alternate}
+@keyframes ps-slot-pulse{from{box-shadow:0 0 0 3px #9b5cff26}to{box-shadow:0 0 0 6px #9b5cff40,0 0 22px #9b5cff55}}
+body#ps #sorteo-arte .serie-slot.is-spin .serie-drawn{animation:ps-blink .7s steps(2,jump-none) infinite}
+@keyframes ps-blink{50%{opacity:.25}}
+body#ps #sorteo-arte .serie-slot.is-ok{animation:ps-slot-hit .85s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ps-slot-hit{0%{transform:scale(.92)}45%{transform:scale(1.09);box-shadow:0 0 0 6px #3ddc9740,0 0 34px #3ddc9780}100%{transform:scale(1)}}
+body#ps #sorteo-arte .serie-slot.is-next .serie-target{animation:ps-beat 1.8s ease-in-out infinite}
+@keyframes ps-beat{50%{transform:scale(1.1)}}
+#sorteo-arte #arte-sortear b{display:inline-block}
+#sorteo-arte #arte-sortear:not(:disabled){animation:ps-btn 2.6s ease-in-out infinite}
+@keyframes ps-btn{0%,100%{box-shadow:0 0 0 0 #f02b9100}50%{box-shadow:0 0 0 7px #f02b9126,0 0 26px #f02b9150}}
+#sorteo-arte #arte-sortear:disabled b{animation:ps-spin .9s linear infinite}
+@keyframes ps-spin{to{transform:rotate(360deg)}}
+#sorteo-arte #arte-mensaje:not([hidden]){animation:ps-rise .55s cubic-bezier(.2,.8,.3,1)}
+@keyframes ps-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ #sorteo-arte #arte-bolillero.mixing.surge,#sorteo-arte #arte-bolillero.mixing:before,#sorteo-arte #arte-bolillero.tense:before,#sorteo-arte #arte-bolillero.tense:after,
+ body#ps #sorteo-arte .serie-slot.is-spin,body#ps #sorteo-arte .serie-slot.is-spin .serie-drawn,body#ps #sorteo-arte .serie-slot.is-ok,body#ps #sorteo-arte .serie-slot.is-next .serie-target,
+ #sorteo-arte #arte-sortear:not(:disabled),#sorteo-arte #arte-sortear:disabled b,#sorteo-arte #arte-mensaje:not([hidden]),#sorteo-arte #arte-bolillero .bolilla.ps-winner.ps-lock{animation:none!important}
+ .ps-spark,.ps-ring{display:none}
+}
+</style>
 <script id="panterasama-sorteo-arte">(()=>{
 const $=id=>document.getElementById(id);
 const draw=$('arte-sortear'),drum=$('arte-bolillero'),status=$('arte-resultado'),roundLabel=$('arte-ronda'),machine=document.querySelector('.sorteo-machine'),slots=[...document.querySelectorAll('#arte-serie .serie-slot')];
@@ -1083,6 +1130,7 @@ if(!draw||!drum||slots.length!==3||!$('arte-lectura')||!$('arte-mensaje'))return
    MAX: el bolillero tiene bolillas del 01 al MAX (a menor MAX, más fácil ganar). */
 const SERIE=['07','13','18'],MAX=20;
 const pad=n=>String(n).padStart(2,'0');
+const ev=(type,d)=>{try{document.dispatchEvent(new CustomEvent('ps:sorteo',{detail:Object.assign({type},d||{})}))}catch(e){}};
 const RANGE=Array.from({length:MAX},(_,i)=>pad(i+1));
 const roll=()=>RANGE[Math.floor(Math.random()*RANGE.length)];
 /* Lectura simbólica de cada número (significado + mudra). Se muestra al tocar un casillero. */
@@ -1109,29 +1157,29 @@ const view=i=>{
 };
 const balls=[...drum.querySelectorAll('.bolilla')];
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MIX=reduce?700:3400,CALM=reduce?350:1300,LAUNCH=reduce?300:1100;
+const MIX=reduce?700:3900,CALM=reduce?350:1700,PICK=reduce?150:1000,LAUNCH=reduce?300:2500,REVEAL=reduce?200:1100;
 let busy=false,round=0,hits=0,idx=0,over=true,raf=0,phase='',ps=0,last=0,winner=null,pick='',result='',wx=0,wy=0,wa=0;
 let W=420,H=260,R=16,k=1,cx=210,cy=150,hw=180,hh=95,rTop=90,rBot=50,TOP=59;
-const P=balls.map(el=>({el,x:0,y:0,vx:0,vy:0,a:0,w:0,out:false,scale:1}));
+const P=balls.map(el=>({el,x:0,y:0,vx:0,vy:0,a:0,w:0,out:false,scale:1,gk:.85+Math.random()*.3,jk:.7+Math.random()*.75,sp:.6+Math.random()*1.5,bn:Math.random()}));
 
 /* Forma del vidrio: caja redondeada (domo arriba, base más cerrada). sd<0 = adentro */
 const sd=(x,y)=>{const px=x-cx,py=y-cy,r=py<0?rTop:rBot,qx=Math.abs(px)-hw+r,qy=Math.abs(py)-hh+r;return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r};
 const measure=()=>{W=drum.clientWidth||420;H=drum.clientHeight||260;const L=27,Rr=W-27,T=59,B=H-8;TOP=T;hw=(Rr-L)/2;hh=(B-T)/2;cx=(L+Rr)/2;cy=(T+B)/2;rTop=Math.min(hh,hw)*.96;rBot=Math.min(52,hh);R=(balls[0].offsetWidth||32)/2;k=Math.max(.65,Math.min(1.1,W/420))};
-const wall=p=>{const d=sd(p.x,p.y)+R+1;if(d>0){const nx=sd(p.x+1,p.y)-sd(p.x-1,p.y),ny=sd(p.x,p.y+1)-sd(p.x,p.y-1),l=Math.hypot(nx,ny)||1,ux=nx/l,uy=ny/l;p.x-=ux*d;p.y-=uy*d;const vn=p.vx*ux+p.vy*uy;if(vn>0){p.vx-=1.7*vn*ux;p.vy-=1.7*vn*uy;p.w+=(p.vx*uy-p.vy*ux)*.004}}};
+const wall=p=>{const d=sd(p.x,p.y)+R+1;if(d>0){const nx=sd(p.x+1,p.y)-sd(p.x-1,p.y),ny=sd(p.x,p.y+1)-sd(p.x,p.y-1),l=Math.hypot(nx,ny)||1,ux=nx/l,uy=ny/l;p.x-=ux*d;p.y-=uy*d;const vn=p.vx*ux+p.vy*uy;if(vn>0){const rb=1.55+p.bn*.32;p.vx-=rb*vn*ux;p.vy-=rb*vn*uy;p.w+=(p.vx*uy-p.vy*ux)*.004}}};
 const step=(dt,jet,damp)=>{
   const g=1500*k,act=P.filter(p=>!p.out);
   for(const p of act){
-    p.vy+=g*dt;
+    p.vy+=g*p.gk*dt;
     if(jet>0){
       const dx=p.x-cx,jw=hw*.4;
-      if(Math.abs(dx)<jw&&p.y>TOP+R)p.vy-=3500*k*jet*(1-Math.abs(dx)/jw)*dt;   /* corriente de aire central */
-      if(p.y<cy-hh*.1)p.vx+=Math.sign(dx||Math.random()-.5)*520*k*jet*dt;       /* se abren arriba */
+      if(Math.abs(dx)<jw&&p.y>TOP+R)p.vy-=3500*k*jet*p.jk*(1-Math.abs(dx)/jw)*dt;   /* corriente de aire central */
+      if(p.y<cy-hh*.1)p.vx+=Math.sign(dx||Math.random()-.5)*520*k*jet*p.jk*dt;       /* se abren arriba */
       else if(p.y>cy+hh*.35)p.vx-=dx*3.2*jet*dt;                                 /* y vuelven al centro abajo */
       p.vx+=(Math.random()-.5)*70*jet;p.vy+=(Math.random()-.5)*40*jet;
     }
     const f=Math.pow(damp,dt*60);p.vx*=f;p.vy*=f;
     const sp=Math.hypot(p.vx,p.vy),mx=900*k;if(sp>mx){p.vx*=mx/sp;p.vy*=mx/sp}
-    p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=(p.vx/R)*dt*.4+p.w*dt;p.w*=.985;
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=((p.vx/R)*dt*.4+p.w*dt)*p.sp;p.w*=.985;
   }
   for(let it=0;it<2;it++){
     for(let i=0;i<act.length;i++)for(let j=i+1;j<act.length;j++){
@@ -1146,10 +1194,15 @@ const step=(dt,jet,damp)=>{
   }
 };
 const step2=(dt,jet,damp)=>{step(dt/2,jet,damp);step(dt/2,jet,damp)};
-const render=()=>{for(const p of P)p.el.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) translate(-50%,-50%) rotate('+p.a.toFixed(2)+'rad) scale('+p.scale.toFixed(3)+')'};
+const render=()=>{for(const p of P){
+  const sp=Math.hypot(p.vx,p.vy);let tf;
+  if(!p.out&&sp>150){const m=Math.min(.24,sp/3800),th=Math.atan2(p.vy,p.vx);
+    tf='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) translate(-50%,-50%) rotate('+th.toFixed(2)+'rad) scale('+(1+m).toFixed(3)+','+(1-m*.8).toFixed(3)+') rotate('+(p.a-th).toFixed(2)+'rad) scale('+p.scale.toFixed(3)+')';
+  }else tf='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) translate(-50%,-50%) rotate('+p.a.toFixed(2)+'rad) scale('+p.scale.toFixed(3)+')';
+  p.el.style.transform=tf}};
 const reset=()=>{
   measure();winner=null;
-  P.forEach(p=>{p.out=false;p.scale=1;p.vx=p.vy=p.w=0;p.a=Math.random()*6.28;p.x=cx+(Math.random()-.5)*hw*1.3;p.y=cy+(Math.random()-.2)*hh*.8;p.el.classList.remove('ps-winner','ps-dim')});
+  P.forEach(p=>{p.out=false;p.scale=1;p.vx=p.vy=p.w=0;p.a=Math.random()*6.28;p.x=cx+(Math.random()-.5)*hw*1.3;p.y=cy+(Math.random()-.2)*hh*.8;p.el.classList.remove('ps-winner','ps-dim','ps-hit','ps-miss','ps-lock')});
   for(let i=0;i<180;i++)step(1/60,0,.97);
   render();
 };
@@ -1173,7 +1226,7 @@ const decision=(()=>{const d=document.createElement('div');d.id='arte-decision';
 const showDraw=v=>{draw.style.display=v?'':'none'};
 const askContinue=()=>{decision.hidden=false;draw.disabled=true;showDraw(false);draw.querySelector('span').textContent='Elegí cómo seguir';setTimeout(()=>{try{decision.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},350);roundLabel.textContent='INTENTO '+(idx+1)+' DE 3 · ELEGÍ CÓMO SEGUIR'};
 $('arte-nuevo').addEventListener('click',()=>{
-  resetSerie();try{localStorage.removeItem(SKEY)}catch(e){}
+  ev('restart',{});resetSerie();try{localStorage.removeItem(SKEY)}catch(e){}
   machine.classList.remove('is-winner');decision.hidden=true;showDraw(true);
   draw.disabled=false;draw.querySelector('span').textContent='Hacer girar el bolillero';
   setLabel('LISTA PARA JUGAR');status.textContent='Empezaste de nuevo. Tenés 3 intentos: en el primero tiene que salir el '+SERIE[0]+'.';
@@ -1239,15 +1292,41 @@ const finish=()=>{
   busy=false;draw.disabled=false;
   if(i<2)draw.querySelector('span').textContent=btn;
   if(i<2&&!hit)askContinue();
+  ev('result',{number:result,hit,attempt:i+1,final:i>=2,hits});
+  if(i>=2)ev('end',{hits,won:hits===3});
 };
 
+/* ====== COREOGRAFÍA DEL SORTEO ======
+   mezcla (ráfagas y pausas) → calma → suspenso (la elegida late y tiembla) → sube por el conducto
+   (duda, casi cae, números que parpadean) → revelación (acierto/error con onda y chispas). */
+const easeOut=u=>1-Math.pow(1-u,3),easeBack=u=>{const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const SURGE=[[0,0],[.08,1],[.26,.55],[.33,1.5],[.5,1.35],[.58,.25],[.66,1.9],[.8,1.7],[.92,.45],[1,0]];
+const surge=u=>{for(let i=1;i<SURGE.length;i++){const a=SURGE[i-1],b=SURGE[i];if(u<=b[0]){const f=(u-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*f}}return 0};
+let mood='',hb=0,lastFlick=0,locked=false,ls0=1;
+const setMood=m=>{if(m===mood)return;mood=m;drum.classList.toggle('surge',m==='surge');drum.classList.toggle('lull',m==='lull')};
+const rndNum=ex=>{let n,g=0;do{n=RANGE[Math.floor(Math.random()*RANGE.length)];g++}while((n===ex||n===result)&&g<20);return n};
+const sparks=(n,cols)=>{if(reduce)return;for(let i=0;i<n;i++){const s=document.createElement('i');s.className='ps-spark';const ang=Math.random()*6.283,dist=50+Math.random()*100;
+  s.style.cssText='left:'+cx+'px;top:30px;--dx:'+(Math.cos(ang)*dist).toFixed(0)+'px;--dy:'+(Math.sin(ang)*dist-25).toFixed(0)+'px;--rot:'+(Math.random()*540-270).toFixed(0)+'deg;background:'+cols[i%cols.length]+';animation-delay:'+(Math.random()*.14).toFixed(2)+'s';
+  s.addEventListener('animationend',()=>s.remove());drum.appendChild(s)}};
+const ring=cls=>{if(reduce)return;const r=document.createElement('i');r.className='ps-ring '+cls;r.style.left=cx+'px';r.style.top='30px';r.addEventListener('animationend',()=>r.remove());drum.appendChild(r)};
+const startReveal=now=>{
+  const hit=result===SERIE[idx],win=hit&&idx===2&&hits===2;
+  phase='reveal';ps=now;
+  winner.el.textContent=result;winner.el.classList.add('ps-lock',hit?'ps-hit':'ps-miss');
+  drum.classList.remove('tense');drum.classList.add(hit?'reveal-hit':'reveal-miss');
+  ring(hit?'hit':'miss');
+  if(win)sparks(46,['#7ff0bd','#ff9dcd','#ffe27a','#c59aff','#fff']);else if(hit)sparks(16,['#7ff0bd','#ffffff','#ff9dcd']);
+  status.textContent=hit?'¡Salió el '+result+'!':'Salió el '+result+'…';
+  if(!reduce&&navigator.vibrate)try{navigator.vibrate(win?[40,60,40,60,140]:hit?[30,40,60]:18)}catch(e){}
+};
 const loop=now=>{
   const dt=Math.min(.033,(now-last)/1000||.016);last=now;const t=now-ps;
   if(phase==='mix'){
-    const jet=Math.max(0,Math.min(1,t/450,(MIX-t)/700));
+    const u=Math.min(1,t/MIX),jet=surge(u)*(reduce?.7:1);
+    setMood(reduce?'':(jet>1.3?'surge':(jet<.45&&u>.15&&u<.95)?'lull':''));
     step2(dt,jet,.999);
     if(t>=MIX){
-      phase='calm';ps=now;drum.classList.remove('mixing');
+      phase='calm';ps=now;setMood('');drum.classList.remove('mixing');drum.classList.add('tense');
       setLabel('ELIGIENDO');
       status.textContent='El bolillero se calma…';
     }
@@ -1256,16 +1335,34 @@ const loop=now=>{
     if(t>=CALM){
       const cand=P.filter(p=>Math.abs(p.x-cx)<hw*.6).sort((a,b)=>a.y-b.y);
       winner=(cand.length?cand.slice(0,4):P.slice().sort((a,b)=>a.y-b.y).slice(0,4))[Math.floor(Math.random()*Math.min(4,cand.length||4))];
-      winner.el.textContent=result;winner.out=true;wx=winner.x;wy=winner.y;wa=((winner.a%6.2832)+6.2832)%6.2832;
+      winner.el.textContent='?';winner.out=true;wx=winner.x;wy=winner.y;wa=((winner.a%6.2832)+6.2832)%6.2832;hb=0;
       winner.el.classList.add('ps-winner');P.forEach(p=>{if(p!==winner)p.el.classList.add('ps-dim')});
-      status.textContent='Una bolilla sube por el conducto…';
-      phase='launch';ps=now;
+      status.textContent='Una bolilla se separa del resto…';setLabel('SUSPENSO');
+      phase='pick';ps=now;
     }
+  }else if(phase==='pick'){
+    step2(dt,0,.96);
+    const u=Math.min(1,t/PICK);hb+=dt*(6+26*u);
+    const amp=reduce?0:2.6*u;
+    winner.x=wx+Math.sin(hb*3.1)*amp;winner.y=wy+Math.cos(hb*2.3)*amp;
+    winner.scale=1+.22*u+(reduce?0:.1*(.5+.5*Math.sin(hb))*(.4+u));
+    winner.a=wa+Math.sin(hb*1.7)*.12*u;
+    if(u>=1){ls0=winner.scale;wx=winner.x;wy=winner.y;wa=winner.a;locked=false;lastFlick=0;phase='launch';ps=now;status.textContent='Sube por el conducto…';setLabel('SUBIENDO')}
   }else if(phase==='launch'){
     step2(dt,0,.97);
-    const u=Math.min(1,t/LAUNCH),ex=1-Math.pow(1-Math.min(1,u*1.8),3),ey=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-    winner.x=wx+(cx-wx)*ex;winner.y=wy+(30-wy)*ey;winner.scale=1+.45*ey;winner.a=wa*(1-ey);
-    if(u>=1){phase='';render();finish();return}
+    const u=Math.min(1,t/LAUNCH),yT=30,yM=wy+(yT-wy)*.62;let x,y,sc,an;
+    if(u<.34){const e=easeOut(u/.34);x=wx+(cx-wx)*e;y=wy+(yM-wy)*e;sc=ls0+(1.2-ls0)*e;an=wa*(1-e)}
+    else if(u<.70){const h=(u-.34)/.36,d=1-h;x=cx+Math.sin(h*18)*6*d;y=yM+Math.sin(h*11)*4*d+(h>.6?Math.sin((h-.6)/.4*Math.PI)*14:0);sc=1.2+.08*Math.sin(h*30)*d;an=Math.sin(h*14)*.2*d}
+    else{const g=Math.min(1,(u-.70)/.30),e=easeBack(g);x=cx;y=yM+(yT-yM)*e;sc=1.2+.25*g;an=0}
+    winner.x=x;winner.y=y;winner.scale=sc;winner.a=an;
+    if(u>=.12&&u<.70){const gap=60+(u/.7)*360;if(now-lastFlick>gap){lastFlick=now;winner.el.textContent=rndNum(winner.el.textContent)}}
+    else if(u>=.70&&!locked){locked=true;winner.el.textContent=result;winner.el.classList.add('ps-lock')}
+    if(u>=1){startReveal(now)}
+  }else if(phase==='reveal'){
+    step2(dt,0,.97);
+    const u=Math.min(1,t/REVEAL);
+    winner.x=cx;winner.y=30;winner.scale=1.45+(reduce?0:.14*Math.sin(t/55)*(1-u));
+    if(u>=1){phase='';drum.classList.remove('tense','reveal-hit','reveal-miss');render();finish();return}
   }
   render();
   if(phase)raf=requestAnimationFrame(loop);
@@ -1300,6 +1397,7 @@ status.textContent='Tenés 3 intentos. En el primero tiene que salir el '+SERIE[
 })();
 claimPrizes();
 document.addEventListener('ch:authchange',claimPrizes);
+window.PSSorteo={isBusy:()=>busy,lect:LECT,max:MAX,serie:SERIE.slice()};
 draw.addEventListener('click',()=>{
   if(busy)return;
   if(over){resetSerie();try{localStorage.removeItem(SKEY)}catch(e){}machine.classList.remove('is-winner')}
@@ -1312,11 +1410,298 @@ draw.addEventListener('click',()=>{
   result=roll();
   if(winner){winner.out=false;winner.scale=1;winner.a=0;winner.x=cx;winner.y=TOP+R+2;winner.vx=0;winner.vy=0;winner=null}
   const pool=RANGE.filter(n=>n!==result).sort(()=>Math.random()-.5);
-  balls.forEach((b,i)=>{b.textContent=pool.length?pool[i%pool.length]:result;b.classList.remove('ps-winner','ps-dim')});
-  drum.classList.remove('calm');drum.classList.add('mixing');
+  balls.forEach((b,i)=>{b.textContent=pool.length?pool[i%pool.length]:result;b.classList.remove('ps-winner','ps-dim','ps-hit','ps-miss','ps-lock')});
+  drum.classList.remove('calm','tense','surge','lull','reveal-hit','reveal-miss');mood='';drum.classList.add('mixing');
   cancelAnimationFrame(raf);phase='mix';ps=last=performance.now();raf=requestAnimationFrame(loop);
 });
 })();</script>
+<style id="panterasama-engagement-style">
+/* ====== Popups del sorteo: colección, cupón y otros juegos ====== */
+body.pse-lock{overflow:hidden}
+.pse-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(7,6,10,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .25s ease}
+.pse-overlay[hidden]{display:none}
+.pse-overlay.on{opacity:1}
+.pse-dialog{position:relative;width:min(560px,100%);max-height:min(88vh,860px);overflow:auto;overscroll-behavior:contain;padding:clamp(22px,4vw,34px);border:1px solid #ffffff22;border-radius:22px;background:radial-gradient(ellipse at 0 0,#f02b9118,transparent 55%),linear-gradient(150deg,#1b161f,#0e0d11);color:#f4eef6;box-shadow:0 30px 90px #000b,inset 0 1px 0 #ffffff12;transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);outline:none}
+.pse-overlay.on .pse-dialog{transform:none}
+.pse-dialog.pse-wide{width:min(700px,100%)}
+.pse-x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff1f;border-radius:50%;background:#ffffff0a;color:#e8e2ee;font:400 22px/1 Manrope,system-ui,sans-serif;cursor:pointer}
+.pse-x:hover{background:#ffffff18}
+.pse-x:focus-visible,.pse-cell:focus-visible,.pse-pill:focus-visible,.pse-link:focus-visible,.pse-game:focus-visible{outline:2px solid #ff9dcd;outline-offset:2px}
+.pse-head{padding-right:34px}
+.pse-kicker{margin:0 0 8px!important;color:#ff9dcd!important;font:500 12px 'DM Mono',monospace!important;letter-spacing:.04em}
+.pse-head h2{margin:0;font-size:clamp(22px,3.4vw,29px);line-height:1.15;letter-spacing:-.03em}
+.pse-sub{margin:10px 0 0!important;color:#c1bec8!important;font-size:14px!important;line-height:1.6!important}
+.pse-sub b{color:#fff}
+.pse-meter{height:6px;margin-top:14px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.pse-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f02b91,#9b5cff);transition:width .8s cubic-bezier(.2,.8,.3,1)}
+.pse-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.pse-grid li{display:block;margin:0;min-width:0}
+.pse-cell{display:grid;gap:3px;justify-items:center;align-content:center;width:100%;min-height:68px;padding:8px 4px;border:1px dashed #ffffff26;border-radius:13px;background:#ffffff05;color:#6f6a76;font:inherit;text-align:center}
+.pse-cell b{font:700 18px 'DM Mono',monospace;letter-spacing:.03em}
+.pse-cell span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+button.pse-cell{cursor:pointer;border-style:solid;border-color:#f02b9150;background:#f02b9114;color:#f4eef6;transition:transform .2s,border-color .2s,background .2s}
+button.pse-cell:hover{transform:translateY(-2px);border-color:#f02b91}
+button.pse-cell[aria-pressed="true"]{border-color:#ff9dcd;background:#f02b9130;box-shadow:0 0 0 3px #f02b9120}
+button.pse-cell.is-new{animation:pse-new 1.1s cubic-bezier(.3,1.5,.5,1) .15s both}
+@keyframes pse-new{0%{transform:scale(.4);opacity:0;box-shadow:0 0 0 0 #ff9dcd}40%{transform:scale(1.22);opacity:1}100%{transform:scale(1);box-shadow:0 0 0 14px #f02b9100}}
+.pse-detail{min-height:104px;margin-top:16px;padding:14px 16px;border:1px solid #ffffff14;border-left:2px solid #9b5cff;border-radius:12px;background:#ffffff06}
+.pse-detail p{margin:0!important;line-height:1.55!important}
+.pse-d-head{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:700}
+.pse-d-head b{font:700 22px 'DM Mono',monospace;color:#ff9dcd}
+.pse-d-mudra{margin-top:4px!important;color:#c59aff!important;font-size:12px!important}
+.pse-d-text{margin-top:6px!important;color:#d6d1db!important;font-size:13px!important}
+.pse-empty{color:#aaa6b0!important;font-size:13px!important}
+.pse-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+.pse-foot .button{min-height:48px;justify-content:center;padding-inline:22px;border:0;cursor:pointer}
+.pse-link{padding:6px 2px;border:0;background:none;color:#c1bec8;font:600 13px Manrope,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pse-link:hover{color:#fff}
+.pse-fine{margin:12px 0 0!important;color:#8f8a97!important;font-size:12px!important;line-height:1.5!important}
+/* Cupón */
+.pse-form{display:grid;gap:10px;margin-top:20px}
+.pse-form label{color:#ff9dcd;font:500 12px 'DM Mono',monospace}
+.pse-form input{width:100%;padding:14px 16px;border:1px solid #ffffff2c;border-radius:13px;background:#08080a;color:#fff;font:600 16px Manrope,system-ui,sans-serif;outline:none}
+.pse-form input:focus{border-color:#f02b91;box-shadow:0 0 0 3px #f02b9125}
+.pse-form .button{min-height:50px;justify-content:center;border:0;cursor:pointer}
+.pse-err{margin:0!important;color:#ff9db0!important;font-size:13px!important}
+.pse-err[hidden]{display:none}
+.pse-code{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:14px 16px;border:1px dashed #ff9dcd80;border-radius:14px;background:#f02b9112}
+.pse-code code{font:700 clamp(18px,4.6vw,24px) 'DM Mono',monospace;letter-spacing:.08em;color:#fff;overflow-wrap:anywhere}
+.pse-code button{flex:none;padding:9px 14px;border:1px solid #ffffff2a;border-radius:10px;background:#ffffff10;color:#f4eef6;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+.pse-win-in{animation:pse-new 1s cubic-bezier(.3,1.4,.5,1) both}
+/* Otros juegos */
+.pse-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.pse-games li{margin:0}
+.pse-game{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;height:100%;padding:14px;border:1px solid #ffffff1a;border-left:3px solid var(--ac,#f02b91);border-radius:14px;background:#ffffff06;color:#f4eef6;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.pse-game:hover{transform:translateY(-3px);background:#ffffff0d;border-color:var(--ac,#f02b91)}
+.pse-game i{grid-row:1/3;font-style:normal;font-size:24px;line-height:1.1}
+.pse-game b{font-size:15px;line-height:1.25}
+.pse-game span{color:#b9b4bf;font-size:12px;line-height:1.5}
+.pse-game em{grid-column:2;margin-top:4px;color:var(--ac,#ff9dcd);font:500 11px 'DM Mono',monospace;font-style:normal}
+/* Píldora flotante de colección */
+.pse-pill{position:fixed;left:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:9000;display:flex;align-items:center;gap:10px;padding:7px 15px 7px 8px;border:1px solid #f02b9160;border-radius:999px;background:rgba(23,18,27,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f4eef6;font:600 12px Manrope,system-ui,sans-serif;box-shadow:0 10px 30px #0008;cursor:pointer;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s}
+.pse-pill.show{opacity:1;transform:none;pointer-events:auto}
+.pse-pill .pse-ring{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:conic-gradient(#f02b91 calc(var(--p,0)*1%),#ffffff1f 0)}
+.pse-pill .pse-ring b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#17121b;font:700 11px 'DM Mono',monospace}
+.pse-pill em{color:#ff9dcd;font:500 11px 'DM Mono',monospace;font-style:normal}
+.pse-pill.bump{animation:pse-bump .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pse-bump{0%{transform:scale(1)}35%{transform:scale(1.14);box-shadow:0 0 0 7px #f02b9130,0 10px 30px #0008}100%{transform:scale(1)}}
+@media(max-width:560px){.pse-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pse-games{grid-template-columns:1fr}.pse-overlay{align-items:end;padding-bottom:max(12px,env(safe-area-inset-bottom))}.pse-dialog{border-radius:20px}.pse-code{flex-direction:column;align-items:stretch;text-align:center}.pse-pill .pse-t{display:none}.pse-pill{padding-right:8px}}
+@media(prefers-reduced-motion:reduce){.pse-overlay,.pse-dialog,.pse-pill,.pse-meter i{transition:none}button.pse-cell.is-new,.pse-pill.bump,.pse-win-in{animation:none}}
+</style>
+<script id="panterasama-engagement">(()=>{
+/* ====== AJUSTES (editables) ======
+   lossesForCoupon: partidas perdidas (3 intentos cada una, o reiniciadas tras un error) antes de ofrecer el cupón.
+   couponPct / couponDays: descuento y vigencia del cupón.
+   gamesAfterSec: segundos de visita activa antes de sugerir los otros juegos. */
+const CFG={lossesForCoupon:3,couponPct:10,couponDays:60,gamesAfterSec:300,wa:'5491168269724'};
+const KC='panterasama_collection_v1',KK='panterasama_coupon_v1',KL='panterasama_sorteo_losses_v1',KG='panterasama_games_prompt_v1',KT='panterasama_active_secs';
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ssGet=(k,d)=>{try{const v=JSON.parse(sessionStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const ssSet=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const S=()=>window.PSSorteo||{lect:{},max:20,serie:[],isBusy:()=>false};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const track=(n,p)=>{try{window.trackLuckyOrange&&window.trackLuckyOrange(n,p||{})}catch(e){}};
+
+/* ---------- Gestor de popups (uno a la vez, con cola) ---------- */
+const root=document.createElement('div');root.className='pse-overlay';root.hidden=true;
+root.innerHTML='<div class="pse-dialog" role="dialog" aria-modal="true" aria-labelledby="pse-title" tabindex="-1"></div>';
+document.body.appendChild(root);
+const dlg=root.firstChild;
+let current=null,queue=[],lastFocus=null,lastClose=0;
+function show(job){
+  if(current){if(current.id!==job.id&&!queue.some(j=>j.id===job.id))queue.push(job);return}
+  current=job;lastFocus=document.activeElement;
+  dlg.className='pse-dialog'+(job.wide?' pse-wide':'');dlg.innerHTML='';job.render(dlg);
+  root.hidden=false;void root.offsetWidth;root.classList.add('on');
+  document.body.classList.add('pse-lock');
+  const f=dlg.querySelector('[data-autofocus]')||dlg;try{f.focus({preventScroll:true})}catch(e){}
+}
+function close(){
+  if(!current)return;
+  const job=current;current=null;lastClose=Date.now();
+  root.classList.remove('on');document.body.classList.remove('pse-lock');
+  setTimeout(()=>{if(!current){root.hidden=true;dlg.innerHTML=''}},280);
+  try{job.onClose&&job.onClose()}catch(e){}
+  try{lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}catch(e){}
+  const next=queue.shift();if(next)setTimeout(()=>show(next),340);
+}
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
+root.addEventListener('mousedown',e=>{if(e.target===root)close()});
+document.addEventListener('keydown',e=>{
+  if(!current)return;
+  if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key==='Tab'){
+    const f=[...dlg.querySelectorAll('a[href],button:not([disabled]),input,[tabindex="0"]')].filter(x=>x.offsetParent!==null);
+    if(!f.length){e.preventDefault();dlg.focus();return}
+    const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||document.activeElement===dlg)){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+/* ---------- 1. Colección de números descubiertos ---------- */
+const getCol=()=>{const c=lsGet(KC,null);return c&&c.found?c:{found:{}}};
+const countFound=()=>Object.keys(getCol().found).length;
+function discover(n){
+  const c=getCol();if(c.found[n])return false;
+  c.found[n]=new Date().toISOString();lsSet(KC,c);
+  try{document.dispatchEvent(new CustomEvent('ps:collection',{detail:{number:n,count:Object.keys(c.found).length}}))}catch(e){}
+  return true;
+}
+const pill=document.createElement('button');
+pill.type='button';pill.className='pse-pill';pill.tabIndex=-1;
+pill.innerHTML='<span class="pse-ring"><b>0</b></span><span class="pse-t">Mi colección</span><em></em>';
+document.body.appendChild(pill);
+function paintPill(bump){
+  const n=countFound(),max=S().max||20;
+  pill.style.setProperty('--p',Math.round(n/max*100));
+  pill.querySelector('b').textContent=n;pill.querySelector('em').textContent=n+'/'+max;
+  pill.setAttribute('aria-label','Abrir mi colección de números: '+n+' de '+max+' descubiertos');
+  if(bump){pill.classList.remove('bump');void pill.offsetWidth;pill.classList.add('bump')}
+}
+paintPill(false);
+pill.addEventListener('click',()=>show({id:'collection',render:d=>renderCollection(d,{})}));
+const sec=document.getElementById('sorteo-arte');
+if(sec&&'IntersectionObserver' in window){
+  new IntersectionObserver(es=>es.forEach(en=>{const v=en.isIntersecting;pill.classList.toggle('show',v);pill.tabIndex=v?0:-1}),{threshold:.12}).observe(sec);
+}
+function renderCollection(d,o){
+  const L=S().lect||{},max=S().max||20,found=getCol().found,n=Object.keys(found).length,fresh=o.fresh||null,done=n>=max;
+  let sel=fresh||Object.keys(found).sort((a,b)=>found[a]<found[b]?1:-1)[0]||null;
+  const kick=fresh?'Nuevo número descubierto':(done?'Colección completa':'Tu colección');
+  const ttl=fresh?'Descubriste el '+fresh+(L[fresh]?': '+L[fresh].t:''):(done?'Los '+max+' números, todos tuyos.':'Los '+max+' números del bolillero');
+  const sub=done?'Completaste el mazo entero. Cada número que salió te dejó una lectura.':'Llevás '+n+' de '+max+'. Cada giro puede mostrarte un número nuevo.';
+  let cells='';
+  for(let i=1;i<=max;i++){
+    const k=String(i).padStart(2,'0');
+    cells+=found[k]
+      ?'<li><button type="button" class="pse-cell'+(k===fresh?' is-new':'')+'" data-n="'+k+'" aria-pressed="'+(k===sel?'true':'false')+'"><b>'+k+'</b><span>'+esc(L[k]?L[k].t:'')+'</span></button></li>'
+      :'<li><span class="pse-cell" aria-label="Número '+k+', sin descubrir"><b>··</b><span>sin descubrir</span></span></li>';
+  }
+  const kc=lsGet(KK,null),hasCoupon=kc&&kc.code;
+  d.innerHTML='<button type="button" class="pse-x" data-close aria-label="Cerrar">×</button>'
+   +'<header class="pse-head"><p class="pse-kicker">'+kick+'</p><h2 id="pse-title">'+esc(ttl)+'</h2><p class="pse-sub">'+sub+'</p><div class="pse-meter" role="progressbar" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+n+'"><i style="width:'+Math.round(n/max*100)+'%"></i></div></header>'
+   +'<ol class="pse-grid">'+cells+'</ol><div class="pse-detail" aria-live="polite"></div>'
+   +'<div class="pse-foot"><button type="button" class="button primary" data-close data-autofocus>Seguir jugando</button>'+(hasCoupon?'<button type="button" class="pse-link" data-coupon>Ver mi cupón</button>':'')+'</div>'
+   +'<p class="pse-fine">Tu colección se guarda en este dispositivo.</p>';
+  const meter=d.querySelector('.pse-meter i');meter.style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{meter.style.width=Math.round(n/max*100)+'%'}));
+  const det=d.querySelector('.pse-detail');
+  const paint=k=>{
+    if(!k||!found[k]){det.innerHTML='<p class="pse-empty">Girá el bolillero para descubrir tu primer número y leer su símbolo.</p>';return}
+    const x=L[k];
+    det.innerHTML='<p class="pse-d-head"><b>'+k+'</b><span>'+esc(x?x.t:'')+'</span></p>'+(x?'<p class="pse-d-mudra">'+esc(x.m)+' · '+esc(x.g)+'</p><p class="pse-d-text">'+esc(x.d)+'</p>':'');
+    d.querySelectorAll('button.pse-cell').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===k?'true':'false'));
+  };
+  paint(sel);
+  d.querySelectorAll('button.pse-cell').forEach(b=>b.addEventListener('click',()=>paint(b.dataset.n)));
+  const cb=d.querySelector('[data-coupon]');if(cb)cb.addEventListener('click',()=>{close();setTimeout(()=>show({id:'coupon',render:dd=>renderCoupon(dd,true)}),360)});
+}
+
+/* ---------- 2. Cupón tras varias partidas sin ganar ---------- */
+const getLoss=()=>{const l=lsGet(KL,null);return l&&typeof l.n==='number'?l:{n:0,offeredAt:0}};
+const addLoss=()=>{const l=getLoss();l.n++;lsSet(KL,l)};
+const hasCoupon=()=>{const k=lsGet(KK,null);return !!(k&&k.code)};
+const couponDue=()=>{if(hasCoupon())return false;const l=getLoss();return l.n>=CFG.lossesForCoupon&&l.n>=l.offeredAt+CFG.lossesForCoupon};
+function offerCoupon(delay){
+  setTimeout(()=>{if(!couponDue())return;show({id:'coupon',render:d=>renderCoupon(d,false)})},delay);
+}
+const mkCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];return 'PANTERA-'+c};
+const fmtDate=iso=>{try{return new Date(iso).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return iso}};
+function renderCoupon(d,onlyView){
+  const k=lsGet(KK,null);
+  if(k&&k.code){return renderCouponDone(d,k)}
+  const l=getLoss();l.offeredAt=l.n;lsSet(KL,l);
+  let email='';try{const u=window.ClayHandAuth&&ClayHandAuth.getUser&&ClayHandAuth.getUser();email=(u&&u.email)||''}catch(e){}
+  d.innerHTML='<button type="button" class="pse-x" data-close aria-label="Cerrar">×</button>'
+   +'<header class="pse-head"><p class="pse-kicker">Un regalo por insistir</p><h2 id="pse-title">La obra no salió, pero hay algo para vos.</h2>'
+   +'<p class="pse-sub">Jugaste varias veces. Dejanos tu email y te damos un cupón de <b>'+CFG.couponPct+'% de descuento</b> en tu primer taller o pieza de la tienda.</p></header>'
+   +'<form class="pse-form" novalidate><label for="pse-email">Tu email</label><input id="pse-email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" value="'+esc(email)+'" data-autofocus required>'
+   +'<p class="pse-err" role="alert" hidden></p><button class="button primary" type="submit">Quiero mi cupón</button><button type="button" class="pse-link" data-close>Ahora no</button></form>'
+   +'<p class="pse-fine">Tu email se usa solo para este cupón.</p>';
+  const f=d.querySelector('form'),err=d.querySelector('.pse-err');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=f.querySelector('input').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent='Revisá el email: parece que falta algo.';err.hidden=false;f.querySelector('input').focus();return}
+    const now=new Date(),exp=new Date(now.getTime()+CFG.couponDays*864e5);
+    const rec={code:mkCode(),pct:CFG.couponPct,email:v,issuedAt:now.toISOString(),expiresAt:exp.toISOString(),status:'activo'};
+    lsSet(KK,rec);track('cupon_sorteo_emitido',{origen:'sorteo_arte',descuento_pct:CFG.couponPct});
+    try{document.dispatchEvent(new CustomEvent('ps:coupon',{detail:rec}))}catch(_){}
+    renderCouponDone(d,rec,true);
+  });
+}
+function renderCouponDone(d,k,fresh){
+  const msg='Hola, quiero canjear mi cupón '+k.code+' ('+k.pct+'% de descuento). Mi email: '+k.email;
+  d.innerHTML='<button type="button" class="pse-x" data-close aria-label="Cerrar">×</button>'
+   +'<header class="pse-head"><p class="pse-kicker">'+(fresh?'Cupón activado':'Tu cupón')+'</p><h2 id="pse-title">'+k.pct+'% off en tu primer taller o pieza.</h2>'
+   +'<p class="pse-sub">Válido hasta el '+esc(fmtDate(k.expiresAt))+'. Para usarlo, mandanos el código por WhatsApp y lo aplicamos.</p></header>'
+   +'<div class="pse-code'+(fresh?' pse-win-in':'')+'"><code>'+esc(k.code)+'</code><button type="button" data-copy>Copiar</button></div>'
+   +'<div class="pse-foot"><a class="button primary" data-autofocus target="_blank" rel="noopener noreferrer" href="https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg)+'">Canjear por WhatsApp ↗</a><button type="button" class="pse-link" data-close>Cerrar</button></div>';
+  const cp=d.querySelector('[data-copy]');
+  cp.addEventListener('click',()=>{
+    const done=()=>{cp.textContent='Copiado ✓';setTimeout(()=>{cp.textContent='Copiar'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(k.code).then(done,()=>{});
+    else{const t=document.createElement('textarea');t.value=k.code;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+  });
+}
+
+/* ---------- Eventos del sorteo ---------- */
+document.addEventListener('ps:sorteo',e=>{
+  const d=e.detail||{};
+  if(d.type==='result'){
+    const isNew=discover(d.number);
+    if(isNew){
+      paintPill(true);
+      const n=countFound(),max=S().max||20;
+      setTimeout(()=>show({id:'collection',render:dd=>renderCollection(dd,{fresh:d.number})}),1200);
+      if(n>=max&&!hasCoupon()){const l=getLoss();l.n=Math.max(l.n,CFG.lossesForCoupon);l.offeredAt=0;lsSet(KL,l);offerCoupon(2600)}
+    }
+  }else if(d.type==='end'){
+    if(!d.won){addLoss();if(couponDue())offerCoupon(2600)}
+  }else if(d.type==='restart'){
+    addLoss();if(couponDue())offerCoupon(900);
+  }
+});
+
+/* ---------- 3. Sugerencia de otros juegos a los 5 minutos ---------- */
+const GAMES=[
+ {n:'Alquimia',i:'⚗️',d:'Transformá movimientos de tus manos en formas, materia y composiciones digitales.',h:'laboratorioalquimia.html',c:'#bd82ff',go:'Entrar al laboratorio'},
+ {n:'Jardín de luciérnagas',i:'✨',d:'Recorré un jardín nocturno y reuní luces con tus gestos y movimientos.',h:'jardin-de-luciernagas.html',c:'#f8d86b',go:'Visitar el jardín'},
+ {n:'Guerra de energía',i:'⚡',d:'Medí tu fuerza y enfrentá el desafío de energía en una experiencia interactiva.',h:'guerra-de-energia.html',c:'#73d6ff',go:'Jugar ahora'},
+ {n:'Lunaria 3D',i:'♫',d:'Convertí tus manos en un instrumento y creá melodías entre luces lunares.',h:'lunaria-3d.html',c:'#a98aff',go:'Tocar Lunaria'},
+ {n:'Manos en compás',i:'🥁',d:'Seguí el ritmo con tus manos.',h:'manos-en-compas.html',c:'#f02b91',go:'Probar el compás'}
+];
+const gamesState=()=>lsGet(KG,{never:false});
+function renderGames(d){
+  d.innerHTML='<button type="button" class="pse-x" data-close aria-label="Cerrar">×</button>'
+   +'<header class="pse-head"><p class="pse-kicker">Llevás un rato por acá</p><h2 id="pse-title">Hay más para jugar con tus manos.</h2><p class="pse-sub">El estudio tiene otras experiencias. Elegí una y seguí explorando.</p></header>'
+   +'<ul class="pse-games">'+GAMES.map(g=>'<li><a class="pse-game" style="--ac:'+g.c+'" href="'+g.h+'"><i aria-hidden="true">'+g.i+'</i><b>'+esc(g.n)+'</b><span>'+esc(g.d)+'</span><em>'+esc(g.go)+' →</em></a></li>').join('')+'</ul>'
+   +'<div class="pse-foot"><button type="button" class="button primary" data-close data-autofocus>Seguir acá</button><button type="button" class="pse-link" data-never>No volver a mostrar</button></div>';
+  d.querySelector('[data-never]').addEventListener('click',()=>{lsSet(KG,{never:true});close()});
+  d.querySelectorAll('.pse-game').forEach(a=>a.addEventListener('click',()=>track('juegos_sugeridos_click',{destino:a.getAttribute('href')})));
+}
+const cameraOn=()=>[...document.querySelectorAll('video')].some(v=>v.srcObject&&v.srcObject.active);
+const otherModalOpen=()=>!!document.querySelector('.m:not(.hidden), #modal.active, .gal.open');
+const typing=()=>{const a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))};
+let active=+ssGet(KT,0)||0,gamesTimer=0;
+function tryGames(){
+  if(gamesState().never||ssGet(KG+':shown',false)){clearInterval(gamesTimer);return}
+  if(current||queue.length||S().isBusy()||cameraOn()||otherModalOpen()||typing()||Date.now()-lastClose<8000)return;
+  ssSet(KG+':shown',true);clearInterval(gamesTimer);
+  track('juegos_sugeridos_visto',{segundos:active});
+  show({id:'games',wide:true,render:renderGames});
+}
+if(!gamesState().never&&!ssGet(KG+':shown',false)){
+  gamesTimer=setInterval(()=>{
+    if(document.hidden)return;
+    active++;if(active%5===0)ssSet(KT,active);
+    if(active>=CFG.gamesAfterSec)tryGames();
+  },1000);
+}
+window.PSEngage={show,close,open:{collection:()=>show({id:'collection',render:d=>renderCollection(d,{})}),coupon:()=>show({id:'coupon',render:d=>renderCoupon(d,false)}),games:()=>show({id:'games',wide:true,render:renderGames})},cfg:CFG};
+})();</script>
+
       <style id="panterasama-reality-ad-spacing">
 /* Aire y ritmo vertical del bloque "Del diseño digital a la obra hecha a mano" */
 body#ps .reality-ad{grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px);margin-bottom:clamp(8px,2vw,24px);padding:clamp(28px,4.2vw,52px) clamp(24px,4.4vw,56px)}
