@@ -61,6 +61,20 @@
   .progress-track{height:7px;border-radius:99px;background:#29232d;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#6c2483,#f02b91);transition:width .2s}
   .note-item{border-left:2px solid #6c2483;padding:8px 12px;margin-top:8px;background:#ffffff08;border-radius:0 8px 8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
   @media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style><style>
+.filter-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 12px}.filter-eyebrow{color:#d99be8;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.filter-heading h2{color:#fff;font-size:20px;font-weight:800}.filter-hint{color:#9993a1;font-size:11px}.filter-scroll{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px;padding:9px 4px 15px;overflow:visible!important;mask-image:none!important}.filter-scroll .filter-btn{white-space:normal;min-width:0;min-height:48px;line-height:1.25;padding:8px 7px!important;text-align:center}.filter-btn{position:relative;isolation:isolate;overflow:hidden;scroll-snap-align:start;border:1px solid #3d3444!important;background:linear-gradient(145deg,#18151c,#111)!important;color:#d3ced7!important;padding:10px 17px!important;min-height:44px;transition:transform .22s,border-color .22s,box-shadow .22s,color .22s!important}.filter-btn:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#6c2483,#f02b91,#b94bea);opacity:0;transition:opacity .22s}.filter-btn:hover{transform:translateY(-2px);border-color:#c55ad7!important;color:white!important;box-shadow:0 7px 22px #6c248344}.filter-btn.active{border-color:#f02b91!important;color:white!important;box-shadow:0 0 0 1px #f02b9150,0 6px 22px #f02b9128}.filter-btn.active:before{opacity:1}.filter-btn:focus-visible{outline:3px solid #f5b8e2!important;outline-offset:3px}.blog-card{animation:filter-card-in .38s both}@keyframes filter-card-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:900px){.filter-scroll{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:540px){.filter-scroll{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-heading{align-items:start;flex-direction:column;gap:3px}.filter-hint{font-size:10px}.filter-btn{padding:9px 8px!important}}
+@media(prefers-reduced-motion:reduce){.filter-btn,.filter-btn:before,.blog-card{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><style>
+.discovery-rail{margin:26px 0 34px}.rail-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.rail-title{font-size:20px;font-weight:800;color:white}.rail-subtitle{font-size:12px;color:#a9a2ad;margin-top:3px}.rail-track{display:grid;grid-auto-columns:minmax(220px,1fr);grid-auto-flow:column;gap:14px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#8b3ca4 #201a24}.rail-card{scroll-snap-align:start;border:1px solid #35283d;border-radius:16px;padding:16px;background:linear-gradient(145deg,#19141d,#111);text-align:left;min-height:148px;transition:transform .22s,border-color .22s,box-shadow .22s}.rail-card:hover{transform:translateY(-3px);border-color:#d43b9e;box-shadow:0 12px 28px #6c248333}.rail-card span{display:block;color:#d99be8;text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:800;margin-bottom:9px}.rail-card strong{display:block;color:#fff;font-size:14px;line-height:1.45}.rail-card small{display:block;color:#aaa3ae;margin-top:9px;font-size:11px}.rail-empty{padding:14px;color:#aaa3ae;font-size:13px;border:1px dashed #423448;border-radius:12px}.rail-arrows{display:flex;gap:7px}.rail-arrows button{width:34px;height:34px;border:1px solid #49334f;border-radius:50%;color:#f2c8ed;background:#17121b}.rail-arrows button:hover{background:#6c2483;color:white}
+@media(prefers-reduced-motion:reduce){.rail-card{transition:none!important;scroll-behavior:auto!important}}
+</style><style>
+.reader-circle{padding:20px;margin:0 0 22px;border:1px solid #57345f;border-radius:20px;background:radial-gradient(ellipse at 0 0,#46204b88,transparent 55%),linear-gradient(145deg,#1a141e,#101012);box-shadow:0 14px 44px #0004;overflow:hidden}.circle-head{display:flex;justify-content:space-between;align-items:center}.circle-kicker{font-size:10px;letter-spacing:.2em;font-weight:900;color:#df9be9}.reader-circle h3{font-size:22px;font-weight:800;color:white;margin:3px 0}.circle-caption{font-size:12px;color:#ada5b2}.circle-orb{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#fff 0 9%,#f02b91 15% 40%,#6c2483 72%);box-shadow:0 0 0 8px #f02b9117,0 0 30px #cf39b9;animation:circle-breathe 3s ease-in-out infinite}@keyframes circle-breathe{50%{transform:scale(1.16);box-shadow:0 0 0 13px #f02b910c,0 0 38px #cf39b9}}.circle-actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.circle-actions button{border:1px solid #48334f;background:#17131b;border-radius:999px;padding:9px 13px;color:#e9e1ec;font-size:12px;transition:.2s}.circle-actions button:hover,.circle-actions button.chosen{border-color:#f02b91;background:#f02b9122;color:#fff;transform:translateY(-2px)}.circle-actions b{color:#ef9fd4;margin-left:4px}.circle-quest{padding:13px 14px;border-radius:13px;background:#ffffff08}.quest-line{display:flex;justify-content:space-between;gap:10px;color:#eee;font-size:12px}.quest-line strong{color:#efa6de}.quest-track{height:6px;background:#322536;border-radius:9px;margin:9px 0 6px;overflow:hidden}.quest-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c2483,#f02b91,#e8a7ff);border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}.circle-quest p{font-size:11px;color:#aaa2af}.reader-path{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.reader-path button{border:0;background:none;color:#f3b9e5;font-size:12px;font-weight:800;cursor:pointer}.reader-path button:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.circle-actions button:focus-visible,.reader-path button:focus-visible{outline:3px solid #f5b8e2;outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.circle-orb,.circle-actions button{animation:none!important;transition:none!important}}
+</style><style>
+.badge-heading{display:flex;align-items:center;justify-content:space-between;margin:18px 0 9px;color:#fff;font-size:13px;font-weight:800}.badge-heading small{font-size:10px;font-weight:500;color:#aaa2af}.badge-shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.badge-card{min-height:100px;padding:10px 8px;border:1px solid #39313e;border-radius:13px;background:#100e12;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}.badge-card.earned{border-color:#a34cb4;background:linear-gradient(145deg,#291531,#151118);box-shadow:inset 0 0 18px #f02b9110}.badge-card.earned:hover{transform:translateY(-3px);box-shadow:0 8px 24px #6c248344}.badge-icon{display:block;font-size:23px;filter:grayscale(1);opacity:.42}.badge-card.earned .badge-icon{filter:none;opacity:1;animation:badge-pop .45s both}.badge-name{display:block;color:#eee;font-weight:800;font-size:10px;margin-top:5px}.badge-requirement{display:block;color:#a49ba8;font-size:9px;margin-top:3px;line-height:1.25}.badge-card.earned .badge-requirement{color:#e4a9dc}@keyframes badge-pop{50%{transform:scale(1.3) rotate(-8deg)}}
+@media(max-width:640px){.badge-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.badge-card,.badge-card.earned .badge-icon{animation:none!important;transition:none!important}}
 </style></head>
 <body class="antialiased">
 
@@ -118,7 +132,7 @@
     <style>
     .legacy-nav{display:none!important}.ps-header{position:sticky;top:0;z-index:60;background:rgba(5,5,5,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.14)}.ps-nav{max-width:1240px;margin:auto;min-height:76px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.ps-brand{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-1.4px;font-size:20px;color:#fafafa}.ps-brand b{color:#f02b91}.ps-brand small{font:500 10px 'DM Mono',monospace;letter-spacing:.07em;color:#aaaab1;margin-left:9px}.ps-links{display:flex;align-items:center;gap:22px;font:700 13px Manrope,system-ui,sans-serif;color:#cacacf}.ps-links a{color:inherit;text-decoration:none}.ps-links a:hover{color:#fff}.ps-cta{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;color:#fff!important;background:#f02b91;padding:11px 17px;transition:.2s ease}.ps-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(240,43,145,.25)}.ps-menu{display:none;background:none;border:0;color:#fff;font-size:24px}@media(max-width:900px){.ps-menu{display:block}.ps-links{display:none}.ps-links.open{display:flex;position:absolute;left:0;right:0;top:76px;z-index:10;flex-direction:column;align-items:stretch;padding:20px 26px;background:#0a0a0c;border-bottom:1px solid rgba(255,255,255,.14)}.ps-links.open a{text-align:center;padding:5px}.ps-links.open .ps-cta{text-align:center}.ps-brand small{display:none}.ps-nav{padding:0 18px}}
     .ps-menu{padding:10px;border-radius:12px;cursor:pointer}.ps-menu:hover,.ps-menu:focus-visible{background:#202027;outline:2px solid #f02b91;outline-offset:2px}
-    .filter-scroll{scrollbar-width:thin;scrollbar-color:#6c2483 #141414}.filter-btn{white-space:nowrap;min-height:42px}.filter-btn:focus-visible,.blog-card:focus-visible,.article-action:focus-visible{outline:2px solid #f02b91;outline-offset:3px}.blog-card{cursor:pointer}.search-wrap{max-width:680px;margin:0 auto 28px;position:relative}.search-wrap input{width:100%;background:#141414;border:1px solid #39333e;border-radius:16px;color:#fff;padding:16px 48px 16px 48px;font-size:16px;transition:border-color .2s,box-shadow .2s}.search-wrap input:focus{outline:none;border-color:#f02b91;box-shadow:0 0 0 4px rgba(240,43,145,.12)}.search-wrap svg{position:absolute;left:17px;top:17px;color:#a1a1aa}.article-action{border:1px solid #38313d;color:#e4e4e7;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;transition:.2s}.article-action:hover{border-color:#f02b91;color:#fff;background:rgba(240,43,145,.08)}
+    .filter-scroll{scrollbar-width:thin;scrollbar-color:#f02b91 transparent;scrollbar-gutter:stable;padding-bottom:12px;scroll-behavior:smooth}.filter-scroll::-webkit-scrollbar{height:5px}.filter-scroll::-webkit-scrollbar-track{background:linear-gradient(90deg,transparent,#211625 12%,#211625 88%,transparent);border-radius:99px}.filter-scroll::-webkit-scrollbar-thumb{border-radius:99px;background:linear-gradient(90deg,#6c2483,#f02b91,#c65cff);background-size:200% 100%;animation:codex-scroll-glow 4s ease-in-out infinite}@keyframes codex-scroll-glow{0%,100%{background-position:0% 50%;box-shadow:0 0 5px #f02b9140}50%{background-position:100% 50%;box-shadow:0 0 12px #c65cff80}}.filter-btn{white-space:nowrap;min-height:42px}.filter-btn:focus-visible,.blog-card:focus-visible,.article-action:focus-visible{outline:2px solid #f02b91;outline-offset:3px}.blog-card{cursor:pointer}.search-wrap{max-width:680px;margin:0 auto 28px;position:relative}.search-wrap input{width:100%;background:#141414;border:1px solid #39333e;border-radius:16px;color:#fff;padding:16px 48px 16px 48px;font-size:16px;transition:border-color .2s,box-shadow .2s}.search-wrap input:focus{outline:none;border-color:#f02b91;box-shadow:0 0 0 4px rgba(240,43,145,.12)}.search-wrap svg{position:absolute;left:17px;top:17px;color:#a1a1aa}.article-action{border:1px solid #38313d;color:#e4e4e7;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;transition:.2s}.article-action:hover{border-color:#f02b91;color:#fff;background:rgba(240,43,145,.08)}
     </style>
     <header class="ps-header"><nav class="ps-nav"><a class="ps-brand" href="index.html">PANTERA<b>SAMA</b><small>CLAYHAND 3D</small></a><button class="ps-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="ps-links" id="ps-menu">☰</button><div class="ps-links" id="ps-links"><a href="index.html">Inicio</a><details class="games-menu"><summary>Juegos</summary><div class="games-options"><a href="simulador.html">Simulador de croquis</a><a href="laboratorioalquimia.html">Sesión de alquimia</a><a href="jardin-de-luciernagas.html">Jardín de luciérnagas</a><a href="guerra-de-energia.html">Guerra de energía</a><a href="lunaria-3d.html">Lunaria 3D</a></div></details><a href="index.html#proceso">El proceso</a><a href="blog_alquimia_y_mudras.html">Blog</a><a href="metododepago.html">Medios de pago</a><a href="cv.html">CV</a><a href="perfil.html" data-ch-logged-out>Ingresar</a><a href="perfil.html" data-ch-logged-in class="hidden">Mi perfil</a><a class="ps-cta" href="simulador.html">Encargar una obra <span>→</span></a></div></nav></header>
     <script>document.getElementById('ps-menu').addEventListener('click',event=>{const links=document.getElementById('ps-links');const isOpen=links.classList.toggle('open');event.currentTarget.setAttribute('aria-expanded',String(isOpen));event.currentTarget.setAttribute('aria-label',isOpen?'Cerrar menú':'Abrir menú');});</script>
@@ -129,9 +143,9 @@
         <div id="blog-list-container" class="transition-opacity duration-500">
             <header class="text-center mb-12">
                 <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">El Códice de las Manos</h1>
-                <p class="text-gray-400 max-w-2xl mx-auto text-lg">342 artículos sobre alquimia, mudras, escultura, arte, talleres de expresión visual, psicología creativa, música y diseño de experiencias.</p>                <section id="codex-progress" class="engagement-panel max-w-3xl mx-auto text-left" aria-label="Tu progreso en el Códice">
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">442 artículos sobre alquimia, mudras, escultura, arte, talleres de expresión visual, psicología creativa, música y diseño de experiencias.</p>                <section id="codex-progress" class="engagement-panel max-w-3xl mx-auto text-left" aria-label="Tu progreso en el Códice">
                     <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-xs uppercase tracking-widest text-fuchsia-300">Tu viaje creativo</p><h2 class="text-lg font-bold text-white">Nivel <span id="player-level">Explorador</span></h2></div><div class="flex gap-3 text-sm"><span>✦ <b id="player-xp">0</b> puntos</span><span>🔥 <b id="player-streak">0</b> días</span></div></div>
-                    <div class="progress-track mt-3"><div id="level-progress" class="progress-fill"></div></div><p id="level-hint" class="mt-2 text-xs text-gray-400">Lee, reacciona y completa retos para avanzar. Tu progreso queda guardado en este dispositivo.</p>
+                    <div class="progress-track mt-3"><div id="level-progress" class="progress-fill"></div></div><p id="level-hint" class="mt-2 text-xs text-gray-400">Lee, reacciona y completa retos para avanzar. Tu progreso queda guardado en este dispositivo.</p><div class="badge-heading"><span>Insignias</span><small id="badge-summary">0 desbloqueadas</small></div><div id="badge-shelf" class="badge-shelf" aria-live="polite"></div>
                 </section>
             </header>
 
@@ -144,9 +158,13 @@
                 <div class="flex items-center gap-4"><button id="saved-filter" class="text-fucsia-custom hover:text-white" type="button" aria-pressed="false">♡ Ver guardados</button><button id="clear-search" class="hidden text-fucsia-custom hover:text-white underline underline-offset-4" type="button">Limpiar búsqueda</button></div>
             </div>
 
+            <section id="discovery-rails" aria-label="Selección de artículos"></section>
             <!-- Filtros -->
-            <div class="filter-scroll flex gap-3 mb-10 overflow-x-auto pb-3" id="filter-container" aria-label="Filtrar por categoría">
-                <button class="filter-btn active px-5 py-2 rounded-full text-sm font-medium text-gray-300" data-filter="Todos">Todos (342)</button>
+            <div class="filter-scroll flex gap-3 mb-10 overflow-x-auto pb-3" id="filter-container" role="group" aria-label="Filtrar por categoría">
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium text-gray-300" data-filter="Historia del arte" aria-pressed="false">Historia del arte</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium text-gray-300" data-filter="Artistas y biografías" aria-pressed="false">Artistas y biografías</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium text-gray-300" data-filter="Psicología y creación" aria-pressed="false">Psicología y creación</button>
+                <button class="filter-btn active px-5 py-2 rounded-full text-sm font-medium text-gray-300" data-filter="Todos">Todos (442)</button>
                 <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium text-gray-300" data-filter="Alejandría">Alejandría y S.I</button>
                 <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium text-gray-300" data-filter="Simbología">Simbología & Manos</button>
                 <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium text-gray-300" data-filter="Arcilla">Arcilla & Alquimia</button>
@@ -203,7 +221,7 @@
                     <!-- Contenido del artículo inyectado por JS -->
                 </div>
                 <section id="article-engagement" class="engagement-panel" aria-label="Participa en este artículo">
-                    <h2 class="text-xl font-bold text-white mb-2">Hazlo tuyo</h2>
+                    <div class="reader-circle"><div class="circle-head"><div><p class="circle-kicker">EL CÍRCULO DEL CÓDICE</p><h3>Leemos en compañía</h3><p class="circle-caption">Dejá una señal anónima. Sin nombres ni perfiles; visible en este navegador.</p></div><span class="circle-orb" aria-hidden="true"></span></div><div class="circle-actions"><button type="button" data-collective="resonó">✨ Me resonó <b data-count="resonó">0</b></button><button type="button" data-collective="recomiendo">↗ Lo recomiendo <b data-count="recomiendo">0</b></button><button type="button" data-collective="puerta">🗝 Me abrió otra puerta <b data-count="puerta">0</b></button></div><div class="circle-quest"><div class="quest-line"><span>Reto del círculo: llegar a 12 ecos</span><strong id="circle-quest-count">0 / 12</strong></div><div class="quest-track"><i id="circle-quest-fill"></i></div><p id="circle-quest-message" role="status" aria-live="polite">Cada señal anónima acerca al círculo a la meta.</p></div><div class="reader-path"><span class="circle-kicker">SIGUIENTE PUERTA</span><button id="reader-path-next" type="button">Descubrí una conexión →</button></div></div><h2 class="text-xl font-bold text-white mb-2">Hazlo tuyo</h2>
                     <p class="text-sm text-gray-400 mb-4">Elige qué idea te llevas. Cada acción suma a tu recorrido creativo.</p>
                     <div class="flex flex-wrap gap-2 mb-5" id="article-challenge" aria-label="Reto de reflexión">
                         <button class="engagement-chip" type="button" data-challenge="observar">🔎 Quiero observar</button><button class="engagement-chip" type="button" data-challenge="crear">✍️ Quiero crear</button><button class="engagement-chip" type="button" data-challenge="compartir">💬 Quiero conversar</button>
@@ -2586,7 +2604,1307 @@
             "#Arcilla",
             "#PanteraSamaStudio"
         ]
-    }
+    },
+        {
+          "id": 343,
+          "title": "Del rito a la imagen: cómo mirar el arte del antiguo Egipto",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "Cánones, tumbas y vida cotidiana muestran que una imagen también cumplía funciones sociales y rituales.",
+          "content": "<p>Cánones, tumbas y vida cotidiana muestran que una imagen también cumplía funciones sociales y rituales. La entrada toma como punto de partida <em>Pintura funeraria egipcia</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Los talleres, encargos religiosos y creencias sobre la continuidad después de la muerte dieron forma a convenciones visuales duraderas. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué cambia cuando pensamos la imagen como parte de un rito y no como decoración? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 344,
+          "title": "Grecia clásica: cuerpo ideal y ciudadanía",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "La escultura griega convirtió el cuerpo en una pregunta sobre proporción, virtud y vida pública.",
+          "content": "<p>La escultura griega convirtió el cuerpo en una pregunta sobre proporción, virtud y vida pública. La entrada toma como punto de partida <em>Doríforo, atribuido a Policleto</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La figura idealizada pertenece a una cultura que debatía la educación, la ciudadanía y la excelencia física; no es un retrato biográfico individual. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué cuerpos se consideran ideales hoy y quién decide esa medida? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 345,
+          "title": "Roma y el retrato: rostros para recordar el poder",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El retrato romano combinó memoria familiar, autoridad y presencia cívica.",
+          "content": "<p>El retrato romano combinó memoria familiar, autoridad y presencia cívica. La entrada toma como punto de partida <em>Bustos republicanos romanos</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Los retratos de magistrados y antepasados se relacionan con instituciones y linajes, no solo con la apariencia personal. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué rasgos de un retrato construyen autoridad? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 346,
+          "title": "Mosaicos bizantinos: luz, fe y comunidad",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El mosaico transforma materiales reflectantes en una experiencia colectiva de luz.",
+          "content": "<p>El mosaico transforma materiales reflectantes en una experiencia colectiva de luz. La entrada toma como punto de partida <em>Mosaicos de Rávena</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La imagen religiosa se producía para espacios compartidos; su escala y brillo responden a una práctica comunitaria. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo modifica la luz el modo de mirar una imagen? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 347,
+          "title": "Románico: contar historias en piedra",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "Portadas y capiteles acercaban relatos religiosos a comunidades con distintos niveles de alfabetización.",
+          "content": "<p>Portadas y capiteles acercaban relatos religiosos a comunidades con distintos niveles de alfabetización. La entrada toma como punto de partida <em>Escultura de portadas románicas</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La arquitectura condicionaba el recorrido y el punto de vista del espectador; narrar era parte del espacio. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué historia cuenta una obra cuando la encontramos al entrar? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 348,
+          "title": "Gótico: arquitectura que organiza la emoción",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "La altura, la vidriera y la luz convierten la catedral en una experiencia sensorial.",
+          "content": "<p>La altura, la vidriera y la luz convierten la catedral en una experiencia sensorial. La entrada toma como punto de partida <em>Catedrales góticas y sus vitrales</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La obra depende de constructores, artesanos y comunidades que sostuvieron proyectos de larga duración. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué sensación produce levantar la mirada? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 349,
+          "title": "Talleres del Renacimiento: aprender mirando y haciendo",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El arte renacentista surgió de talleres, encargos y redes de aprendizaje además de la genialidad individual.",
+          "content": "<p>El arte renacentista surgió de talleres, encargos y redes de aprendizaje además de la genialidad individual. La entrada toma como punto de partida <em>Taller florentino del siglo XV</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Pintores, asistentes, patronos y gremios participaron en la creación y circulación de las obras. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué parte de una obra suele quedar invisible cuando solo nombramos al maestro? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 350,
+          "title": "Humanismo y retrato: el individuo entra en escena",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El retrato renacentista amplió la atención a la identidad, el rango y la vida interior.",
+          "content": "<p>El retrato renacentista amplió la atención a la identidad, el rango y la vida interior. La entrada toma como punto de partida <em>Retratos italianos del Quattrocento</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> El crecimiento de las cortes y de los encargos urbanos dio nuevos espacios a la representación individual. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué objetos y gestos nos hablan del mundo de una persona retratada? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 351,
+          "title": "Manierismo: cuando la regla se vuelve experimento",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "Figuras alargadas y espacios inestables muestran que el arte también puede tensionar sus propios cánones.",
+          "content": "<p>Figuras alargadas y espacios inestables muestran que el arte también puede tensionar sus propios cánones. La entrada toma como punto de partida <em>El Greco, El entierro del conde de Orgaz</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La trayectoria de El Greco entre Creta, Venecia, Roma y Toledo acompaña una pintura que no se ajusta a una sola tradición. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué comunica una proporción deliberadamente imposible? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 352,
+          "title": "Barroco: movimiento, luz y escena pública",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "La pintura barroca dirige la mirada mediante contrastes, gestos y composición teatral.",
+          "content": "<p>La pintura barroca dirige la mirada mediante contrastes, gestos y composición teatral. La entrada toma como punto de partida <em>Caravaggio, La vocación de San Mateo</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La vida artística en Roma implicaba competencia por encargos religiosos y espacios urbanos de gran visibilidad. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Dónde comienza la historia dentro de la escena? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 353,
+          "title": "Rococó: intimidad, ocio y cultura cortesana",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "La elegancia rococó puede leerse junto a las formas de ocio de las élites europeas.",
+          "content": "<p>La elegancia rococó puede leerse junto a las formas de ocio de las élites europeas. La entrada toma como punto de partida <em>Jean-Honoré Fragonard, El columpio</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> El gusto cortesano influyó en temas, escalas y modos de exhibición; el contexto social da otra lectura a la ligereza aparente. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Quiénes podían disfrutar de esos escenarios y quiénes quedaban fuera? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 354,
+          "title": "Neoclasicismo: mirar la Antigüedad en tiempos de revolución",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "La antigüedad clásica ofreció modelos visuales para discutir ciudadanía y virtud política.",
+          "content": "<p>La antigüedad clásica ofreció modelos visuales para discutir ciudadanía y virtud política. La entrada toma como punto de partida <em>Jacques-Louis David, El juramento de los Horacios</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> David vivió la Revolución francesa y ocupó un lugar público en ella; sus imágenes circularon en un debate político concreto. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo convierte una composición una idea política en gesto? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 355,
+          "title": "Romanticismo: paisaje, sublime y mundo cambiante",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El paisaje romántico presenta la naturaleza como fuerza que rebasa al individuo.",
+          "content": "<p>El paisaje romántico presenta la naturaleza como fuerza que rebasa al individuo. La entrada toma como punto de partida <em>Caspar David Friedrich, Caminante sobre el mar de nubes</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> El artista trabajó en una época de transformaciones políticas y nuevas sensibilidades sobre naturaleza e interioridad. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿El personaje domina el paisaje o se descubre pequeño ante él? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 356,
+          "title": "Realismo: la vida común como tema digno",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El realismo desplazó la mirada hacia el trabajo y la vida cotidiana.",
+          "content": "<p>El realismo desplazó la mirada hacia el trabajo y la vida cotidiana. La entrada toma como punto de partida <em>Gustave Courbet, Los picapedreros</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Courbet defendió una práctica ligada a su tiempo y cuestionó jerarquías entre temas elevados y escenas ordinarias. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué experiencias cotidianas merecen hoy ocupar una sala de museo? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 357,
+          "title": "Impresionismo: pintar el instante y la ciudad moderna",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "La pintura al aire libre y la vida urbana transformaron el modo de registrar luz y movimiento.",
+          "content": "<p>La pintura al aire libre y la vida urbana transformaron el modo de registrar luz y movimiento. La entrada toma como punto de partida <em>Claude Monet, Impresión, sol naciente</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Los cambios de transporte, materiales y ocio facilitaron nuevos ritmos de observación y exhibición. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué detalles cambian cuando miramos una escena como un instante? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 358,
+          "title": "Posimpresionismo: del motivo a una voz propia",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "Artistas posteriores al impresionismo usaron color y forma para construir lenguajes personales.",
+          "content": "<p>Artistas posteriores al impresionismo usaron color y forma para construir lenguajes personales. La entrada toma como punto de partida <em>Vincent van Gogh, La noche estrellada</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La pintura fue parte de una trayectoria breve pero intensa, sostenida por estudio, intercambio de cartas y apoyo de su hermano Theo. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué aporta el ritmo de la pincelada además del tema representado? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 359,
+          "title": "Arts and Crafts: el valor cultural de lo hecho a mano",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El movimiento Arts and Crafts vinculó diseño, oficio y crítica a la producción industrial.",
+          "content": "<p>El movimiento Arts and Crafts vinculó diseño, oficio y crítica a la producción industrial. La entrada toma como punto de partida <em>William Morris y el diseño de patrones</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Morris unió escritura, diseño y actividad política; su práctica muestra que la biografía de un artista puede incluir objetos y organización del trabajo. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Dónde encontramos la autoría en un objeto diseñado colectivamente? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 360,
+          "title": "Simbolismo: imágenes para lo que no se dice",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El simbolismo reunió estrategias para representar sueños, deseo y preguntas espirituales.",
+          "content": "<p>El simbolismo reunió estrategias para representar sueños, deseo y preguntas espirituales. La entrada toma como punto de partida <em>Odilon Redon, El ojo como globo extraño</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Redon trabajó entre dibujo, litografía y pintura; su obra permite estudiar cómo una imagen abierta produce asociaciones sin fijarlas. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué interpretaciones habilita el símbolo y cuáles no puede probar? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 361,
+          "title": "Fauvismo: liberar el color de la descripción",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "Los fauvistas trataron el color como una decisión expresiva y compositiva.",
+          "content": "<p>Los fauvistas trataron el color como una decisión expresiva y compositiva. La entrada toma como punto de partida <em>Henri Matisse, La alegría de vivir</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La trayectoria de Matisse incluyó formación jurídica, aprendizaje artístico y cambios de lenguaje; el color fue una herramienta construida, no un impulso inexplicable. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué pasa con la escena si cambiamos mentalmente sus colores? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 362,
+          "title": "Cubismo: varios puntos de vista en una superficie",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El cubismo cuestionó la perspectiva única y reorganizó objetos en planos simultáneos.",
+          "content": "<p>El cubismo cuestionó la perspectiva única y reorganizó objetos en planos simultáneos. La entrada toma como punto de partida <em>Picasso y Braque, naturalezas muertas cubistas</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su colaboración parisina y el diálogo con objetos, museos y tradiciones visuales abrieron posibilidades para representar el tiempo en la pintura. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué información aparece al abandonar un único punto de vista? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 363,
+          "title": "Dada: hacer arte con las reglas del mundo",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "Dada usó azar, montaje y provocación para responder a la guerra y a las instituciones culturales.",
+          "content": "<p>Dada usó azar, montaje y provocación para responder a la guerra y a las instituciones culturales. La entrada toma como punto de partida <em>Hannah Höch, Cortada con el cuchillo de cocina</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Höch trabajó en el Berlín de entreguerras y empleó el fotomontaje para intervenir imágenes de prensa y roles de género. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Quién controla las imágenes que vemos a diario? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 364,
+          "title": "Surrealismo: asociaciones, sueños y cultura visual",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El surrealismo exploró la lógica de las asociaciones y cuestionó la razón como única guía.",
+          "content": "<p>El surrealismo exploró la lógica de las asociaciones y cuestionó la razón como única guía. La entrada toma como punto de partida <em>Max Ernst, collage y frottage</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La experiencia de guerra, el exilio y las redes surrealistas forman parte de un contexto histórico complejo, no una explicación total de cada imagen. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué conexiones construye tu mirada antes de buscar un significado fijo? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 365,
+          "title": "Bauhaus: arte, diseño y vida cotidiana",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "La Bauhaus propuso cruces entre artes, arquitectura y producción industrial.",
+          "content": "<p>La Bauhaus propuso cruces entre artes, arquitectura y producción industrial. La entrada toma como punto de partida <em>Anni Albers y el diseño textil</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Albers convirtió el tejido en campo de investigación formal y material en una escuela que también reflejaba desigualdades de género. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué saberes cuentan como arte y cuáles se etiquetan como oficio? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 366,
+          "title": "Expresionismo abstracto: gesto, escala y posguerra",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "La pintura gestual y los grandes formatos se desarrollaron en un contexto de posguerra y nuevas instituciones culturales.",
+          "content": "<p>La pintura gestual y los grandes formatos se desarrollaron en un contexto de posguerra y nuevas instituciones culturales. La entrada toma como punto de partida <em>Jackson Pollock, Ritmo de otoño</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La fama del movimiento se construyó también mediante galerías, crítica y políticas culturales; no solo a través de relatos de temperamento. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué pruebas vemos en la superficie de una pintura sobre el proceso? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 367,
+          "title": "Arte conceptual: la idea también puede ser material",
+          "category": "Historia del arte",
+          "readTime": "5 min de lectura",
+          "summary": "El arte conceptual hizo de la instrucción, el lenguaje y el contexto partes centrales de la obra.",
+          "content": "<p>El arte conceptual hizo de la instrucción, el lenguaje y el contexto partes centrales de la obra. La entrada toma como punto de partida <em>Sol LeWitt, estructuras y dibujos murales</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> LeWitt distinguió entre concebir una obra y ejecutar cada una de sus partes, abriendo preguntas sobre autoría y colaboración. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Dónde reside la obra: en el objeto, la instrucción o la experiencia? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 368,
+          "title": "Giotto y la emoción humana en los frescos de Padua",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Giotto organiza gestos y miradas para que un relato religioso se vuelva cercano.",
+          "content": "<p>Giotto organiza gestos y miradas para que un relato religioso se vuelva cercano. La entrada toma como punto de partida <em>Giotto, frescos de la Capilla Scrovegni</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su carrera se desarrolló entre encargos de ciudades y patronos; el espacio narrativo refleja la transformación del arte medieval tardío. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué gesto te permite reconocer una relación entre personajes? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 369,
+          "title": "Sandro Botticelli: belleza, poesía y cultura florentina",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "El nacimiento de Venus combina mitología, línea y cultura humanista.",
+          "content": "<p>El nacimiento de Venus combina mitología, línea y cultura humanista. La entrada toma como punto de partida <em>Botticelli, El nacimiento de Venus</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Botticelli trabajó en la Florencia de los Médici y de redes de patronazgo donde poesía, política y pintura se entrecruzaban. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo cambia la obra al pensar en quienes la encargaron y miraron? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 370,
+          "title": "Leonardo da Vinci: observar como forma de crear",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "La curiosidad de Leonardo atraviesa pintura, dibujo, anatomía y estudio de la naturaleza.",
+          "content": "<p>La curiosidad de Leonardo atraviesa pintura, dibujo, anatomía y estudio de la naturaleza. La entrada toma como punto de partida <em>Leonardo, La Virgen de las rocas</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Sus cuadernos y trabajos para distintas cortes muestran una práctica basada en observación, experimentación y proyectos a veces inconclusos. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué revela el dibujo preparatorio sobre el pensamiento visual? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 371,
+          "title": "Miguel Ángel: cuerpo, oficio y escala monumental",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "La Capilla Sixtina permite estudiar la relación entre ambición artística, trabajo físico y encargo religioso.",
+          "content": "<p>La Capilla Sixtina permite estudiar la relación entre ambición artística, trabajo físico y encargo religioso. La entrada toma como punto de partida <em>Miguel Ángel, bóveda de la Capilla Sixtina</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación como escultor y su actividad para papas y familias poderosas condicionaron proyectos, materiales y plazos. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo se transforma la experiencia del cuerpo al mirar la bóveda? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 372,
+          "title": "Artemisia Gentileschi: autoría y ambición en el Barroco",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "La fuerza narrativa de Gentileschi se entiende junto con su formación y una carrera profesional excepcional.",
+          "content": "<p>La fuerza narrativa de Gentileschi se entiende junto con su formación y una carrera profesional excepcional. La entrada toma como punto de partida <em>Artemisia Gentileschi, Judith decapitando a Holofernes</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Formada en el taller de Orazio Gentileschi, trabajó para patronos en distintas ciudades; su biografía importa sin reducir la pintura a una sola experiencia. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué decisiones de luz y composición hacen de Judith una agente? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 373,
+          "title": "Caravaggio: realismo, luz y vida en Roma",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "El claroscuro de Caravaggio convierte escenas religiosas en acontecimientos cercanos.",
+          "content": "<p>El claroscuro de Caravaggio convierte escenas religiosas en acontecimientos cercanos. La entrada toma como punto de partida <em>Caravaggio, La vocación de San Mateo</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su carrera se desenvolvió entre patronos, talleres y conflictos en la Roma del siglo XVII; la obra requiere mirar tanto su técnica como su contexto. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué función tiene la luz al seleccionar quién entra en la escena? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 374,
+          "title": "Sofonisba Anguissola: retratar desde la corte",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Sus retratos muestran cómo una artista pudo construir carrera dentro de redes cortesanas.",
+          "content": "<p>Sus retratos muestran cómo una artista pudo construir carrera dentro de redes cortesanas. La entrada toma como punto de partida <em>Sofonisba Anguissola, La partida de ajedrez</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación familiar y su servicio en la corte española abrieron posibilidades poco habituales para una mujer de su época. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué lugar ocupan las relaciones familiares en este retrato? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 375,
+          "title": "Rembrandt: el autorretrato como práctica sostenida",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Los autorretratos de Rembrandt muestran cambios de técnica y posición social a lo largo del tiempo.",
+          "content": "<p>Los autorretratos de Rembrandt muestran cambios de técnica y posición social a lo largo del tiempo. La entrada toma como punto de partida <em>Rembrandt, autorretratos tardíos</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su carrera incluyó éxito, encargos, pérdidas y dificultades financieras; cada imagen es una decisión artística situada, no un diario transparente. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué se repite y qué cambia entre distintos autorretratos? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 376,
+          "title": "Johannes Vermeer: intimidad, luz y trabajo doméstico",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Vermeer construye escenas silenciosas donde la luz y los objetos organizan la atención.",
+          "content": "<p>Vermeer construye escenas silenciosas donde la luz y los objetos organizan la atención. La entrada toma como punto de partida <em>Vermeer, La lechera</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Vivió y trabajó en Delft en una economía urbana de hogares, talleres y mercado del arte; la vida doméstica es parte del tema y del contexto. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Quién realiza el trabajo representado y quién observa? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 377,
+          "title": "Diego Velázquez: la mirada dentro de la corte",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Las meninas convierte la representación y el poder de mirar en parte de la escena.",
+          "content": "<p>Las meninas convierte la representación y el poder de mirar en parte de la escena. La entrada toma como punto de partida <em>Velázquez, Las meninas</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Velázquez trabajó en la corte de Felipe IV; su posición como pintor y funcionario informa la compleja distribución de miradas. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Quién parece tener el poder en la habitación? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 378,
+          "title": "Francisco de Goya: retrato, guerra y testimonio",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "La trayectoria de Goya cruza retrato cortesano, sátira y escenas de violencia.",
+          "content": "<p>La trayectoria de Goya cruza retrato cortesano, sátira y escenas de violencia. La entrada toma como punto de partida <em>Goya, Los desastres de la guerra</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Cambios políticos y conflictos de su época acompañaron una obra diversa; sus imágenes no ofrecen una sola respuesta moral. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué diferencia hay entre documentar la violencia y representarla? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 379,
+          "title": "J. M. W. Turner: paisaje y transformación industrial",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Turner exploró luz, atmósfera y energía en paisajes atravesados por la modernidad.",
+          "content": "<p>Turner exploró luz, atmósfera y energía en paisajes atravesados por la modernidad. La entrada toma como punto de partida <em>Turner, Lluvia, vapor y velocidad</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su carrera coincidió con ferrocarriles, cambios técnicos y debates sobre el paisaje; el movimiento pictórico dialoga con ese mundo cambiante. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué parte de la escena se vuelve casi abstracta? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 380,
+          "title": "Édouard Manet: la vida moderna entra al museo",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Manet trasladó escenas urbanas y contemporáneas al centro del debate artístico.",
+          "content": "<p>Manet trasladó escenas urbanas y contemporáneas al centro del debate artístico. La entrada toma como punto de partida <em>Manet, Olympia</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación y sus vínculos con los Salones parisinos sitúan la obra en discusiones sobre clase, género y representación. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué lugar ocupa la mirada de quien observa la escena? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 381,
+          "title": "Claude Monet: series para estudiar el tiempo",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Las series de Monet convierten un motivo repetido en investigación sobre luz y percepción.",
+          "content": "<p>Las series de Monet convierten un motivo repetido en investigación sobre luz y percepción. La entrada toma como punto de partida <em>Monet, Almiares</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La práctica de Monet dependió de desplazamientos, talleres y redes de exhibición; pintar lo mismo fue una estrategia para ver diferencias. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué cambia más: el objeto, la luz o tu atención? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 382,
+          "title": "Berthe Morisot: modernidad desde una mirada propia",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Morisot pintó escenas de vida moderna y participó activamente en el impresionismo.",
+          "content": "<p>Morisot pintó escenas de vida moderna y participó activamente en el impresionismo. La entrada toma como punto de partida <em>Berthe Morisot, La cuna</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trayectoria muestra cómo las normas de género afectaban formación, movilidad y temas disponibles para las artistas. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo interviene la intimidad en el punto de vista? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 383,
+          "title": "Mary Cassatt: maternidad, infancia y composición",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Cassatt representó vínculos cotidianos con una mirada compositiva innovadora.",
+          "content": "<p>Cassatt representó vínculos cotidianos con una mirada compositiva innovadora. La entrada toma como punto de partida <em>Mary Cassatt, El baño del niño</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su vida entre Estados Unidos y Francia y su participación en exposiciones impresionistas dieron forma a una práctica profesional transatlántica. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué hace que el cuidado aparezca como acción y no como pose? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 384,
+          "title": "Paul Cézanne: volver al motivo para cambiar la pintura",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Cézanne estudió durante años los mismos paisajes y naturalezas muertas.",
+          "content": "<p>Cézanne estudió durante años los mismos paisajes y naturalezas muertas. La entrada toma como punto de partida <em>Cézanne, Mont Sainte-Victoire</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su relación con Aix-en-Provence y el trabajo sostenido desde la observación influyeron en su búsqueda formal; su arte no fue una ruptura instantánea. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo construyen profundidad los planos de color? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 385,
+          "title": "Vincent van Gogh: cartas, trabajo y color",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Las cartas y la obra de Van Gogh permiten acercarse a sus decisiones sin confundir biografía con diagnóstico.",
+          "content": "<p>Las cartas y la obra de Van Gogh permiten acercarse a sus decisiones sin confundir biografía con diagnóstico. La entrada toma como punto de partida <em>Van Gogh, Los comedores de patatas</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Antes de ser pintor trabajó en otros oficios; su carrera artística, iniciada en la adultez, se apoyó en estudio intenso y el intercambio con Theo. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué intención social expresa la paleta terrosa de esta escena? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 386,
+          "title": "Paul Gauguin: viaje, colonialismo y representación",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "La obra de Gauguin exige examinar tanto sus decisiones formales como el contexto colonial en que representó Tahití.",
+          "content": "<p>La obra de Gauguin exige examinar tanto sus decisiones formales como el contexto colonial en que representó Tahití. La entrada toma como punto de partida <em>Gauguin, Mujeres de Tahití</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Sus viajes y su construcción de una imagen de lo “exótico” deben leerse críticamente, junto a las vidas y culturas que sus cuadros transforman en tema. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Quién tiene voz en la imagen y quién queda convertido en mirada ajena? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 387,
+          "title": "Georges Seurat: ciencia visual y ocio moderno",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Seurat articuló método, color y escenas de la vida pública.",
+          "content": "<p>Seurat articuló método, color y escenas de la vida pública. La entrada toma como punto de partida <em>Seurat, Tarde de domingo en la isla de la Grande Jatte</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación académica y su estudio de teorías ópticas acompañaron una técnica rigurosa y un tema ligado al ocio urbano. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo se mezclan los puntos de color en la mirada? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 388,
+          "title": "Gustav Klimt: ornamentación, deseo y Viena",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Klimt integró figura, ornamento y materiales en una Viena en transformación.",
+          "content": "<p>Klimt integró figura, ornamento y materiales en una Viena en transformación. La entrada toma como punto de partida <em>Klimt, El beso</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su participación en la Secesión vienesa y los debates sobre arte público y privado acompañan el lenguaje decorativo de sus pinturas. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué frontera ves entre los cuerpos y el patrón? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 389,
+          "title": "Edvard Munch: memoria y espacio en El grito",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Munch exploró temas de vulnerabilidad y experiencia moderna mediante variaciones de una imagen.",
+          "content": "<p>Munch exploró temas de vulnerabilidad y experiencia moderna mediante variaciones de una imagen. La entrada toma como punto de partida <em>Munch, El grito</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La obra existe en varias versiones y se relaciona con una práctica que transformaba recuerdos y sensaciones en motivos visuales. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué recursos visuales intensifican la escena sin explicar su causa? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 390,
+          "title": "Frida Kahlo: autorretrato, cuerpo y contexto",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Kahlo convirtió el autorretrato en un campo para representar identidad, cuerpo y pertenencia.",
+          "content": "<p>Kahlo convirtió el autorretrato en un campo para representar identidad, cuerpo y pertenencia. La entrada toma como punto de partida <em>Frida Kahlo, La columna rota</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Tras un grave accidente en su juventud, vivió con dolor físico; también fue una artista, activista y participante de redes culturales mexicanas. La biografía ilumina la obra, pero no la agota. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué símbolos construyen una imagen de sí misma más allá del dolor? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 391,
+          "title": "Diego Rivera: muralismo, historia y espacio público",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Rivera llevó narrativas de trabajo e historia a muros accesibles a públicos amplios.",
+          "content": "<p>Rivera llevó narrativas de trabajo e historia a muros accesibles a públicos amplios. La entrada toma como punto de partida <em>Diego Rivera, murales de la Secretaría de Educación Pública</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Sus estudios en Europa y su defensa de las culturas indígenas se integraron en proyectos públicos del México posrevolucionario. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué versión de la historia cuenta el muro y para quién? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 392,
+          "title": "Georgia O’Keeffe: mirar de cerca y ampliar la escala",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "O’Keeffe hizo de flores, huesos y paisajes motivos de exploración formal.",
+          "content": "<p>O’Keeffe hizo de flores, huesos y paisajes motivos de exploración formal. La entrada toma como punto de partida <em>Georgia O’Keeffe, Jimson Weed/White Flower No. 1</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su vida entre Nueva York y Nuevo México acompañó una trayectoria independiente; conviene atender a su propia práctica antes de imponer lecturas simbólicas. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué aparece cuando un detalle ocupa casi todo el encuadre? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 393,
+          "title": "Pablo Picasso: etapas, colaboraciones y contexto",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Las distintas etapas de Picasso muestran cambios de lenguaje y relaciones con su tiempo.",
+          "content": "<p>Las distintas etapas de Picasso muestran cambios de lenguaje y relaciones con su tiempo. La entrada toma como punto de partida <em>Picasso, Guernica</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su experiencia de la Guerra Civil española y los encargos políticos se cruzan en una obra pública; mirar la composición revela más que una etiqueta biográfica. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo organiza el cuadro una respuesta a la violencia? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 394,
+          "title": "Georges Braque: el diálogo que abrió el cubismo",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Braque y Picasso desarrollaron intercambios que transformaron la pintura moderna.",
+          "content": "<p>Braque y Picasso desarrollaron intercambios que transformaron la pintura moderna. La entrada toma como punto de partida <em>Braque, Violín y paleta</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La colaboración entre ambos artistas y la experimentación con collage dificultan la historia del genio solitario. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué fragmentos permiten reconocer el objeto sin imitarlo? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 395,
+          "title": "Marcel Duchamp: elegir, nombrar, cambiar el marco",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Duchamp cuestionó quién decide qué puede ser arte.",
+          "content": "<p>Duchamp cuestionó quién decide qué puede ser arte. La entrada toma como punto de partida <em>Duchamp, Fuente</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación y su participación en redes de vanguardia acompañaron una práctica que puso en primer plano la elección y el contexto institucional. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué transforma el objeto: el gesto, el título o el museo? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 396,
+          "title": "Hilma af Klint: espiritualidad, ciencia y abstracción",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Af Klint produjo abstracciones tempranas vinculadas a sus intereses espirituales y científicos.",
+          "content": "<p>Af Klint produjo abstracciones tempranas vinculadas a sus intereses espirituales y científicos. La entrada toma como punto de partida <em>Hilma af Klint, Pinturas para el templo</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su participación en grupos de investigación esotérica y su decisión de reservar algunas obras para el futuro dan contexto a su práctica. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo cambia la lectura al conocer el sistema de ideas de la artista? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 397,
+          "title": "Wassily Kandinsky: música, color y abstracción",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Kandinsky exploró relaciones entre color, forma y experiencia musical.",
+          "content": "<p>Kandinsky exploró relaciones entre color, forma y experiencia musical. La entrada toma como punto de partida <em>Kandinsky, Composición VII</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trayectoria entre Rusia, Alemania y Francia y su trabajo docente influyeron en un lenguaje que desarrolló también por escrito. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué ritmo visual percibís sin buscar un objeto reconocible? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 398,
+          "title": "Paul Klee: enseñar, anotar y construir imágenes",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Los cuadernos y la docencia de Klee muestran una práctica reflexiva sobre los elementos visuales.",
+          "content": "<p>Los cuadernos y la docencia de Klee muestran una práctica reflexiva sobre los elementos visuales. La entrada toma como punto de partida <em>Paul Klee, Twittering Machine</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su labor en la Bauhaus unió producción artística y enseñanza; los apuntes permiten ver cómo forma y pensamiento se nutren mutuamente. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué reglas imaginarias parecen organizar esta escena? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 399,
+          "title": "Piet Mondrian: reducir para explorar relaciones",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Mondrian llegó a la abstracción mediante años de cambios en su manera de ver la naturaleza.",
+          "content": "<p>Mondrian llegó a la abstracción mediante años de cambios en su manera de ver la naturaleza. La entrada toma como punto de partida <em>Mondrian, Broadway Boogie Woogie</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su vida en París, Londres y Nueva York acompañó una práctica ligada a la teosofía y a la búsqueda de equilibrio dinámico. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo guían los ritmos urbanos la composición? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 400,
+          "title": "Kazimir Malevich: abstracción y utopía",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "El suprematismo propuso una nueva relación entre forma, percepción y mundo social.",
+          "content": "<p>El suprematismo propuso una nueva relación entre forma, percepción y mundo social. La entrada toma como punto de partida <em>Malevich, Cuadrado negro</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trayectoria se desarrolló en el contexto de las vanguardias rusas y los cambios políticos de principios del siglo XX. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué posibilidades abre una forma mínima y qué oculta? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 401,
+          "title": "Salvador Dalí: personaje público y construcción de imagen",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Dalí combinó pintura minuciosa, imaginación surrealista y una identidad pública cuidadosamente escenificada.",
+          "content": "<p>Dalí combinó pintura minuciosa, imaginación surrealista y una identidad pública cuidadosamente escenificada. La entrada toma como punto de partida <em>Dalí, La persistencia de la memoria</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación, sus colaboraciones y su relación cambiante con el grupo surrealista muestran que la biografía incluye también autopromoción. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué diferencia hay entre la obra y el personaje mediático? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 402,
+          "title": "René Magritte: imágenes que piensan el lenguaje",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Magritte hizo visible la distancia entre palabra, objeto e imagen.",
+          "content": "<p>Magritte hizo visible la distancia entre palabra, objeto e imagen. La entrada toma como punto de partida <em>Magritte, La traición de las imágenes</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trabajo publicitario y su práctica artística convivieron; su biografía profesional ayuda a comprender su interés por los signos. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué esperamos que haga una imagen y qué demuestra el texto? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 403,
+          "title": "Remedios Varo: exilio, oficio e imaginación narrativa",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Varo desarrolló escenas minuciosas donde ciencia, alquimia y fantasía se entrelazan.",
+          "content": "<p>Varo desarrolló escenas minuciosas donde ciencia, alquimia y fantasía se entrelazan. La entrada toma como punto de partida <em>Remedios Varo, Exploración de las fuentes del río Orinoco</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La Guerra Civil española y el exilio en México formaron parte de su recorrido; su trabajo en publicidad y pintura alimentó un lenguaje singular. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué saberes y herramientas necesita el personaje de la obra? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 404,
+          "title": "Leonora Carrington: imaginación, autonomía y exilio",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Carrington transformó experiencias de desplazamiento en mundos visuales propios.",
+          "content": "<p>Carrington transformó experiencias de desplazamiento en mundos visuales propios. La entrada toma como punto de partida <em>Leonora Carrington, Autorretrato (La posada del caballo del alba)</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su juventud en Europa, el exilio durante la guerra y su vida posterior en México situaron su obra en redes surrealistas transnacionales. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo aparece la autonomía en el espacio imaginado? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 405,
+          "title": "Wifredo Lam: modernidad y raíces afrocubanas",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Lam combinó lenguajes modernos con referencias a la cultura afrocubana.",
+          "content": "<p>Lam combinó lenguajes modernos con referencias a la cultura afrocubana. La entrada toma como punto de partida <em>Wifredo Lam, La jungla</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su vida entre Cuba y Europa y su retorno a la isla en 1941 dialogaron con debates sobre colonialismo, identidad y representación. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué relaciones establece la obra entre historia y presente? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 406,
+          "title": "Tarsila do Amaral: modernismo y cultura brasileña",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Tarsila elaboró una modernidad artística conectada con debates sobre nación y cultura.",
+          "content": "<p>Tarsila elaboró una modernidad artística conectada con debates sobre nación y cultura. La entrada toma como punto de partida <em>Tarsila do Amaral, Abaporu</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación en Brasil y París y su participación en el modernismo brasileño muestran una trayectoria transnacional. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo se apropia la obra de lenguajes internacionales para hablar desde Brasil? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 407,
+          "title": "Lygia Clark: del objeto a la participación",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Clark invitó al público a tocar y transformar la obra.",
+          "content": "<p>Clark invitó al público a tocar y transformar la obra. La entrada toma como punto de partida <em>Lygia Clark, Bichos</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trabajo con el grupo neoconcreto cuestionó la obra como objeto distante y convirtió la experiencia del espectador en parte del proceso. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿En qué momento quien mira empieza también a crear? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 408,
+          "title": "Yayoi Kusama: repetición, espacio e infinito",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Los puntos y espejos de Kusama convierten patrones repetidos en ambientes inmersivos.",
+          "content": "<p>Los puntos y espejos de Kusama convierten patrones repetidos en ambientes inmersivos. La entrada toma como punto de partida <em>Kusama, Infinity Mirror Room</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación en Japón, su etapa neoyorquina y su regreso a Japón atraviesan una práctica que incluye pintura, instalación y performance. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿La repetición te da calma, vértigo o ambas cosas? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 409,
+          "title": "Louise Bourgeois: memoria familiar y materia",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Bourgeois trabajó durante décadas con formas que evocan cuerpo, hogar y memoria.",
+          "content": "<p>Bourgeois trabajó durante décadas con formas que evocan cuerpo, hogar y memoria. La entrada toma como punto de partida <em>Louise Bourgeois, Maman</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su infancia en un taller familiar de restauración textil y su formación entre París y Nueva York aparecen como referencias que ella misma elaboró en su obra. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo cambia el sentido de una memoria cuando toma escala monumental? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 410,
+          "title": "Jackson Pollock: proceso y mito del artista",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "La pintura de Pollock invita a estudiar movimiento y método sin repetir el mito del artista espontáneo.",
+          "content": "<p>La pintura de Pollock invita a estudiar movimiento y método sin repetir el mito del artista espontáneo. La entrada toma como punto de partida <em>Pollock, Ritmo de otoño</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación, su terapia junguiana y el contexto del arte estadounidense de posguerra forman parte de una biografía compleja; ninguna explica por sí sola la técnica. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué huellas del cuerpo y de las decisiones quedan en la superficie? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 411,
+          "title": "Mark Rothko: color, escala y contemplación",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Las pinturas de Rothko se experimentan como campos cromáticos que piden tiempo y proximidad.",
+          "content": "<p>Las pinturas de Rothko se experimentan como campos cromáticos que piden tiempo y proximidad. La entrada toma como punto de partida <em>Rothko, pinturas de la Capilla Rothko</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su historia migratoria y su interés por la tragedia y el mito informan su búsqueda, sin imponer una emoción única a quien mira. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué cambia si permanecés frente a la obra en silencio? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 412,
+          "title": "Jacob Lawrence: narrar la Gran Migración",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Lawrence organizó historia social en secuencias visuales de gran fuerza narrativa.",
+          "content": "<p>Lawrence organizó historia social en secuencias visuales de gran fuerza narrativa. La entrada toma como punto de partida <em>Jacob Lawrence, The Migration Series</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Creció en Harlem y estudió en el Harlem Art Workshop; investigó la migración afroamericana mediante archivos y relatos familiares. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué añade la secuencia a cada panel por separado? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 413,
+          "title": "Faith Ringgold: historia, familia y voz política",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Ringgold unió pintura, relato y tejido para contar historias afroamericanas.",
+          "content": "<p>Ringgold unió pintura, relato y tejido para contar historias afroamericanas. La entrada toma como punto de partida <em>Faith Ringgold, Tar Beach</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su vida como artista, docente y activista atravesó movimientos por los derechos civiles y debates sobre representación. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué perspectiva ofrece la narradora infantil sobre la ciudad? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 414,
+          "title": "Jean-Michel Basquiat: signos, ciudad y autoría",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Basquiat mezcló texto, dibujo y referencias culturales en una práctica urbana y crítica.",
+          "content": "<p>Basquiat mezcló texto, dibujo y referencias culturales en una práctica urbana y crítica. La entrada toma como punto de partida <em>Basquiat, Untitled (1981)</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su experiencia en Nueva York y su paso del grafiti a galerías forman parte de una historia marcada por la raza, el mercado y la autoría. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo cambia el mensaje cuando una palabra se tacha o se repite? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 415,
+          "title": "Käthe Kollwitz: duelo, trabajo y compromiso social",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Kollwitz desarrolló una obra gráfica centrada en la vida de trabajadores y familias.",
+          "content": "<p>Kollwitz desarrolló una obra gráfica centrada en la vida de trabajadores y familias. La entrada toma como punto de partida <em>Kollwitz, La revuelta de los tejedores</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación en Berlín y Múnich y su experiencia de pérdidas personales acompañaron una práctica comprometida con temas sociales. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué logra el grabado que quizá no lograría una escena heroica? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 416,
+          "title": "Paula Modersohn-Becker: vida cotidiana y modernidad",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Modersohn-Becker renovó el retrato y la representación de la vida cotidiana.",
+          "content": "<p>Modersohn-Becker renovó el retrato y la representación de la vida cotidiana. La entrada toma como punto de partida <em>Modersohn-Becker, autorretratos</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Sus temporadas en París y su vida en Worpswede la acercaron a debates modernos; su carrera breve no debe confundirse con una historia incompleta. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué decisiones hacen que un autorretrato se sienta directo? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 417,
+          "title": "Egon Schiele: línea, cuerpo y sociedad vienesa",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Schiele usó una línea tensa para representar cuerpos y poses poco convencionales.",
+          "content": "<p>Schiele usó una línea tensa para representar cuerpos y poses poco convencionales. La entrada toma como punto de partida <em>Schiele, autorretratos</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su práctica se desarrolló en la Viena de principios del siglo XX; mirar sus modelos exige considerar también las relaciones de poder de su época. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Cómo dirige la línea nuestra atención al cuerpo? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 418,
+          "title": "Tamara de Lempicka: estilo, trabajo y modernidad",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "De Lempicka construyó retratos pulidos asociados a la modernidad urbana.",
+          "content": "<p>De Lempicka construyó retratos pulidos asociados a la modernidad urbana. La entrada toma como punto de partida <em>Tamara de Lempicka, Autorretrato en un Bugatti verde</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su vida entre Polonia, París y Estados Unidos acompañó una carrera profesional independiente en un mercado cambiante. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué imagen de autonomía produce el automóvil y la pose? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 419,
+          "title": "Romare Bearden: collage y memoria comunitaria",
+          "category": "Artistas y biografías",
+          "readTime": "5 min de lectura",
+          "summary": "Bearden utilizó el collage para articular escenas de vida afroamericana.",
+          "content": "<p>Bearden utilizó el collage para articular escenas de vida afroamericana. La entrada toma como punto de partida <em>Romare Bearden, The Block</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su formación artística, sus estudios y su participación en colectivos culturales de Harlem acompañan una obra que combina memoria y vida urbana. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué efecto produce reunir fragmentos de distintas imágenes? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 420,
+          "title": "Rollo May: el coraje de crear",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "May describió la creación como una práctica que implica incertidumbre y decisión.",
+          "content": "<p>May describió la creación como una práctica que implica incertidumbre y decisión. La entrada toma como punto de partida <em>May, The Courage to Create</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trabajo existencial conecta creatividad con libertad y límites; no convierte el sufrimiento en requisito para producir arte. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué pequeña decisión te permitiría comenzar aun sin certeza? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 421,
+          "title": "Erik Erikson: identidad, etapas y autorrepresentación",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Erikson estudió cómo la identidad se construye en relación con etapas y contextos sociales.",
+          "content": "<p>Erikson estudió cómo la identidad se construye en relación con etapas y contextos sociales. La entrada toma como punto de partida <em>Erikson, Identity: Youth and Crisis</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su modelo influyó en educación y psicología; al mirar autorretratos conviene usarlo como pregunta contextual, no como etiqueta fija. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué aspectos de identidad aparecen y cuáles decide reservar la persona? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 422,
+          "title": "E. H. Gombrich: el espectador completa la imagen",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Gombrich estudió cómo expectativas y convenciones intervienen en la percepción artística.",
+          "content": "<p>Gombrich estudió cómo expectativas y convenciones intervienen en la percepción artística. La entrada toma como punto de partida <em>Gombrich, Art and Illusion</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su historia del arte enfatiza que mirar implica aprender códigos y comparar lo visto con lo esperado. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué convenciones reconociste antes de decidir qué representa la obra? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 423,
+          "title": "Levinas y la mirada del otro en el retrato",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "La filosofía de Levinas ayuda a pensar la responsabilidad ante la representación de otras personas.",
+          "content": "<p>La filosofía de Levinas ayuda a pensar la responsabilidad ante la representación de otras personas. La entrada toma como punto de partida <em>Retrato fotográfico y ética de la mirada</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su obra filosófica no es una teoría clínica del arte; ofrece preguntas sobre alteridad y relación con quien aparece en una imagen. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué responsabilidad tenemos al mirar o compartir un retrato? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 424,
+          "title": "John Berger: modos de ver y poder",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Berger mostró que la mirada está atravesada por historia, género y propiedad.",
+          "content": "<p>Berger mostró que la mirada está atravesada por historia, género y propiedad. La entrada toma como punto de partida <em>Berger, Ways of Seeing</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Crítico y escritor, examinó cómo museos, publicidad y reproducción cambian la recepción de las imágenes. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Quién mira, quién es mirado y quién posee la imagen? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 425,
+          "title": "Aby Warburg: memoria visual y supervivencia de las formas",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Warburg estudió cómo motivos e imágenes reaparecen en distintos tiempos y culturas.",
+          "content": "<p>Warburg estudió cómo motivos e imágenes reaparecen en distintos tiempos y culturas. La entrada toma como punto de partida <em>Warburg, Atlas Mnemosyne</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su método reunió reproducciones para rastrear memoria visual; enlaza historia del arte con antropología e historia cultural. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué gesto o motivo reconocés en épocas diferentes? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 426,
+          "title": "Ernst Kris: juego, regresión y proceso creativo",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Kris estudió el proceso creativo desde el psicoanálisis y la historia del arte.",
+          "content": "<p>Kris estudió el proceso creativo desde el psicoanálisis y la historia del arte. La entrada toma como punto de partida <em>Kris, Psychoanalytic Explorations in Art</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Sus ideas son parte de una tradición histórica; deben leerse críticamente y no como evidencia de que una obra revela sin mediación la personalidad. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué puede explicar una biografía y qué exige estudiar la forma? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 427,
+          "title": "L. S. Vygotsky y el dibujo infantil como aprendizaje",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "El dibujo infantil cambia con la práctica, las herramientas y las convenciones culturales.",
+          "content": "<p>El dibujo infantil cambia con la práctica, las herramientas y las convenciones culturales. La entrada toma como punto de partida <em>Vygotsky, pensamiento y lenguaje</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Vygotsky estudió el desarrollo en contextos sociales; sus aportes invitan a valorar el proceso sin medir toda producción infantil con una norma rígida. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué aprendió quien dibuja entre una versión y la siguiente? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 428,
+          "title": "Psicología de la Gestalt: figura, fondo y composición",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "La Gestalt estudia cómo agrupamos formas y organizamos lo que vemos.",
+          "content": "<p>La Gestalt estudia cómo agrupamos formas y organizamos lo que vemos. La entrada toma como punto de partida <em>Principios de figura-fondo en la pintura</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Estas ideas nacieron en estudios de percepción y hoy ayudan a describir composiciones sin atribuir estados emocionales al artista. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué figura aparece primero y cómo cambia si atendés al fondo? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 429,
+          "title": "Emoción estética: observar sin imponer una respuesta",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "La psicología del arte investiga respuestas diversas ante imágenes y sonidos.",
+          "content": "<p>La psicología del arte investiga respuestas diversas ante imágenes y sonidos. La entrada toma como punto de partida <em>Experiencia estética frente a una obra</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La investigación contemporánea aborda percepción, emoción y contexto; no existe una emoción universal obligatoria para cada obra. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué sentís, qué observás y qué parte de esa lectura es interpretación? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 430,
+          "title": "Freud y el arte: interpretar sin convertir la obra en síntoma",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "El psicoanálisis influyó en ciertas lecturas del arte, pero una obra no puede diagnosticarse a partir de sus imágenes.",
+          "content": "<p>El psicoanálisis influyó en ciertas lecturas del arte, pero una obra no puede diagnosticarse a partir de sus imágenes. La entrada toma como punto de partida <em>Freud, Un recuerdo infantil de Leonardo da Vinci</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Freud usó la biografía para proponer interpretaciones; hoy conviene distinguir hipótesis históricas de evidencia y reconocer los límites de ese método. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué diferencia hay entre una interpretación sugerente y una explicación demostrada? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 431,
+          "title": "Jung: símbolos, imaginación y lectura de imágenes",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "La psicología analítica de Jung influyó en artistas y en lecturas de mitos y símbolos.",
+          "content": "<p>La psicología analítica de Jung influyó en artistas y en lecturas de mitos y símbolos. La entrada toma como punto de partida <em>Jung, El libro rojo</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Jung produjo imágenes y textos durante un periodo de exploración personal; su obra es un documento singular, no una plantilla universal para interpretar a otros. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué significado te trae un símbolo y qué parte depende de tu historia? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 432,
+          "title": "William James: atención y experiencia estética",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "James estudió la atención y la experiencia consciente, herramientas útiles para pensar cómo miramos.",
+          "content": "<p>James estudió la atención y la experiencia consciente, herramientas útiles para pensar cómo miramos. La entrada toma como punto de partida <em>William James, Principles of Psychology</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trabajo filosófico y psicológico puso atención en la experiencia vivida; una visita a una obra puede cambiar según dónde dirigimos la mirada. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué elemento elegís mirar primero y qué queda fuera? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 433,
+          "title": "Lev Vygotsky: imaginación y entorno social",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Vygotsky entendió la imaginación como una capacidad que combina experiencias y cultura.",
+          "content": "<p>Vygotsky entendió la imaginación como una capacidad que combina experiencias y cultura. La entrada toma como punto de partida <em>Vygotsky, Imaginación y creación en la infancia</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trabajo sobre desarrollo y aprendizaje destaca que inventar no ocurre aislado: toma materiales de la vida y de la interacción social. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué recuerdos, relatos y objetos alimentan una imagen nueva? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 434,
+          "title": "Donald Winnicott: juego y espacio potencial",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Winnicott describió el juego como un espacio intermedio entre mundo interno y realidad compartida.",
+          "content": "<p>Winnicott describió el juego como un espacio intermedio entre mundo interno y realidad compartida. La entrada toma como punto de partida <em>Winnicott, Playing and Reality</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trabajo como pediatra y psicoanalista puso el juego en el centro del desarrollo; la idea puede inspirar una práctica, sin ser una receta clínica. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué condiciones te ayudan a probar sin buscar un resultado perfecto? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 435,
+          "title": "Rudolf Arnheim: pensar con los ojos",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Arnheim propuso que percibir formas también implica organizar y pensar.",
+          "content": "<p>Arnheim propuso que percibir formas también implica organizar y pensar. La entrada toma como punto de partida <em>Arnheim, Art and Visual Perception</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Formado en psicología de la Gestalt y dedicado al estudio del arte, conectó percepción visual con composición. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué equilibrio o tensión percibís antes de nombrar los objetos? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 436,
+          "title": "John Dewey: el arte como experiencia",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Dewey vinculó el arte con la experiencia cotidiana y la participación del público.",
+          "content": "<p>Dewey vinculó el arte con la experiencia cotidiana y la participación del público. La entrada toma como punto de partida <em>Dewey, Art as Experience</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Filósofo y educador, Dewey cuestionó la separación rígida entre arte y vida; su enfoque invita a observar cómo se construye una experiencia estética. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué recuerdos y sensaciones trae la obra a tu propia experiencia? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 437,
+          "title": "Susanne Langer: símbolos que expresan sin explicar",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Langer estudió cómo las formas simbólicas organizan significados y sentimientos.",
+          "content": "<p>Langer estudió cómo las formas simbólicas organizan significados y sentimientos. La entrada toma como punto de partida <em>Langer, Feeling and Form</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su filosofía del arte distingue la expresión artística de una simple descarga emocional o de un mensaje literal. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué comunica la forma que no podría decirse con una frase directa? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 438,
+          "title": "Carl Rogers: creatividad y condiciones de confianza",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Rogers relacionó la creatividad con apertura a la experiencia y un entorno que permite explorar.",
+          "content": "<p>Rogers relacionó la creatividad con apertura a la experiencia y un entorno que permite explorar. La entrada toma como punto de partida <em>Rogers, On Becoming a Person</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su trabajo humanista enfatizó aceptación y autonomía; trasladado a un taller, sugiere cuidar condiciones, no evaluar la vida interior de quien crea. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué cambia cuando el proceso se recibe sin juicio inmediato? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 439,
+          "title": "Abraham Maslow: motivación, crecimiento y creación",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Maslow incluyó la creatividad entre las maneras de explorar posibilidades humanas.",
+          "content": "<p>Maslow incluyó la creatividad entre las maneras de explorar posibilidades humanas. La entrada toma como punto de partida <em>Maslow, Motivation and Personality</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su teoría de necesidades influyó en la psicología humanista, aunque no describe de forma idéntica la motivación de todas las personas. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué recursos o apoyos facilitan que una idea pase a la práctica? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 440,
+          "title": "Mihaly Csikszentmihalyi: flujo y concentración",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "El concepto de flujo describe una concentración intensa en una actividad con desafío y habilidades equilibrados.",
+          "content": "<p>El concepto de flujo describe una concentración intensa en una actividad con desafío y habilidades equilibrados. La entrada toma como punto de partida <em>Csikszentmihalyi, Flow</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Sus investigaciones abarcaron distintas actividades, no solo el arte; la experiencia depende de la tarea y de cada persona. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué señales te muestran que una actividad te absorbe sin agotarte? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 441,
+          "title": "Howard Gardner: distintas formas de inteligencia",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Gardner propuso pensar capacidades humanas diversas, una perspectiva influyente en educación artística.",
+          "content": "<p>Gardner propuso pensar capacidades humanas diversas, una perspectiva influyente en educación artística. La entrada toma como punto de partida <em>Gardner, Frames of Mind</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> La teoría de inteligencias múltiples generó debate y no equivale a una prueba diagnóstica; puede servir para valorar distintas maneras de aprender. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué modo de explorar una idea te resulta más natural: gesto, imagen, palabra o espacio? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        },
+        {
+          "id": 442,
+          "title": "Ellen Winner: qué estudia la psicología del arte",
+          "category": "Psicología y creación",
+          "readTime": "5 min de lectura",
+          "summary": "Winner investiga cómo las personas perciben, aprenden y valoran el arte.",
+          "content": "<p>Winner investiga cómo las personas perciben, aprenden y valoran el arte. La entrada toma como punto de partida <em>Winner, How Art Works</em> y la trayectoria de quien la creó o del contexto cultural que la hizo posible.</p><p><strong>Biografía y contexto:</strong> Su investigación ayuda a separar preguntas empíricas sobre experiencia estética de juicios personales sobre qué obra es mejor. La vida de una persona puede abrir preguntas sobre materiales, formación, trabajo y época; por sí sola no fija el significado de una obra ni permite diagnosticar a su autor.</p><p><strong>Una forma de mirar:</strong> ¿Qué observación podrías comprobar y qué parte es una valoración tuya? Observá primero lo que realmente aparece —composición, escala, gesto, color o material— y después compará tu lectura con los datos históricos. Así la biografía amplía la experiencia sin reemplazarla.</p><p><strong>Para seguir:</strong> elegí un detalle de la obra, anotá qué interpretás y qué evidencia visual sostiene esa interpretación. Dejá abierta la pregunta para que otras miradas puedan sumar conexiones.</p>",
+          "hashtags": [
+            "#HistoriaDelArte",
+            "#BiografiasArtisticas",
+            "#PsicologiaYCreacion"
+          ]
+        }
 
         ];
 
@@ -2596,8 +3914,15 @@
         function writeProgress(data){ try { localStorage.setItem(progressKey,JSON.stringify(data)); return true; } catch(e){ return false; } }
         function localDayStamp(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
         function awardProgress(key,points){ const p=readProgress(); if(p.events[key]) return false; p.events[key]=true; p.xp+=points; const today=localDayStamp(); if(!p.days.includes(today)) p.days.push(today); p.days=p.days.sort().slice(-60); writeProgress(p); renderGamification(); return true; }
-        function renderGamification(){ const p=readProgress(); const xp=p.xp||0; const levels=[['Explorador',0],['Aprendiz',50],['Alquimista',150],['Maestro de las manos',300]]; let ix=0; levels.forEach((l,i)=>{if(xp>=l[1])ix=i}); const next=levels[ix+1]; document.getElementById('player-xp').textContent=xp; document.getElementById('player-level').textContent=levels[ix][0]; const start=levels[ix][1], end=next?next[1]:start+150; document.getElementById('level-progress').style.width=(next?Math.min(100,((xp-start)/(end-start))*100):100)+'%'; document.getElementById('level-hint').textContent=next?`${next[1]-xp} puntos para llegar a ${next[0]}. Tu progreso queda guardado en este dispositivo.`:'¡Nivel máximo alcanzado! Sigue explorando el Códice.'; let streak=0; const days=new Set(p.days||[]); const d=new Date(); while(days.has(localDayStamp(d))){streak++;d.setDate(d.getDate()-1)} if(streak===0){const y=new Date();y.setDate(y.getDate()-1);if(days.has(localDayStamp(y)))streak=1} document.getElementById('player-streak').textContent=streak; }
-        function renderArticleEngagement(id){ const p=readProgress(); const challenge=p.challenges[id]; document.querySelectorAll('[data-challenge]').forEach(b=>{b.classList.toggle('selected',challenge===b.dataset.challenge);b.disabled=!!challenge}); document.getElementById('challenge-feedback').textContent=challenge?`Reto completado: elegiste ${challenge}. +10 puntos.`:'Reto: elige una acción que quieras llevar a tu práctica.'; const reaction=p.reactions[id]; document.querySelectorAll('[data-reaction]').forEach(b=>{b.classList.toggle('selected',reaction===b.dataset.reaction);b.disabled=!!reaction}); const notes=p.notes[id]||[]; const list=document.getElementById('reflection-list'); list.innerHTML=''; notes.slice().reverse().forEach(note=>{const item=document.createElement('div');item.className='note-item text-sm text-gray-300';item.textContent=note;list.appendChild(item)}); document.getElementById('reflection-input').value=''; document.getElementById('reflection-feedback').textContent=notes.length?`${notes.length} reflexión${notes.length===1?'':'es'} guardada${notes.length===1?'':'s'} aquí.`:''; }
+        function renderBadges(p){const reads=(p.read||[]).length;const events=Object.keys(p.events||{});const echoes=events.filter(key=>key.startsWith('circle-')).length;const paths=events.filter(key=>key.startsWith('path-')).length;const xp=p.xp||0;const badges=[['🌱','Primera huella','Completa 1 lectura',reads>=1],['📚','Lectora curiosa','Completa 5 lecturas',reads>=5],['✨','Voz resonante','Deja 3 señales anónimas',echoes>=3],['🧭','Tejedora de rutas','Sigue 3 conexiones',paths>=3],['🥉','Insignia de bronce','Alcanza 50 puntos',xp>=50],['🥈','Insignia de plata','Alcanza 150 puntos',xp>=150],['🥇','Insignia de oro','Alcanza 300 puntos',xp>=300]];const shelf=document.getElementById('badge-shelf');if(!shelf)return;shelf.innerHTML='';let earned=0;badges.forEach(([icon,name,req,unlocked])=>{if(unlocked)earned++;const card=document.createElement('div');card.className='badge-card'+(unlocked?' earned':'');card.setAttribute('aria-label',name+': '+(unlocked?'desbloqueada':'bloqueada')+'. '+req);const glyph=document.createElement('span');glyph.className='badge-icon';glyph.textContent=icon;const title=document.createElement('span');title.className='badge-name';title.textContent=name;const requirement=document.createElement('span');requirement.className='badge-requirement';requirement.textContent=unlocked?'Desbloqueada':req;card.append(glyph,title,requirement);shelf.append(card)});document.getElementById('badge-summary').textContent=earned+' de '+badges.length+' desbloqueadas'}
+        function renderGamification(){ const p=readProgress(); const xp=p.xp||0; const levels=[['Explorador',0],['Aprendiz',50],['Alquimista',150],['Maestro de las manos',300]]; let ix=0; levels.forEach((l,i)=>{if(xp>=l[1])ix=i}); const next=levels[ix+1]; document.getElementById('player-xp').textContent=xp; document.getElementById('player-level').textContent=levels[ix][0]; const start=levels[ix][1], end=next?next[1]:start+150; document.getElementById('level-progress').style.width=(next?Math.min(100,((xp-start)/(end-start))*100):100)+'%'; document.getElementById('level-hint').textContent=next?`${next[1]-xp} puntos para llegar a ${next[0]}. Tu progreso queda guardado en este dispositivo.`:'¡Nivel máximo alcanzado! Sigue explorando el Códice.'; let streak=0; const days=new Set(p.days||[]); const d=new Date(); while(days.has(localDayStamp(d))){streak++;d.setDate(d.getDate()-1)} if(streak===0){const y=new Date();y.setDate(y.getDate()-1);if(days.has(localDayStamp(y)))streak=1} document.getElementById('player-streak').textContent=streak; renderBadges(p); }
+        const circleKey='panterasama-codex-circle-v1';
+        function getCircleData(){try{return JSON.parse(localStorage.getItem(circleKey))||{articles:{}}}catch(e){return {articles:{}}}}
+        function renderCircle(id){const data=getCircleData();const entry=(data.articles||{})[id]||{counts:{},mine:[]};let total=0;document.querySelectorAll('[data-collective]').forEach(btn=>{const type=btn.dataset.collective;const count=(entry.counts||{})[type]||0;total+=count;btn.querySelector('[data-count]').textContent=count;btn.classList.toggle('chosen',(entry.mine||[]).includes(type));btn.setAttribute('aria-pressed',String((entry.mine||[]).includes(type)))});const countEl=document.getElementById('circle-quest-count');if(countEl)countEl.textContent=Math.min(total,12)+' / 12';const fill=document.getElementById('circle-quest-fill');if(fill)fill.style.width=Math.min(100,total/12*100)+'%';const msg=document.getElementById('circle-quest-message');if(msg)msg.textContent=total>=12?'¡El círculo llegó a 12 ecos! Se abrió una nueva ruta de lectura.':`${12-total} señales para completar el reto de este artículo.`;}
+        document.querySelectorAll('[data-collective]').forEach(button=>button.addEventListener('click',()=>{if(currentArticleId===null)return;const data=getCircleData();data.articles=data.articles||{};const entry=data.articles[currentArticleId]||{counts:{},mine:[]};entry.counts=entry.counts||{};entry.mine=entry.mine||[];const type=button.dataset.collective;if(entry.mine.includes(type))return;entry.mine.push(type);entry.counts[type]=(entry.counts[type]||0)+1;data.articles[currentArticleId]=entry;try{localStorage.setItem(circleKey,JSON.stringify(data))}catch(e){}awardProgress(`circle-${currentArticleId}-${type}`,2);const total=Object.values(entry.counts).reduce((sum,n)=>sum+n,0);if(total>=12)awardProgress(`circle-quest-${currentArticleId}`,12);renderCircle(currentArticleId)}));
+        window.addEventListener('storage',event=>{if(event.key===circleKey&&currentArticleId!==null)renderCircle(currentArticleId)});
+        document.getElementById('reader-path-next').addEventListener('click',()=>{if(currentArticleId===null)return;const current=articlesData.find(a=>a.id===currentArticleId);const linked=Array.from(document.querySelectorAll('#article-body a[data-article-id]')).map(a=>Number(a.dataset.articleId)).find(id=>id!==currentArticleId&&articlesData.some(item=>item.id===id));const sameCategory=articlesData.find(a=>a.id!==currentArticleId&&a.category===current.category);const next=linked?articlesData.find(a=>a.id===linked):(sameCategory||articlesData.find(a=>a.id!==currentArticleId));if(next){awardProgress(`path-${currentArticleId}-${next.id}`,3);openArticle(next.id)}});
+        function renderArticleEngagement(id){ renderCircle(id); const p=readProgress(); const challenge=p.challenges[id]; document.querySelectorAll('[data-challenge]').forEach(b=>{b.classList.toggle('selected',challenge===b.dataset.challenge);b.disabled=!!challenge}); document.getElementById('challenge-feedback').textContent=challenge?`Reto completado: elegiste ${challenge}. +10 puntos.`:'Reto: elige una acción que quieras llevar a tu práctica.'; const reaction=p.reactions[id]; document.querySelectorAll('[data-reaction]').forEach(b=>{b.classList.toggle('selected',reaction===b.dataset.reaction);b.disabled=!!reaction}); const notes=p.notes[id]||[]; const list=document.getElementById('reflection-list'); list.innerHTML=''; notes.slice().reverse().forEach(note=>{const item=document.createElement('div');item.className='note-item text-sm text-gray-300';item.textContent=note;list.appendChild(item)}); document.getElementById('reflection-input').value=''; document.getElementById('reflection-feedback').textContent=notes.length?`${notes.length} reflexión${notes.length===1?'':'es'} guardada${notes.length===1?'':'s'} aquí.`:''; }
         document.querySelectorAll('[data-challenge]').forEach(button=>button.addEventListener('click',()=>{if(currentArticleId===null)return;const p=readProgress();if(p.challenges[currentArticleId])return;p.challenges[currentArticleId]=button.dataset.challenge;writeProgress(p);awardProgress(`challenge-${currentArticleId}`,10);renderArticleEngagement(currentArticleId)}));
         document.querySelectorAll('[data-reaction]').forEach(button=>button.addEventListener('click',()=>{if(currentArticleId===null)return;const p=readProgress();if(p.reactions[currentArticleId])return;p.reactions[currentArticleId]=button.dataset.reaction;writeProgress(p);awardProgress(`reaction-${currentArticleId}`,3);renderArticleEngagement(currentArticleId)}));
         document.getElementById('save-reflection').addEventListener('click',()=>{if(currentArticleId===null)return;const input=document.getElementById('reflection-input');const value=input.value.trim();if(!value){document.getElementById('reflection-feedback').textContent='Escribe una idea antes de guardar.';return}const p=readProgress();p.notes[currentArticleId]=p.notes[currentArticleId]||[];p.notes[currentArticleId].push(value);const first=!p.events[`reflection-${currentArticleId}`];writeProgress(p);if(first)awardProgress(`reflection-${currentArticleId}`,5);renderArticleEngagement(currentArticleId);document.getElementById('reflection-feedback').textContent=first?'Reflexión guardada · +5 puntos.':'Reflexión guardada en tu cuaderno.';});
@@ -2713,7 +4038,21 @@
             paginationEl.appendChild(nextBtn);
         }
 
+        const viewKey = 'panterasama-codex-views-v1';
+        function getViewCounts(){try{return JSON.parse(localStorage.getItem(viewKey)||'{}')}catch(e){return {}}}
+        function renderDiscoveryRails(){
+            const host=document.getElementById('discovery-rails'); if(!host)return;
+            let views=getViewCounts(); const read=readProgress().read||[];
+            const recs=articlesData.filter(a=>!read.includes(a.id)).slice(0,8);
+            let seen=Object.entries(views).map(([id,count])=>({article:articlesData.find(a=>a.id===Number(id)),count})).filter(x=>x.article).sort((a,b)=>b.count-a.count).slice(0,8);
+            const hasViewData=seen.length>0; if(!hasViewData) seen=articlesData.slice(0,8).map(article=>({article,count:0}));
+            const readArticles=read.map(id=>articlesData.find(a=>a.id===id)).filter(Boolean).slice(-8).reverse();
+            const rails=[['Más vistos',hasViewData?'En este dispositivo':'Selección inicial · se actualiza al abrir artículos',seen.map(x=>({article:x.article,detail:hasViewData?x.count+' visitas':'Para empezar'}))],['Más leídos','Tu recorrido personal',readArticles.map(a=>({article:a,detail:a.readTime}))],['Recomendados','Una selección para seguir explorando',recs.map(a=>({article:a,detail:a.category}))]];
+            host.innerHTML='';
+            rails.forEach(([title,subtitle,items],index)=>{const section=document.createElement('section');section.className='discovery-rail';const head=document.createElement('div');head.className='rail-head';const heading=document.createElement('div');const h=document.createElement('h2');h.className='rail-title';h.textContent=title;const sub=document.createElement('p');sub.className='rail-subtitle';sub.textContent=subtitle;heading.append(h,sub);const arrows=document.createElement('div');arrows.className='rail-arrows';const trackId='rail-track-'+index;['‹','›'].forEach((symbol,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',i?'Desplazar a la derecha':'Desplazar a la izquierda');b.textContent=symbol;b.onclick=()=>document.getElementById(trackId).scrollBy({left:(i?1:-1)*280,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});arrows.appendChild(b)});head.append(heading,arrows);const track=document.createElement('div');track.className='rail-track';track.id=trackId;track.setAttribute('aria-label',title);if(!items.length){const empty=document.createElement('p');empty.className='rail-empty';empty.textContent=index===0?'Todavía no hay visitas guardadas en este dispositivo.':index===1?'Cuando completes artículos, aparecerán aquí.':'No hay recomendaciones disponibles.';track.append(empty)}items.forEach(({article,detail})=>{const card=document.createElement('button');card.type='button';card.className='rail-card';const cat=document.createElement('span');cat.textContent=article.category;const name=document.createElement('strong');name.textContent=article.title;const meta=document.createElement('small');meta.textContent=detail;card.append(cat,name,meta);card.onclick=()=>openArticle(article.id);track.append(card)});section.append(head,track);host.append(section)});
+        }
         function updateView() {
+            renderDiscoveryRails();
             renderGamification();
             const savedIds = getSavedArticles();
             const categoryData = (currentFilter === 'Todos' ? articlesData : articlesData.filter(item => item.category === currentFilter)).filter(item => !showSavedOnly || savedIds.includes(item.id));
@@ -2731,10 +4070,12 @@
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-
-                currentFilter = e.target.getAttribute('data-filter');
+                const selected = e.currentTarget;
+                filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+                selected.classList.add('active');
+                selected.setAttribute('aria-pressed','true');
+                selected.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'nearest', inline:'nearest'});
+                currentFilter = selected.getAttribute('data-filter');
                 currentPage = 1;
                 updateView();
             });
@@ -2742,6 +4083,7 @@
 
         function openArticle(id) {
             const article = articlesData.find(a => a.id === id);
+            if(article){try{const views=getViewCounts();views[id]=(views[id]||0)+1;localStorage.setItem(viewKey,JSON.stringify(views))}catch(error){}}
             currentArticleId = id;
             if(!article) return;
 
@@ -2805,6 +4147,7 @@
                 
                 setTimeout(() => {
                     listContainer.classList.remove('opacity-0');
+                    renderDiscoveryRails();
                     window.scrollTo({ top: 100, behavior: 'smooth' });
                 }, 50);
             }, 300);
