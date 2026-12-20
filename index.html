@@ -1065,6 +1065,15 @@ body#ps .painting .tn-pack .tn-link{color:var(--cd-accent)!important;font-weight
 <style id="panterasama-sorteo-engagement">
 .arte-sorteo .sorteo-layout{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:22px;align-items:center}.arte-sorteo .sorteo-card{position:relative}.arte-sorteo .sorteo-game{border-color:#f02b9140;background:radial-gradient(ellipse at 0 0,#f02b9117,transparent 58%),linear-gradient(145deg,#19151c,#0d0d10)}.arte-sorteo .sorteo-entry{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.arte-sorteo .sorteo-entry .button{min-height:54px}.arte-sorteo .sorteo-draw-button{width:100%;margin-top:14px;min-height:56px;justify-content:space-between;padding-inline:20px}.arte-sorteo .sorteo-draw-button b{font-size:20px}.arte-sorteo .sorteo-draw-button:disabled,.arte-sorteo #arte-azar:disabled{opacity:.55;cursor:wait;transform:none}.sorteo-result{margin-top:20px;padding:14px 16px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff08}.sorteo-result-label,.sorteo-history-wrap>span{display:block;color:#ff9dcd;font:500 10px 'DM Mono',monospace;letter-spacing:.11em}.sorteo-result .sorteo-status{min-height:0;margin:7px 0 0!important}.sorteo-history-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}.sorteo-history{display:flex;gap:7px;list-style:none;margin:0;padding:0}.sorteo-history li{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff1c;background:#ffffff08;color:#bcb6c2;font:500 11px 'DM Mono',monospace}.sorteo-history li:first-child{border-color:#f02b9170;background:#f02b911b;color:#fff}.sorteo-machine{padding:6px}.sorteo-machine .bolillero-stage{min-height:300px;background:radial-gradient(ellipse at 50% 100%,#f02b9130,transparent 60%),radial-gradient(ellipse at 50% 35%,#9b5cff16,transparent 55%),#08080a}.bolillero{filter:drop-shadow(0 18px 20px #0008)}.bolillero .bolilla.active-ball{width:clamp(43px,6vw,58px);font-size:15px;background:radial-gradient(circle at 32% 25%,#fff,#ffe2f2 38%,#f02b91 78%,#a92168);color:#281427;box-shadow:0 0 0 7px #f02b9122,0 0 35px #f02b91aa}.sorteo-machine.is-winner .bolillero-stage{border-color:#f02b9170;box-shadow:0 0 42px #f02b9120}.sorteo-machine.is-winner .sorteo-caption{color:#ff9dcd!important}@media(max-width:760px){.arte-sorteo .sorteo-layout{grid-template-columns:1fr}.sorteo-machine{padding:0}.sorteo-machine .bolillero-stage{min-height:250px}.sorteo-history-wrap{align-items:flex-start;flex-direction:column}}
 </style><script id="game-guide-close-controls">(()=>{const details=document.querySelector('.game-guide-float'),close=details?.querySelector('.guide-close');if(!details||!close)return;close.addEventListener('click',()=>{details.open=false;details.querySelector('summary').focus()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){details.open=false;details.querySelector('summary').focus()}});document.addEventListener('click',e=>{if(details.open&&!details.contains(e.target))details.open=false});})();</script>
+<style id="panterasama-sorteo-decision">
+#sorteo-arte #arte-decision{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #ff5c7a40}
+#sorteo-arte #arte-decision[hidden]{display:none}
+#sorteo-arte #arte-decision .dec-text{margin:0 0 12px;color:#f1eef4;font-size:13px;line-height:1.55}
+#sorteo-arte #arte-decision .dec-btns{display:flex;gap:10px;flex-wrap:wrap}
+#sorteo-arte #arte-decision .button{flex:1;min-width:140px;min-height:48px;justify-content:center;cursor:pointer}
+#sorteo-arte #arte-decision .button.primary{border:0}
+#sorteo-arte #arte-decision .button:not(.primary){border:1px solid #ffffff22;background:#ffffff0d;color:#f4eef6}
+</style>
 <script id="panterasama-sorteo-arte">(()=>{
 const $=id=>document.getElementById(id);
 const draw=$('arte-sortear'),drum=$('arte-bolillero'),status=$('arte-resultado'),roundLabel=$('arte-ronda'),machine=document.querySelector('.sorteo-machine'),slots=[...document.querySelectorAll('#arte-serie .serie-slot')];
@@ -1156,20 +1165,21 @@ const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==nu
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const saveState=()=>lsSet(SKEY,{results,prizeId});
 const authUser=()=>{try{return(window.ClayHandAuth&&ClayHandAuth.getUser&&ClayHandAuth.getUser())||null}catch(e){return null}};
-const resetSerie=()=>{slots.forEach((sl,i)=>{sl.className='serie-slot'+(i===0?' is-next':'');sl.querySelector('.serie-drawn').textContent='—'});idx=0;hits=0;over=false;results=[];prizeId=null;msg.hidden=true;view(0);const n=$('arte-premio');if(n)n.hidden=true;const dc=$('arte-decision');if(dc)dc.hidden=true};
+const resetSerie=()=>{slots.forEach((sl,i)=>{sl.className='serie-slot'+(i===0?' is-next':'');sl.querySelector('.serie-drawn').textContent='—'});idx=0;hits=0;over=false;results=[];prizeId=null;msg.hidden=true;view(0);const n=$('arte-premio');if(n)n.hidden=true;const dc=$('arte-decision');if(dc)dc.hidden=true;draw.style.display=''};
 
 /* Decisión tras fallar: como hay que acertar los tres números, un error ya impide ganar.
    Se le pregunta si quiere empezar de nuevo o seguir la jugada igualmente. */
-const decision=(()=>{const d=document.createElement('div');d.id='arte-decision';d.hidden=true;d.setAttribute('role','group');d.setAttribute('aria-label','Cómo seguir la jugada');d.style.cssText='margin:12px 0 0;padding:14px;border:1px solid #ff5c7a55;border-radius:12px;background:#ff5c7a12';d.innerHTML='<p style="margin:0 0 12px;color:#f1eef4;font-size:13px;line-height:1.55">Con este intento ya no se puede completar la serie: para ganar tienen que salir los tres números. ¿Querés empezar de nuevo o seguir la jugada?</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="button primary" id="arte-nuevo" style="flex:1;min-width:140px;border:0;cursor:pointer">Empezar de nuevo</button><button type="button" class="button" id="arte-seguir" style="flex:1;min-width:140px;border:1px solid #ffffff22;background:#ffffff0d;color:#f4eef6;cursor:pointer">Seguir la jugada</button></div>';const r=document.querySelector('.sorteo-result');r.parentNode.insertBefore(d,r.nextSibling);return d})();
-const askContinue=()=>{decision.hidden=false;draw.disabled=true;draw.querySelector('span').textContent='Elegí cómo seguir';roundLabel.textContent='INTENTO '+(idx+1)+' DE 3 · ELEGÍ CÓMO SEGUIR'};
+const decision=(()=>{const d=document.createElement('div');d.id='arte-decision';d.hidden=true;d.setAttribute('role','group');d.setAttribute('aria-label','Cómo seguir la jugada');d.innerHTML='<p class="dec-text">Con este intento ya no se puede completar la serie: hay que acertar los tres números. ¿Empezás de nuevo o seguís igual?</p><div class="dec-btns"><button type="button" class="button primary" id="arte-nuevo">Empezar de nuevo</button><button type="button" class="button" id="arte-seguir">Seguir la jugada</button></div>';const r=document.querySelector('.sorteo-result');r.appendChild(d);return d})();
+const showDraw=v=>{draw.style.display=v?'':'none'};
+const askContinue=()=>{decision.hidden=false;draw.disabled=true;showDraw(false);draw.querySelector('span').textContent='Elegí cómo seguir';setTimeout(()=>{try{decision.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},350);roundLabel.textContent='INTENTO '+(idx+1)+' DE 3 · ELEGÍ CÓMO SEGUIR'};
 $('arte-nuevo').addEventListener('click',()=>{
   resetSerie();try{localStorage.removeItem(SKEY)}catch(e){}
-  machine.classList.remove('is-winner');decision.hidden=true;
+  machine.classList.remove('is-winner');decision.hidden=true;showDraw(true);
   draw.disabled=false;draw.querySelector('span').textContent='Hacer girar el bolillero';
   setLabel('LISTA PARA JUGAR');status.textContent='Empezaste de nuevo. Tenés 3 intentos: en el primero tiene que salir el '+SERIE[0]+'.';
 });
 $('arte-seguir').addEventListener('click',()=>{
-  decision.hidden=true;draw.disabled=false;draw.querySelector('span').textContent='Hacer girar el bolillero';
+  decision.hidden=true;showDraw(true);draw.disabled=false;draw.querySelector('span').textContent='Hacer girar el bolillero';
   setLabel('LISTA PARA GIRAR');status.textContent='Seguís la jugada: te quedan '+(3-idx)+(3-idx===1?' intento':' intentos')+'. Ahora tiene que salir el '+SERIE[idx]+'.';
 });
 
