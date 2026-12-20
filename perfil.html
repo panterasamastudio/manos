@@ -59,6 +59,11 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1050px,92%);margin:auto}.na
         <h2>Mis pedidos</h2>
         <div id="orders"></div>
       </section>
+
+      <section class="card" style="grid-column:1/-1">
+        <h2>Mis premios</h2>
+        <div id="prizes"></div>
+      </section>
     </div>
   </section>
 </main>
@@ -89,7 +94,36 @@ document.addEventListener("DOMContentLoaded",()=>{
     document.getElementById("phone").value=p?.phone||"";
     document.getElementById("address").value=p?.address||"";
     document.getElementById("postalCode").value=p?.postalCode||"";
+    claimPrizes();
     renderOrders();
+    renderPrizes();
+  }
+  const PKEY="panterasama_prizes_v1";
+  function readPrizes(){try{const v=JSON.parse(localStorage.getItem(PKEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  // Premios ganados antes de iniciar sesión: al ingresar se vinculan a esta cuenta.
+  function claimPrizes(){
+    const u=ClayHandAuth.getUser(); if(!u||!u.email)return;
+    const list=readPrizes(); let ch=false;
+    list.forEach(p=>{if(!p.email){p.email=u.email;ch=true}});
+    if(ch){try{localStorage.setItem(PKEY,JSON.stringify(list))}catch(e){}}
+  }
+  function renderPrizes(){
+    const box=document.getElementById("prizes"), u=ClayHandAuth.getUser();
+    const mine=readPrizes().filter(p=>u&&p.email===u.email);
+    if(!mine.length){box.innerHTML='<div class="empty">Todavía no ganaste ningún premio. Probá el <a href="index.html#sorteo-arte" style="color:#f7a4d0;text-decoration:underline">sorteo de arte</a>.</div>';return}
+    box.innerHTML=mine.map(p=>{
+      const d=new Date(p.wonAt).toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"});
+      const wa="https://wa.me/5491168269724?text="+encodeURIComponent("Hola! Gané el sorteo de arte (premio "+p.id+") y quiero coordinar la entrega de mi obra de pequeño formato.");
+      return `<article class="order">
+        <div class="order-head"><strong>${escapeHtml(p.title)}</strong><span class="badge">Premio ganado</span></div>
+        <div class="timeline">
+          <div>Sorteo de arte · ${d}</div>
+          <div>Serie acertada: <strong>${escapeHtml((p.serie||[]).join(" · "))}</strong></div>
+          <div>Código de premio: <strong>${escapeHtml(p.id)}</strong></div>
+        </div>
+        <a class="btn primary" style="display:inline-block;margin-top:12px" href="${wa}" target="_blank" rel="noopener">Coordinar entrega por WhatsApp</a>
+      </article>`;
+    }).join("");
   }
   function renderOrders(){
     const box=document.getElementById("orders"), orders=ClayHandAuth.orders();
