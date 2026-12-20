@@ -1160,12 +1160,12 @@ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 const MIX=reduce?700:3900,CALM=reduce?350:1700,PICK=reduce?150:1000,LAUNCH=reduce?300:2500,REVEAL=reduce?200:1100;
 let busy=false,round=0,hits=0,idx=0,over=true,raf=0,phase='',ps=0,last=0,winner=null,pick='',result='',wx=0,wy=0,wa=0;
 let W=420,H=260,R=16,k=1,cx=210,cy=150,hw=180,hh=95,rTop=90,rBot=50,TOP=59;
-const P=balls.map(el=>({el,x:0,y:0,vx:0,vy:0,a:0,w:0,out:false,scale:1,gk:.85+Math.random()*.3,jk:.7+Math.random()*.75,sp:.6+Math.random()*1.5,bn:Math.random()}));
+const P=balls.map(el=>({el,x:0,y:0,vx:0,vy:0,a:0,w:0,out:false,scale:1,gk:.94+Math.random()*.12,jk:.88+Math.random()*.3,sp:.85+Math.random()*.4,bn:Math.random()}));
 
 /* Forma del vidrio: caja redondeada (domo arriba, base más cerrada). sd<0 = adentro */
 const sd=(x,y)=>{const px=x-cx,py=y-cy,r=py<0?rTop:rBot,qx=Math.abs(px)-hw+r,qy=Math.abs(py)-hh+r;return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r};
 const measure=()=>{W=drum.clientWidth||420;H=drum.clientHeight||260;const L=27,Rr=W-27,T=59,B=H-8;TOP=T;hw=(Rr-L)/2;hh=(B-T)/2;cx=(L+Rr)/2;cy=(T+B)/2;rTop=Math.min(hh,hw)*.96;rBot=Math.min(52,hh);R=(balls[0].offsetWidth||32)/2;k=Math.max(.65,Math.min(1.1,W/420))};
-const wall=p=>{const d=sd(p.x,p.y)+R+1;if(d>0){const nx=sd(p.x+1,p.y)-sd(p.x-1,p.y),ny=sd(p.x,p.y+1)-sd(p.x,p.y-1),l=Math.hypot(nx,ny)||1,ux=nx/l,uy=ny/l;p.x-=ux*d;p.y-=uy*d;const vn=p.vx*ux+p.vy*uy;if(vn>0){const rb=1.55+p.bn*.32;p.vx-=rb*vn*ux;p.vy-=rb*vn*uy;p.w+=(p.vx*uy-p.vy*ux)*.004}}};
+const wall=p=>{const d=sd(p.x,p.y)+R+1;if(d>0){const nx=sd(p.x+1,p.y)-sd(p.x-1,p.y),ny=sd(p.x,p.y+1)-sd(p.x,p.y-1),l=Math.hypot(nx,ny)||1,ux=nx/l,uy=ny/l;p.x-=ux*d;p.y-=uy*d;const vn=p.vx*ux+p.vy*uy;if(vn>0){const rb=1.62+p.bn*.14;p.vx-=rb*vn*ux;p.vy-=rb*vn*uy;p.w+=(p.vx*uy-p.vy*ux)*.004}}};
 const step=(dt,jet,damp)=>{
   const g=1500*k,act=P.filter(p=>!p.out);
   for(const p of act){
@@ -1196,7 +1196,7 @@ const step=(dt,jet,damp)=>{
 const step2=(dt,jet,damp)=>{step(dt/2,jet,damp);step(dt/2,jet,damp)};
 const render=()=>{for(const p of P){
   const sp=Math.hypot(p.vx,p.vy);let tf;
-  if(!p.out&&sp>150){const m=Math.min(.24,sp/3800),th=Math.atan2(p.vy,p.vx);
+  if(!p.out&&sp>260){const m=Math.min(.09,sp/9000),th=Math.atan2(p.vy,p.vx);
     tf='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) translate(-50%,-50%) rotate('+th.toFixed(2)+'rad) scale('+(1+m).toFixed(3)+','+(1-m*.8).toFixed(3)+') rotate('+(p.a-th).toFixed(2)+'rad) scale('+p.scale.toFixed(3)+')';
   }else tf='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) translate(-50%,-50%) rotate('+p.a.toFixed(2)+'rad) scale('+p.scale.toFixed(3)+')';
   p.el.style.transform=tf}};
@@ -1300,7 +1300,7 @@ const finish=()=>{
    mezcla (ráfagas y pausas) → calma → suspenso (la elegida late y tiembla) → sube por el conducto
    (duda, casi cae, números que parpadean) → revelación (acierto/error con onda y chispas). */
 const easeOut=u=>1-Math.pow(1-u,3),easeBack=u=>{const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
-const SURGE=[[0,0],[.08,1],[.26,.55],[.33,1.5],[.5,1.35],[.58,.25],[.66,1.9],[.8,1.7],[.92,.45],[1,0]];
+const SURGE=[[0,0],[.14,.68],[.32,.8],[.5,.58],[.66,.72],[.8,.4],[.92,.14],[1,0]];
 const surge=u=>{for(let i=1;i<SURGE.length;i++){const a=SURGE[i-1],b=SURGE[i];if(u<=b[0]){const f=(u-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*f}}return 0};
 let mood='',hb=0,lastFlick=0,locked=false,ls0=1;
 const setMood=m=>{if(m===mood)return;mood=m;drum.classList.toggle('surge',m==='surge');drum.classList.toggle('lull',m==='lull')};
@@ -1323,8 +1323,8 @@ const loop=now=>{
   const dt=Math.min(.033,(now-last)/1000||.016);last=now;const t=now-ps;
   if(phase==='mix'){
     const u=Math.min(1,t/MIX),jet=surge(u)*(reduce?.7:1);
-    setMood(reduce?'':(jet>1.3?'surge':(jet<.45&&u>.15&&u<.95)?'lull':''));
-    step2(dt,jet,.999);
+    const damp=.999-.016*Math.max(0,(u-.55)/.45);
+    step2(dt,jet,damp);
     if(t>=MIX){
       phase='calm';ps=now;setMood('');drum.classList.remove('mixing');drum.classList.add('tense');
       setLabel('ELIGIENDO');
@@ -1335,7 +1335,7 @@ const loop=now=>{
     if(t>=CALM){
       const cand=P.filter(p=>Math.abs(p.x-cx)<hw*.6).sort((a,b)=>a.y-b.y);
       winner=(cand.length?cand.slice(0,4):P.slice().sort((a,b)=>a.y-b.y).slice(0,4))[Math.floor(Math.random()*Math.min(4,cand.length||4))];
-      winner.el.textContent='?';winner.out=true;wx=winner.x;wy=winner.y;wa=((winner.a%6.2832)+6.2832)%6.2832;hb=0;
+      winner.el.textContent=result;winner.out=true;wx=winner.x;wy=winner.y;wa=((winner.a%6.2832)+6.2832)%6.2832;hb=0;
       winner.el.classList.add('ps-winner');P.forEach(p=>{if(p!==winner)p.el.classList.add('ps-dim')});
       status.textContent='Una bolilla se separa del resto…';setLabel('SUSPENSO');
       phase='pick';ps=now;
@@ -1355,8 +1355,6 @@ const loop=now=>{
     else if(u<.70){const h=(u-.34)/.36,d=1-h;x=cx+Math.sin(h*18)*6*d;y=yM+Math.sin(h*11)*4*d+(h>.6?Math.sin((h-.6)/.4*Math.PI)*14:0);sc=1.2+.08*Math.sin(h*30)*d;an=Math.sin(h*14)*.2*d}
     else{const g=Math.min(1,(u-.70)/.30),e=easeBack(g);x=cx;y=yM+(yT-yM)*e;sc=1.2+.25*g;an=0}
     winner.x=x;winner.y=y;winner.scale=sc;winner.a=an;
-    if(u>=.12&&u<.70){const gap=60+(u/.7)*360;if(now-lastFlick>gap){lastFlick=now;winner.el.textContent=rndNum(winner.el.textContent)}}
-    else if(u>=.70&&!locked){locked=true;winner.el.textContent=result;winner.el.classList.add('ps-lock')}
     if(u>=1){startReveal(now)}
   }else if(phase==='reveal'){
     step2(dt,0,.97);
