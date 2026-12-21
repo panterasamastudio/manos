@@ -2,7 +2,22 @@
 <html lang="es">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5W4LY7V9RL"></script>
+  <script id="ps-inicio-arriba">
+/* La página siempre abre arriba de todo: sin restaurar posición, sin saltar a #anclas y sin deriva por carga tardía. */
+(function(){
+  try{history.scrollRestoration='manual'}catch(e){}
+  try{if(location.hash){history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+  var root=document.documentElement,moved=false;
+  function top(){if(moved)return;var prev=root.style.scrollBehavior;root.style.scrollBehavior='auto';window.scrollTo(0,0);root.style.scrollBehavior=prev}
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){window.addEventListener(ev,function(){moved=true},{passive:true,once:true})});
+  top();
+  document.addEventListener('DOMContentLoaded',top);
+  window.addEventListener('load',function(){top();setTimeout(top,200);setTimeout(top,800);setTimeout(function(){top();moved=true},2000)});
+  window.addEventListener('pageshow',function(e){if(e.persisted){moved=false;top()}});
+})();
+</script>
+<style id="ps-inicio-arriba-css">html{overflow-anchor:none}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5W4LY7V9RL"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-5W4LY7V9RL');</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-WQ28T4NC');</script>
@@ -1061,7 +1076,7 @@ body#ps .painting .tn-pack .tn-link{color:var(--cd-accent)!important;font-weight
       <style id="panterasama-arte-sorteo-style">
 .arte-sorteo{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 15%,#f02b9122,transparent 38%),radial-gradient(ellipse at 10% 85%,#9b5cff20,transparent 36%),#09090b;border-block:1px solid #ffffff18}.arte-sorteo .section{padding-top:clamp(74px,9vw,120px);padding-bottom:clamp(74px,9vw,120px)}.sorteo-intro{max-width:780px}.sorteo-intro h2{font-size:clamp(38px,6vw,70px);max-width:740px}.sorteo-intro p{max-width:650px;color:#c1bec8;line-height:1.7;font-size:16px}.sorteo-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;margin-top:42px;align-items:stretch}.sorteo-card{padding:clamp(22px,4vw,34px);border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#19151c,#0d0d10);box-shadow:0 24px 70px #0005}.sorteo-card h3{margin:0 0 8px;font-size:20px}.sorteo-card p{color:#aaa6b0;line-height:1.6;font-size:13px}.quiniela-label{display:block;margin:22px 0 9px;color:#ff9dcd;font:500 11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.quiniela-input{width:100%;max-width:230px;padding:14px 18px;border:1px solid #ffffff2c;border-radius:13px;background:#08080a;color:#fff;font:700 32px 'DM Mono',monospace;letter-spacing:.18em;text-align:center;outline:none}.quiniela-input:focus{border-color:#f02b91;box-shadow:0 0 0 3px #f02b9125}.sorteo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.sorteo-actions button{border:0;cursor:pointer}.sorteo-status{min-height:42px;margin:18px 0 0!important;color:#eee!important;font-size:14px!important}.bolillero-stage{min-height:270px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 100%,#f02b9124,transparent 60%),#08080a;border:1px solid #ffffff12}.bolillero{position:relative;width:min(100%,420px);height:260px;display:block;padding:0;isolation:isolate}.bolillero:before{content:'';position:absolute;z-index:0;inset:56px 24px 5px;border:3px solid #ffffff42;border-bottom-color:#f02b91;border-radius:46% 46% 25% 25%;background:linear-gradient(180deg,#ffffff0d,#9b5cff12);box-shadow:inset 0 -18px 40px #f02b9118,0 14px 34px #0008}.bolillero:after{content:"";position:absolute;z-index:1;left:50%;top:38px;width:7px;height:34px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(90deg,#a84b9b,#ffe2fb,#9b5cff);box-shadow:0 0 14px #f02b91aa;opacity:.28}.bolillero.mixing:after{opacity:1;animation:vent-pulse .32s ease-in-out infinite alternate}.bolilla{position:absolute;z-index:2;left:var(--px,50%);top:var(--py,65%);width:clamp(27px,4vw,38px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff,#f7d8ed 38%,#d9a4cb 75%,#a96c9e);box-shadow:0 4px 11px #0009;color:#281427;font:700 11px 'DM Mono',monospace;transform:translate(-50%,-50%);opacity:.88;transition:top .65s cubic-bezier(.18,.7,.3,1),left .65s cubic-bezier(.18,.7,.3,1)}.bolillero.mixing .bolilla{animation:ball-bounce var(--dur, .42s) cubic-bezier(.35,0,.65,1) infinite alternate;animation-delay:var(--delay,0s)}.bolillero.calm .bolilla{animation:none;transition:top .85s cubic-bezier(.2,.7,.25,1),left .85s cubic-bezier(.2,.7,.25,1),transform .85s,opacity .85s}.bolillero .bolilla.active-ball{z-index:5;animation:ball-launch 1.05s cubic-bezier(.18,.78,.24,1.12) forwards!important;transition:none}.bolillero .bolilla.faded-ball{opacity:.25;transform:translate(-50%,-50%) scale(.76)}@keyframes ball-bounce{0%{transform:translate(calc(-50% + var(--dx)),calc(-50% + 15px)) rotate(-25deg) scale(.9)}35%{transform:translate(calc(-50% - var(--dx)),calc(-50% - var(--dy))) rotate(24deg) scale(1.08)}70%{transform:translate(calc(-50% + var(--dx)),calc(-50% + 4px)) rotate(-18deg) scale(.94)}100%{transform:translate(calc(-50% - var(--dx)),calc(-50% - 7px)) rotate(16deg) scale(1)}}@keyframes ball-launch{0%{left:var(--px);top:var(--py);transform:translate(-50%,-50%) scale(.85);opacity:1}38%{left:50%;top:45%;transform:translate(-50%,-50%) scale(1.2);opacity:1}68%{left:50%;top:16%;transform:translate(-50%,-50%) scale(1.12);opacity:1;filter:drop-shadow(0 0 14px #ff9dcd)}100%{left:50%;top:4%;transform:translate(-50%,-50%) scale(1);opacity:1;filter:drop-shadow(0 0 20px #f02b91)}}@keyframes vent-pulse{to{height:43px;box-shadow:0 0 22px #f02b91}}@media(max-width:760px){.sorteo-layout{grid-template-columns:1fr}.bolillero-stage{min-height:280px}.bolillero{height:260px}}@media(prefers-reduced-motion:reduce){.bolillero.mixing:after,.bolillero.mixing .bolilla,.bolillero .active-ball{animation-duration:.01ms!important;animation-iteration-count:1!important}.bolillero.calm .bolilla{transition-duration:.01ms!important}}.sorteo-caption{margin:12px 0 0!important;text-align:center;font:500 11px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#aaa6b0!important}.sorteo-note{margin-top:18px;padding:14px 16px;border-left:2px solid #9b5cff;background:#ffffff08;color:#c8c3ce;font-size:12px;line-height:1.6}@media(max-width:760px){.sorteo-layout{grid-template-columns:1fr}.bolillero-stage{min-height:230px}.bolillero{gap:7px}}
 </style>
-<section class="arte-sorteo" id="sorteo-arte" aria-labelledby="sorteo-arte-title"><div class="section"><div class="section-head sorteo-intro"><p class="kicker">Juego de arte · PanteraSama Studio</p><h2 id="sorteo-arte-title">Probá nuestro <span class="grad">sorteo de arte.</span></h2><p>Hay una serie de tres números ganadores y tenés tres intentos, uno por número. Girá el bolillero y mirá cómo se va completando: si acertás los tres, te llevás una obra de pequeño formato de PanteraSama Studio.</p></div><div class="sorteo-layout"><div class="sorteo-card sorteo-game"><div class="sorteo-play"><div class="sorteo-step"><span>01</span><p>La serie</p></div><h3>Serie ganadora</h3><p class="sorteo-help">Tenés 3 intentos, uno por casillero: en cada giro tiene que salir el número de ese casillero, y hay que acertar los tres para ganar. Tocá un número para leer su símbolo y su mudra.</p><ol class="serie" id="arte-serie" aria-label="Serie ganadora de tres números"><li class="serie-slot is-next is-view"><button type="button" class="serie-btn" aria-pressed="true" aria-controls="arte-lectura"><span class="serie-pos">Intento 1</span><span class="serie-target">07</span><span class="serie-drawn">—</span></button><span class="serie-mark" aria-hidden="true"></span></li><li class="serie-slot"><button type="button" class="serie-btn" aria-pressed="false" aria-controls="arte-lectura"><span class="serie-pos">Intento 2</span><span class="serie-target">13</span><span class="serie-drawn">—</span></button><span class="serie-mark" aria-hidden="true"></span></li><li class="serie-slot"><button type="button" class="serie-btn" aria-pressed="false" aria-controls="arte-lectura"><span class="serie-pos">Intento 3</span><span class="serie-target">18</span><span class="serie-drawn">—</span></button><span class="serie-mark" aria-hidden="true"></span></li></ol><div class="serie-lectura" id="arte-lectura" aria-live="polite"><div class="lect-head"><span class="lect-num">07</span><span class="lect-title">Intuición</span></div><p class="lect-mudra"><span class="lect-mname">Buddhi mudra</span> · <span class="lect-gesto">pulgar y meñique se tocan</span></p><p class="lect-text">El número del buscador: escuchar la voz que habla bajito.</p></div><button class="button primary sorteo-draw-button" type="button" id="arte-sortear"><span>Hacer girar el bolillero</span><b aria-hidden="true">✦</b></button><div class="sorteo-result" aria-live="polite"><span class="sorteo-result-label" id="arte-ronda">INTENTO 1 DE 3 · LISTA PARA JUGAR</span><p class="sorteo-status" id="arte-resultado" role="status">Tenés 3 intentos. En el primero tiene que salir el 07.</p></div></div><div class="sorteo-connector" aria-hidden="true"><span>→</span></div><div class="sorteo-machine"><div class="sorteo-step"><span>02</span><p>El momento del sorteo</p></div><h3>El bolillero artístico</h3><p class="sorteo-help">Muchas bolillas rebotan y se van calmando; al final, una sale elegida al azar.</p><div class="bolillero-stage" aria-label="Bolillero con muchas bolillas"><div class="bolillero" id="arte-bolillero"><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span></div></div><p class="sorteo-caption">PanteraSama Studio · mezcla, calma y sale una</p><div class="bolilla-msg" id="arte-mensaje" aria-live="polite" hidden><p class="bm-label">Esto es lo que te salió</p><div class="bm-head"><span class="bm-num">00</span><span class="bm-title"></span></div><p class="bm-mudra"><span class="bm-mname"></span> · <span class="bm-gesto"></span></p><p class="bm-text"></p><p class="bm-sig"></p></div></div><div class="sorteo-note"><span aria-hidden="true">ⓘ</span> El premio es una obra de pequeño formato de PanteraSama Studio: se gana si acertás los tres números de la serie, uno en cada intento. Las lecturas de cada número son simbólicas, una invitación a contemplar y no una predicción.</div></div></div></div></section>
+<section class="arte-sorteo" id="sorteo-arte" aria-labelledby="sorteo-arte-title"><div class="section"><div class="section-head sorteo-intro"><p class="kicker">Juego de arte · PanteraSama Studio</p><h2 id="sorteo-arte-title">Probá nuestro <span class="grad">sorteo de arte.</span></h2><p>Hay una serie de tres números ganadores y tenés tres intentos, uno por número. Girá el bolillero y mirá cómo se va completando: si acertás los tres, te llevás una obra de pequeño formato de PanteraSama Studio.</p></div><div class="sorteo-layout"><div class="sorteo-card sorteo-game"><div class="sorteo-play"><div class="sorteo-step"><span>01</span><p>La serie</p></div><h3>Serie ganadora</h3><p class="sorteo-help">Tres giros, uno por casillero: acertá los tres y ganás. Tocá un número para leer su símbolo y su mudra.</p><ol class="serie" id="arte-serie" aria-label="Serie ganadora de tres números"><li class="serie-slot is-next is-view"><button type="button" class="serie-btn" aria-pressed="true" aria-controls="arte-lectura"><span class="serie-pos">Intento 1</span><span class="serie-target">07</span><span class="serie-drawn">—</span></button><span class="serie-mark" aria-hidden="true"></span></li><li class="serie-slot"><button type="button" class="serie-btn" aria-pressed="false" aria-controls="arte-lectura"><span class="serie-pos">Intento 2</span><span class="serie-target">13</span><span class="serie-drawn">—</span></button><span class="serie-mark" aria-hidden="true"></span></li><li class="serie-slot"><button type="button" class="serie-btn" aria-pressed="false" aria-controls="arte-lectura"><span class="serie-pos">Intento 3</span><span class="serie-target">18</span><span class="serie-drawn">—</span></button><span class="serie-mark" aria-hidden="true"></span></li></ol><div class="serie-lectura" id="arte-lectura" aria-live="polite"><div class="lect-head"><span class="lect-num">07</span><span class="lect-title">Intuición</span></div><p class="lect-mudra"><span class="lect-mname">Buddhi mudra</span> · <span class="lect-gesto">pulgar y meñique se tocan</span></p><p class="lect-text">El número del buscador: escuchar la voz que habla bajito.</p></div><button class="button primary sorteo-draw-button" type="button" id="arte-sortear"><span>Hacer girar el bolillero</span><b aria-hidden="true">✦</b></button><div class="sorteo-result" aria-live="polite"><span class="sorteo-result-label" id="arte-ronda">INTENTO 1 DE 3 · LISTA PARA JUGAR</span><p class="sorteo-status" id="arte-resultado" role="status">Tenés 3 intentos. En el primero tiene que salir el 07.</p></div></div><div class="sorteo-connector" aria-hidden="true"><span>→</span></div><div class="sorteo-machine"><div class="sorteo-step"><span>02</span><p>El momento del sorteo</p></div><h3>El bolillero artístico</h3><p class="sorteo-help">Muchas bolillas rebotan y se van calmando; al final, una sale elegida al azar.</p><div class="bolillero-stage" aria-label="Bolillero con muchas bolillas"><div class="bolillero" id="arte-bolillero"><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span><span class="bolilla">✦</span></div></div><p class="sorteo-caption">PanteraSama Studio · mezcla, calma y sale una</p><div class="bolilla-msg" id="arte-mensaje" aria-live="polite" hidden><p class="bm-label">Esto es lo que te salió</p><div class="bm-head"><span class="bm-num">00</span><span class="bm-title"></span></div><p class="bm-mudra"><span class="bm-mname"></span> · <span class="bm-gesto"></span></p><p class="bm-text"></p><p class="bm-sig"></p></div></div><div class="sorteo-note"><span aria-hidden="true">ⓘ</span> El premio es una obra de pequeño formato de PanteraSama Studio: se gana si acertás los tres números de la serie, uno en cada intento. Las lecturas de cada número son simbólicas, una invitación a contemplar y no una predicción.</div></div></div></div></section>
 <style id="panterasama-sorteo-engagement">
 .arte-sorteo .sorteo-layout{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:22px;align-items:center}.arte-sorteo .sorteo-card{position:relative}.arte-sorteo .sorteo-game{border-color:#f02b9140;background:radial-gradient(ellipse at 0 0,#f02b9117,transparent 58%),linear-gradient(145deg,#19151c,#0d0d10)}.arte-sorteo .sorteo-entry{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.arte-sorteo .sorteo-entry .button{min-height:54px}.arte-sorteo .sorteo-draw-button{width:100%;margin-top:14px;min-height:56px;justify-content:space-between;padding-inline:20px}.arte-sorteo .sorteo-draw-button b{font-size:20px}.arte-sorteo .sorteo-draw-button:disabled,.arte-sorteo #arte-azar:disabled{opacity:.55;cursor:wait;transform:none}.sorteo-result{margin-top:20px;padding:14px 16px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff08}.sorteo-result-label,.sorteo-history-wrap>span{display:block;color:#ff9dcd;font:500 10px 'DM Mono',monospace;letter-spacing:.11em}.sorteo-result .sorteo-status{min-height:0;margin:7px 0 0!important}.sorteo-history-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}.sorteo-history{display:flex;gap:7px;list-style:none;margin:0;padding:0}.sorteo-history li{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff1c;background:#ffffff08;color:#bcb6c2;font:500 11px 'DM Mono',monospace}.sorteo-history li:first-child{border-color:#f02b9170;background:#f02b911b;color:#fff}.sorteo-machine{padding:6px}.sorteo-machine .bolillero-stage{min-height:300px;background:radial-gradient(ellipse at 50% 100%,#f02b9130,transparent 60%),radial-gradient(ellipse at 50% 35%,#9b5cff16,transparent 55%),#08080a}.bolillero{filter:drop-shadow(0 18px 20px #0008)}.bolillero .bolilla.active-ball{width:clamp(43px,6vw,58px);font-size:15px;background:radial-gradient(circle at 32% 25%,#fff,#ffe2f2 38%,#f02b91 78%,#a92168);color:#281427;box-shadow:0 0 0 7px #f02b9122,0 0 35px #f02b91aa}.sorteo-machine.is-winner .bolillero-stage{border-color:#f02b9170;box-shadow:0 0 42px #f02b9120}.sorteo-machine.is-winner .sorteo-caption{color:#ff9dcd!important}@media(max-width:760px){.arte-sorteo .sorteo-layout{grid-template-columns:1fr}.sorteo-machine{padding:0}.sorteo-machine .bolillero-stage{min-height:250px}.sorteo-history-wrap{align-items:flex-start;flex-direction:column}}
 </style><script id="game-guide-close-controls">(()=>{const details=document.querySelector('.game-guide-float'),close=details?.querySelector('.guide-close');if(!details||!close)return;close.addEventListener('click',()=>{details.open=false;details.querySelector('summary').focus()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){details.open=false;details.querySelector('summary').focus()}});document.addEventListener('click',e=>{if(details.open&&!details.contains(e.target))details.open=false});})();</script>
@@ -1216,15 +1231,15 @@ const SKEY='panterasama_sorteo_state_v1',PKEY='panterasama_prizes_v1';
 let results=[],prizeId=null;
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const saveState=()=>lsSet(SKEY,{results,prizeId});
+const saveState=()=>lsSet(SKEY,{results,prizeId,serie:SERIE});
 const authUser=()=>{try{return(window.ClayHandAuth&&ClayHandAuth.getUser&&ClayHandAuth.getUser())||null}catch(e){return null}};
 const resetSerie=()=>{slots.forEach((sl,i)=>{sl.className='serie-slot'+(i===0?' is-next':'');sl.querySelector('.serie-drawn').textContent='—'});idx=0;hits=0;over=false;results=[];prizeId=null;msg.hidden=true;view(0);const n=$('arte-premio');if(n)n.hidden=true;const dc=$('arte-decision');if(dc)dc.hidden=true;draw.style.display=''};
 
 /* Decisión tras fallar: como hay que acertar los tres números, un error ya impide ganar.
    Se le pregunta si quiere empezar de nuevo o seguir la jugada igualmente. */
-const decision=(()=>{const d=document.createElement('div');d.id='arte-decision';d.hidden=true;d.setAttribute('role','group');d.setAttribute('aria-label','Cómo seguir la jugada');d.innerHTML='<p class="dec-text">Con este intento ya no se puede completar la serie: hay que acertar los tres números. ¿Empezás de nuevo o seguís igual?</p><div class="dec-btns"><button type="button" class="button primary" id="arte-nuevo">Empezar de nuevo</button><button type="button" class="button" id="arte-seguir">Seguir la jugada</button></div>';const r=document.querySelector('.sorteo-result');r.appendChild(d);return d})();
+const decision=(()=>{const d=document.createElement('div');d.id='arte-decision';d.hidden=true;d.setAttribute('role','group');d.setAttribute('aria-label','Cómo seguir la jugada');d.innerHTML='<div class="dec-btns"><button type="button" class="button primary" id="arte-seguir">Seguir la jugada</button><button type="button" class="button" id="arte-nuevo">Empezar de nuevo</button></div>';const r=document.querySelector('.sorteo-result');r.appendChild(d);return d})();
 const showDraw=v=>{draw.style.display=v?'':'none'};
-const askContinue=()=>{decision.hidden=false;draw.disabled=true;showDraw(false);draw.querySelector('span').textContent='Elegí cómo seguir';setTimeout(()=>{try{decision.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},350);roundLabel.textContent='INTENTO '+(idx+1)+' DE 3 · ELEGÍ CÓMO SEGUIR'};
+const askContinue=()=>{decision.hidden=false;draw.disabled=true;showDraw(false);const drawn=results[idx-1],expected=SERIE[idx-1],next=SERIE[idx],left=3-idx;status.innerHTML=`<span class="drawn-line">Salió el <strong>${drawn}</strong> y tenía que salir el <strong>${expected}</strong>. Leé el mensaje de la bolilla que te salió.</span><span class="next-number-label">Siguiente número</span><strong class="next-number">${next}</strong><span class="attempts-left">${left===1?'Te queda 1 intento.':'Te quedan '+left+' intentos.'}</span>`;setTimeout(()=>{try{decision.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},350);roundLabel.textContent='INTENTO '+(idx+1)+' DE 3'};
 $('arte-nuevo').addEventListener('click',()=>{
   ev('restart',{});resetSerie();try{localStorage.removeItem(SKEY)}catch(e){}
   machine.classList.remove('is-winner');decision.hidden=true;showDraw(true);
@@ -1370,6 +1385,22 @@ reset();
 window.addEventListener('load',()=>{if(!busy)reset()});
 if('ResizeObserver' in window){let w0=drum.clientWidth;new ResizeObserver(()=>{if(busy||drum.clientWidth===w0)return;w0=drum.clientWidth;reset()}).observe(drum)}
 
+const NKEY='panterasama_sorteo_serie_v1';
+const useSerie=a=>{if(!Array.isArray(a)||a.length!==3||new Set(a).size!==3||!a.every(n=>RANGE.includes(n)))return;a.forEach((n,i)=>{SERIE[i]=n;slots[i].querySelector('.serie-target').textContent=n})};
+const saved=lsGet(SKEY,null);
+useSerie(saved&&saved.results&&saved.results.length?saved.serie||SERIE.slice():lsGet(NKEY,null));
+const list=document.getElementById('arte-serie');
+list.insertAdjacentHTML('afterend','<div id="arte-elegir"><button type="button" class="pk-open" aria-expanded="false" aria-controls="arte-picker">Elegir mis números</button><div id="arte-picker" hidden><p class="pk-help" aria-live="polite"></p><div class="pk-grid" role="group" aria-label="Números del 01 al '+MAX+'">'+RANGE.map(n=>'<button type="button" data-n="'+n+'" aria-pressed="false">'+n+'</button>').join('')+'</div><button type="button" class="pk-random">Elegir al azar</button></div></div>');
+const box=$('arte-elegir'),open=box.querySelector('.pk-open'),panel=$('arte-picker'),help=box.querySelector('.pk-help');
+let chosen=[];
+const paintPick=()=>{help.textContent=(results.length&&chosen.length===0?'Al cambiar tus números la jugada empieza de nuevo. ':'')+'Tocá el número para el intento '+(chosen.length+1)+' de 3.';panel.querySelectorAll('[data-n]').forEach(b=>{const on=chosen.includes(b.dataset.n);b.setAttribute('aria-pressed',on);b.disabled=on})};
+const showPicker=v=>{panel.hidden=!v;open.setAttribute('aria-expanded',v);open.textContent=v?'Cancelar':openLabel();draw.style.visibility=v?'hidden':'';if(v){chosen=[];paintPick()}};
+const locked_=()=>busy;
+const openLabel=()=>results.length?'Cambiar mis números':'Elegir mis números';
+const syncPick=()=>{const l=locked_();if(l&&!panel.hidden)showPicker(false);open.disabled=l;open.textContent=l?'Números fijos mientras gira':panel.hidden?openLabel():'Cancelar'};
+const apply=a=>{if(locked_())return;resetSerie();over=true;try{localStorage.removeItem(SKEY)}catch(e){}machine.classList.remove('is-winner');useSerie(a);lsSet(NKEY,a);view(0);showPicker(false);draw.disabled=false;draw.querySelector('span').textContent='Hacer girar el bolillero';setLabel('LISTA PARA JUGAR');status.textContent='Tu serie es '+a.join(' · ')+'. En el primer intento tiene que salir el '+a[0]+'.'};
+open.addEventListener('click',()=>showPicker(panel.hidden));
+panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.className==='pk-random'){apply(RANGE.slice().sort(()=>Math.random()-.5).slice(0,3));return}chosen.push(b.dataset.n);if(chosen.length===3)apply(chosen.slice());else paintPick()});
 slots.forEach((sl,i)=>{sl.querySelector('.serie-target').textContent=SERIE[i]});
 slots.forEach((sl,i)=>sl.querySelector('.serie-btn').addEventListener('click',()=>view(i)));
 resetSerie();over=true;setLabel('LISTA PARA JUGAR');
@@ -1393,13 +1424,15 @@ status.textContent='Tenés 3 intentos. En el primero tiene que salir el '+SERIE[
   if(prizeId)paintPrizeNote();
   if(!over&&hits<results.length)askContinue();
 })();
+syncPick();
+document.addEventListener('ps:sorteo',syncPick);
 claimPrizes();
 document.addEventListener('ch:authchange',claimPrizes);
-window.PSSorteo={isBusy:()=>busy,lect:LECT,max:MAX,serie:SERIE.slice()};
+window.PSSorteo={isBusy:()=>busy,lect:LECT,max:MAX,serie:SERIE};
 draw.addEventListener('click',()=>{
   if(busy)return;
   if(over){resetSerie();try{localStorage.removeItem(SKEY)}catch(e){}machine.classList.remove('is-winner')}
-  busy=true;round++;draw.disabled=true;
+  busy=true;round++;draw.disabled=true;syncPick();
   draw.querySelector('span').textContent='El bolillero está girando…';
   msg.hidden=true;
   const sl=slots[idx];sl.classList.add('is-spin');sl.querySelector('.serie-drawn').textContent='…';
@@ -1758,7 +1791,7 @@ body#ps .reality-ad>.button{align-self:center;justify-self:end;white-space:nowra
         var txt="Hola, quiero reservar la pieza S/N · "+num+" de la colección Surrealismo (pequeño formato, "+PRECIO+"). ¿Sigue disponible?";
         var label=ok?"Reservar esta pieza":(p.e==="reservada"?"Reservada":"Vendida");
         var btn=ok?'<a class="buy" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+WA+'?text='+encodeURIComponent(txt)+'">'+label+' ↗</a>':'<span class="buy">'+label+'</span>';
-        return '<article class="tn-piece'+(ok?'':' off')+'"><div class="ph"><img src="surrealismo-+p.n+'.jpg" alt="S/N '+num+': '+p.t+', grafito y color sobre papel, enmarcada" loading="lazy"></div><div class="info"><h4>S/N · '+num+'</h4><small>'+p.t+'<br>21 × 29,7 cm · enmarcada</small>'+btn+'</div></article>';
+        return '<article class="tn-piece'+(ok?'':' off')+'"><div class="ph"><img src="surrealismo-'+p.n+'.jpg" alt="S/N '+num+': '+p.t+', grafito y color sobre papel, enmarcada" loading="lazy"></div><div class="info"><h4>S/N · '+num+'</h4><small>'+p.t+'<br>21 × 29,7 cm · enmarcada</small>'+btn+'</div></article>';
       }).join("");
       html+='<aside class="tn-note"><div><b>Cómo se reserva</b>Escribinos por la pieza que elegiste. La guardamos 48 horas mientras se acredita el pago completo.</div><div><b>Entrega</b>Retiro sin cargo en Galería Las Vegas, Av. Cabildo 2230. Envío al resto del país: se cotiza y se suma al valor.</div><a href="pequeno-formato-surrealismo.pdf" download="Coleccion-Surrealismo-Pequeno-Formato-PanteraSama.pdf">Descargar catálogo en PDF ↓</a></aside>';
       grid.innerHTML=html;
@@ -3673,5 +3706,195 @@ $$('.pj-sheet li button').forEach(b=>b.addEventListener('click',()=>{close();go(
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 paint();update();
 })();</script>
+<style id="sorteo-ux-controls">
+/* Mantiene la acción junto a la serie y su resultado, antes de la lectura opcional. */
+#sorteo-arte .sorteo-play{display:flex;flex-direction:column;align-items:stretch}
+#sorteo-arte .sorteo-play>.sorteo-step{order:0}
+#sorteo-arte .sorteo-play>h3{order:1}
+#sorteo-arte .sorteo-play>.sorteo-help{order:2}
+#sorteo-arte #arte-serie{order:3}
+#sorteo-arte #arte-sortear{order:4;display:flex;align-items:center;min-height:56px;margin:16px 0 0;padding:14px 20px!important;border-radius:14px;text-align:left}
+#sorteo-arte .sorteo-result{order:5;margin-top:10px}
+#sorteo-arte #arte-lectura{order:6;margin-top:12px}
+#sorteo-arte #arte-sortear:focus-visible{outline:3px solid #ff9dcd;outline-offset:3px}
+#sorteo-arte #arte-sortear:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 28px #f02b9140}
+#sorteo-arte .serie-btn{min-height:76px}
+@media(max-width:820px){
+ #sorteo-arte .sorteo-game{gap:14px}
+ #sorteo-arte #arte-sortear{position:sticky;bottom:12px;z-index:8;box-shadow:0 10px 30px #0009,0 4px 20px #f02b9140}
+ #sorteo-arte .serie-btn{min-height:72px}
+}
+@media(max-width:420px){
+ #sorteo-arte #arte-serie{gap:6px}
+ #sorteo-arte .serie-btn{min-height:68px;padding:10px 2px 9px}
+ #sorteo-arte .serie-pos{font-size:9px;letter-spacing:0}
+ #sorteo-arte .serie-target{font-size:clamp(22px,7vw,28px)}
+ #sorteo-arte #arte-sortear{bottom:8px;min-height:54px;padding-inline:15px!important}
+}
+</style>
+
+<style id="sorteo-bolillero-inline">
+#sorteo-arte .sorteo-play{position:relative}
+#sorteo-arte .sorteo-play>.bolillero-stage{order:4;align-self:flex-start;width:92px;min-height:82px;height:82px;margin:12px 0 -2px;overflow:visible;border-radius:14px;background:radial-gradient(ellipse at 50% 80%,#f02b9133,transparent 70%),#08080a}
+#sorteo-arte .sorteo-play>.bolillero-stage .bolillero{width:92px;height:82px;transform:scale(.34);transform-origin:top left}
+#sorteo-arte .sorteo-play>.sorteo-caption{order:4;margin:0!important;align-self:flex-start;width:92px;font-size:8px;line-height:1.35;letter-spacing:.02em}
+#sorteo-arte #arte-sortear{order:5;margin-top:-76px}
+#sorteo-arte .sorteo-play>.sorteo-result{order:6}
+#sorteo-arte #arte-lectura{order:7}
+@media(max-width:820px){
+ #sorteo-arte .sorteo-play>.bolillero-stage{margin-top:14px}
+ #sorteo-arte .sorteo-play>.sorteo-caption{display:none}
+ #sorteo-arte #arte-sortear{margin-top:-74px;margin-left:104px;width:calc(100% - 104px);min-height:68px}
+}
+@media(max-width:420px){
+ #sorteo-arte .sorteo-play>.bolillero-stage{width:78px;height:76px;min-height:76px}
+ #sorteo-arte .sorteo-play>.bolillero-stage .bolillero{transform:scale(.29)}
+ #sorteo-arte #arte-sortear{margin-top:-68px;margin-left:88px;width:calc(100% - 88px);min-height:60px}
+}
+#sorteo-arte .sorteo-game{grid-template-columns:minmax(0,1fr)}
+#sorteo-arte .sorteo-connector,#sorteo-arte .sorteo-machine{display:none}
+</style>
+<script id="sorteo-move-bolillero">(()=>{const play=document.querySelector("#sorteo-arte .sorteo-play"),stage=document.querySelector("#sorteo-arte .sorteo-machine .bolillero-stage"),caption=document.querySelector("#sorteo-arte .sorteo-machine .sorteo-caption"),button=document.getElementById("arte-sortear"),message=document.getElementById("arte-mensaje"),decision=document.getElementById("arte-decision");if(!play||!stage||!button)return;const outcome=document.createElement("div");outcome.className="sorteo-animation-result";outcome.setAttribute("aria-label","Bolillero y resultado del sorteo");play.insertBefore(outcome,button);outcome.append(stage);if(caption)outcome.append(caption);if(message)outcome.append(message);if(decision)play.append(decision)})();</script>
+
+
+<style id="sorteo-bolillero-physics-fix">
+#sorteo-arte .sorteo-play>.bolillero-stage{overflow:hidden}
+#sorteo-arte .sorteo-play>.bolillero-stage #arte-bolillero{width:420px!important;max-width:none;height:260px!important;transform:scale(.22)!important;transform-origin:top left!important}
+@media(max-width:420px){#sorteo-arte .sorteo-play>.bolillero-stage #arte-bolillero{transform:scale(.185)!important}}
+</style>
+<style id="sorteo-bolillero-original-size">
+#sorteo-arte .sorteo-play>.bolillero-stage{width:min(100%,420px);height:270px;min-height:270px;align-self:center;margin:18px 0 0;overflow:hidden}
+#sorteo-arte .sorteo-play>.bolillero-stage #arte-bolillero{width:min(100%,420px)!important;max-width:420px;height:260px!important;transform:none!important;transform-origin:center!important}
+#sorteo-arte .sorteo-play>.sorteo-caption{display:block;width:100%;margin:8px 0 0!important;font-size:10px;letter-spacing:.06em}
+#sorteo-arte #arte-sortear{position:relative;bottom:auto;z-index:auto;order:5;width:100%;min-height:56px;margin:16px 0 0!important;padding:14px 20px!important}
+@media(max-width:820px){
+ #sorteo-arte .sorteo-play>.bolillero-stage{width:100%;height:270px;min-height:270px;margin-top:16px}
+ #sorteo-arte .sorteo-play>.bolillero-stage #arte-bolillero{width:min(100%,420px)!important;height:260px!important}
+ #sorteo-arte .sorteo-play>.sorteo-caption{display:block}
+ #sorteo-arte #arte-sortear{width:100%;min-height:60px;margin-top:16px!important}
+}
+</style><style id="sorteo-reading-popup-status">
+#sorteo-arte #arte-lectura[hidden]{display:none!important}
+#sorteo-arte #arte-lectura[role="dialog"]{position:fixed;z-index:10020;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 36px);overflow:auto;margin:0;padding:28px 24px 22px;border:1px solid #f02b9166;border-radius:20px;background:linear-gradient(145deg,#211923,#0d0d10);box-shadow:0 0 0 100vmax #050308d9,0 24px 80px #000b;color:#f8f5fa}
+#sorteo-arte #arte-lectura .reading-close{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff20;border-radius:50%;background:#ffffff0b;color:#fff;font-size:25px;cursor:pointer}
+#sorteo-arte #arte-lectura .lect-head{padding-right:42px;align-items:center}
+#sorteo-arte #arte-lectura .lect-num{font-size:24px}
+#sorteo-arte #arte-lectura .lect-title{font-size:22px}
+#sorteo-arte #arte-lectura .lect-mudra{margin-top:12px}
+#sorteo-arte #arte-resultado{display:grid;gap:8px}
+#sorteo-arte #arte-resultado .drawn-line{line-height:1.55}
+#sorteo-arte #arte-resultado .drawn-line strong{color:#ff9dcd;font-family:'DM Mono',monospace}
+#sorteo-arte #arte-resultado .next-number-label{margin-top:7px;color:#bcb6c2;font:500 10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase}
+#sorteo-arte #arte-resultado .next-number{color:#fff;font:700 clamp(30px,7vw,42px)/1 'DM Mono',monospace;letter-spacing:.04em}
+#sorteo-arte #arte-resultado .attempts-left{color:#aaa6b0;font-size:12px}
+#sorteo-arte #arte-decision{margin-top:12px;padding-top:12px}
+#sorteo-arte #arte-decision .dec-text{margin-bottom:10px}
+#sorteo-arte #arte-decision .dec-btns{gap:8px}
+#sorteo-arte #arte-decision .button{min-height:46px}
+@media(max-width:480px){#sorteo-arte #arte-lectura[role="dialog"]{padding:26px 19px 20px}#sorteo-arte #arte-decision .dec-btns{flex-direction:column}#sorteo-arte #arte-decision .button{width:100%}}
+</style>
+<script id="sorteo-reading-popup-controls">(()=>{const panel=document.getElementById('arte-lectura'),slots=[...document.querySelectorAll('#arte-serie .serie-btn')];if(!panel)return;panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Significado del número');const home=document.createComment('arte-lectura');panel.before(home);const backdrop=document.createElement('div');backdrop.className='reading-backdrop';backdrop.hidden=true;document.body.appendChild(backdrop);const close=document.createElement('button');close.type='button';close.className='reading-close';close.setAttribute('aria-label','Cerrar significado');close.textContent='×';panel.prepend(close);let opener=null;const hide=()=>{panel.hidden=true;backdrop.hidden=true;home.after(panel);document.body.style.overflow='';if(opener)opener.focus({preventScroll:true})};close.addEventListener('click',hide);backdrop.addEventListener('click',hide);slots.forEach(button=>button.addEventListener('click',()=>{opener=button;document.body.appendChild(panel);panel.hidden=false;backdrop.hidden=false;panel.setAttribute('aria-label','Significado del '+panel.querySelector('.lect-num').textContent);document.body.style.overflow='hidden';close.focus({preventScroll:true})}));panel.addEventListener('click',event=>{if(event.target===panel)hide()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)hide()})})();</script><style id="sorteo-final-spacing">
+#sorteo-arte #arte-resultado{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#sorteo-arte #arte-resultado .drawn-line{display:block;line-height:1.6}
+#sorteo-arte #arte-resultado .next-number-label{display:block;margin-top:7px}
+#sorteo-arte #arte-resultado .next-number{display:block;margin-top:-3px;line-height:1.1}
+#sorteo-arte #arte-resultado .attempts-left{display:block;margin-top:2px}
+#sorteo-arte #arte-mensaje{order:6;width:100%;margin-top:14px}
+#sorteo-arte #arte-decision{order:7;width:100%;margin-top:12px}
+#sorteo-arte #arte-decision .dec-text{display:none}
+#sorteo-arte #arte-lectura{order:8}
+#sorteo-arte #arte-resultado .next-number-label::after{content:":"}
+</style><style id="sorteo-outcome-responsive">
+#sorteo-arte .sorteo-animation-result{order:4;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);grid-template-rows:auto 1fr;align-items:center;gap:0 22px;width:100%;margin-top:18px}
+#sorteo-arte .sorteo-animation-result>.bolillero-stage{grid-column:1;grid-row:1;width:min(100%,420px);height:270px;min-height:270px;justify-self:center;margin:0}
+#sorteo-arte .sorteo-animation-result>.bolillero-stage #arte-bolillero{width:min(100%,420px)!important;max-width:420px;height:260px!important;transform:none!important;transform-origin:center!important}
+#sorteo-arte .sorteo-animation-result>.sorteo-caption{grid-column:1;grid-row:2;width:100%;margin:8px 0 0!important;font-size:10px}
+#sorteo-arte .sorteo-animation-result>#arte-mensaje{grid-column:2;grid-row:1/span 2;align-self:center;width:100%;margin:0}
+@media(max-width:820px){
+ #sorteo-arte .sorteo-animation-result{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:0;margin-top:16px}
+ #sorteo-arte .sorteo-animation-result>.bolillero-stage{grid-column:1;grid-row:1;width:min(100%,420px);height:270px;min-height:270px}
+ #sorteo-arte .sorteo-animation-result>.sorteo-caption{grid-column:1;grid-row:2;margin-top:8px!important}
+ #sorteo-arte .sorteo-animation-result>#arte-mensaje{grid-column:1;grid-row:3;margin-top:14px}
+}
+</style><style id="sorteo-status-contrast">
+#sorteo-arte #arte-resultado{color:#fff!important;border-color:#ffffff38;background:#17131a}
+#sorteo-arte #arte-resultado .drawn-line{color:#faf8fc!important}
+#sorteo-arte #arte-resultado .drawn-line strong{color:#ff8bc5!important}
+#sorteo-arte #arte-resultado .next-number-label{color:#ff9dcd!important;font-weight:700;letter-spacing:.13em}
+#sorteo-arte #arte-resultado .next-number{color:#fff!important;text-shadow:0 0 18px #f02b9166}
+#sorteo-arte #arte-resultado .attempts-left{color:#e8e4ec!important}
+</style><style id="sorteo-layout-final">
+#sorteo-arte .sorteo-play>.sorteo-step{display:none}
+#sorteo-arte .sorteo-play .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;order:4;width:100%;margin-top:18px}
+#sorteo-arte .bx>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+#sorteo-arte .bx .bolillero-stage{width:100%;height:270px;min-height:270px;margin:0;overflow:hidden}
+#sorteo-arte .bx #arte-bolillero{width:min(100%,420px)!important;height:260px!important;transform:none!important}
+#sorteo-arte .bx .sorteo-caption{display:none}
+#sorteo-arte .bx :is(#arte-sortear,#arte-mensaje,#arte-decision,.sorteo-result){width:100%;margin:0!important}
+#sorteo-arte .bx #arte-decision{padding:0;border:0}
+#sorteo-arte .bx #arte-decision .dec-btns{display:flex;flex-direction:row;gap:8px;margin:0}
+#sorteo-arte .bx #arte-decision .button{flex:1;width:auto;min-height:52px;padding:10px 12px}
+#sorteo-arte .bx #arte-resultado{gap:4px;margin-bottom:0}
+#sorteo-arte .bx #arte-resultado :is(.next-number-label,.next-number){display:inline;margin:0;font-size:13px;letter-spacing:0;text-shadow:none}
+body#ps #sorteo-arte .bx #arte-nuevo{background:transparent!important;color:#fff!important;border:1px solid #ffffff55!important;box-shadow:none}
+@media(max-width:820px){
+ #sorteo-arte .sorteo-game{padding:16px 14px}
+ #sorteo-arte .sorteo-play h3{margin:0 0 4px}
+ #sorteo-arte .sorteo-play .sorteo-help{margin:0 0 10px;font-size:13px;line-height:1.45}
+ #sorteo-arte .serie{margin-top:0;margin-bottom:0}
+ #sorteo-arte .serie-btn{padding-top:8px;padding-bottom:6px}
+ #sorteo-arte .sorteo-play .bx{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+ #sorteo-arte .bx>div{gap:10px}
+ #sorteo-arte .bx .bolillero-stage{height:220px;min-height:220px}
+ #sorteo-arte .bx #arte-bolillero{height:212px!important}
+}
+</style>
+<script id="sorteo-layout-final-js">(()=>{const play=document.querySelector('#sorteo-arte .sorteo-play'),$=s=>play&&play.querySelector(s);if(!play)return;
+const stage=$('.bolillero-stage'),draw=$('#arte-sortear');if(!stage||!draw)return;
+const box=document.createElement('div'),a=document.createElement('div'),b=document.createElement('div');box.className='bx';box.append(a,b);
+(stage.closest('.sorteo-animation-result')||stage).before(box);
+const old=$('.sorteo-animation-result');
+[stage,draw,$('#arte-decision')].forEach(e=>e&&a.append(e));
+[$('.sorteo-result'),$('#arte-mensaje')].forEach(e=>e&&b.append(e));
+if(old)old.remove();})();</script>
+<style id="sorteo-elegir-numeros">
+#sorteo-arte #arte-elegir{order:3;width:100%;margin-top:10px}
+#sorteo-arte #arte-elegir button{font:inherit;color:#fff;background:transparent;border:1px solid #ffffff40;border-radius:10px;min-height:44px;cursor:pointer}
+#sorteo-arte #arte-elegir :is(.pk-open,.pk-random){padding:8px 16px;font-size:13px;font-weight:700}
+#sorteo-arte #arte-elegir button:disabled{opacity:.45;cursor:default}
+#sorteo-arte #arte-picker[hidden]{display:none}
+#sorteo-arte .pk-help{margin:10px 0 8px;font-size:13px;color:#fff!important;opacity:1!important}
+#sorteo-arte .pk-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#sorteo-arte #arte-elegir [aria-pressed="true"]{background:#f02b91;opacity:1}
+@media(max-width:820px){#sorteo-arte .pk-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<style id="modales-fondo-solido">
+body#ps #sorteo-arte #arte-lectura[role="dialog"]{background:#17121b!important;border:1px solid #f02b9180!important;box-shadow:0 0 0 100vmax rgba(5,3,8,.92),0 24px 80px #000b!important;opacity:1!important}
+body#ps .pse-overlay,.pse-overlay{background:rgba(5,3,8,.92)!important}
+body .pse-dialog{background-color:#141116!important}
+body .game-guide-popover,body .pj-sheet ol{background-color:#141116!important}
+body :is(.m.modal,#modal-customization,#modal-alchemy,.ch-modal){background:rgba(5,3,8,.92)!important}
+body:has(#arte-lectura[role="dialog"]:not([hidden]),.pse-overlay,#modal-customization:not(.hidden),#modal-alchemy:not(.hidden),.ch-modal:not(.hidden)) :is(.pse-pill,#ps-jump){visibility:hidden!important}
+</style>
+<style id="modales-opacos">
+/* Todos los modales: fondo oscuro 100% opaco, sin transparencia ni desenfoque del contenido de atrás */
+body .m,body #modal-customization,body #modal-alchemy,body .modal,body .ch-modal,body .pse-overlay,body .pj-sheet>div,body .reading-backdrop{background:#07050b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1}
+body .pse-overlay{opacity:0}
+body .pse-overlay.on{opacity:1}
+body .gal-ov{background:#07050b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body .m-card,body .m-head,body .ch-modal-card,body .pse-dialog,body .game-guide-popover,body .pj-sheet ol{background-color:#141116!important;opacity:1!important}
+body .gal{background:#101012!important}
+/* Popup de lectura del número (se mueve a <body> al abrir) */
+.reading-backdrop{position:fixed;inset:0;z-index:10059}
+.reading-backdrop[hidden]{display:none!important}
+body#ps>#arte-lectura[role="dialog"]{position:fixed!important;z-index:10060!important;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 36px);overflow:auto;margin:0!important;padding:28px 24px 22px;border:1px solid #f02b9180!important;border-radius:20px;background:#17121b!important;color:#f8f5fa;box-shadow:0 24px 80px #000c!important;opacity:1!important}
+body#ps>#arte-lectura[hidden]{display:none!important}
+#arte-lectura .reading-close{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff20;border-radius:50%;background:#ffffff0b;color:#fff;font-size:25px;cursor:pointer}
+#arte-lectura .lect-head{padding-right:42px;align-items:center}
+#arte-lectura .lect-num{font-size:24px}
+#arte-lectura .lect-title{font-size:22px}
+#arte-lectura .lect-mudra{margin-top:12px}
+@media(max-width:480px){body#ps>#arte-lectura[role="dialog"]{padding:26px 19px 20px}}
+</style>
 </body>
 </html>
