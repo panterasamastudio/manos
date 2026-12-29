@@ -193,7 +193,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       <a class="btn primary" href="index.html#simulador">Crear mi primer croquis</a></div>`;return}
     box.innerHTML='<div class="sketches">'+list.map(i=>`<article class="order"><img src="${escapeHtml(i.image)}" alt="${escapeHtml(i.title)}">
       <strong>${escapeHtml(i.title)}</strong><p class="hint">${escapeHtml(i.date)}</p>
-      <div class="acts">${i.stateAvailable?`<button type="button" class="btn primary" data-edit="${escapeHtml(i.id)}">Retomar edición</button>`:`<span class="hint">Solo quedó la imagen guardada.</span>`}<a class="btn" target="_blank" rel="noopener" href="${escapeHtml(waLink("Quiero encargar mi croquis \""+i.title+"\". Ya descargué la imagen para enviarla."))}">Encargar</a><a class="btn" href="${escapeHtml(i.image)}" download="croquis-${escapeHtml(i.id)}.png">Descargar imagen</a><button type="button" class="btn" data-stl="${escapeHtml(i.id)}">Descargar 3D (STL)</button>${i.stateAvailable?`<button type="button" class="btn" data-ply="${escapeHtml(i.id)}">3D con colores (PLY)</button>`:""}</div></article>`).join("")+'</div><div class="acts"><a class="btn" href="index.html#simulador">Crear otro croquis</a></div>';
+      <div class="acts">${i.stateAvailable?`<button type="button" class="btn primary" data-edit="${escapeHtml(i.id)}">Retomar edición</button>`:`<span class="hint">Solo quedó la imagen guardada.</span>`}<a class="btn" target="_blank" rel="noopener" href="${escapeHtml(waLink("Quiero encargar mi croquis \""+i.title+"\". Ya descargué la imagen para enviarla."))}">Encargar</a><a class="btn" href="${escapeHtml(i.image)}" download="croquis-${escapeHtml(i.id)}.png">Descargar imagen</a><button type="button" class="btn" data-stl="${escapeHtml(i.id)}">Descargar 3D (STL)</button>${i.stateAvailable?`<button type="button" class="btn" data-ply="${escapeHtml(i.id)}">3D con colores (GLB)</button>`:""}</div></article>`).join("")+'</div><div class="acts"><a class="btn" href="index.html#simulador">Crear otro croquis</a></div>';
     box.querySelectorAll("[data-stl],[data-ply]").forEach(b=>b.onclick=()=>downloadSTL(b));
     box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openStudio(b.dataset.edit));
   }
@@ -311,6 +311,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       }
       if(local){
         const mat=[].concat(node.material)[0]; let color=[mat.color.r,mat.color.g,mat.color.b];
+        if(hand.has(node)&&o.clay!=null)color=[(o.clay>>16&255)/255,(o.clay>>8&255)/255,(o.clay&255)/255];
         const img=mat.map&&mat.map.image; // lienzo con trama: se toma el color de su centro
         if(img?.getContext){const px=img.getContext("2d").getImageData(img.width>>1,img.height>>1,1,1).data;color=[px[0]/255,px[1]/255,px[2]/255]}
         for(let i=0;i<local.length;i+=9){
@@ -325,7 +326,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     return{pos,col};
   }
   // Abre el taller oculto, restaura el croquis y lee la escena armada.
-  async function artworkFromStudio(id){
+  async function artworkFromStudio(id,state){
     const frame=document.createElement("iframe");
     frame.style.cssText="position:fixed;left:-10000px;top:0;width:1100px;height:800px;border:0";
     frame.setAttribute("aria-hidden","true"); frame.src="index.html#simulador"; document.body.appendChild(frame);
@@ -336,19 +337,41 @@ document.addEventListener("DOMContentLoaded",()=>{
       await wait(()=>!frame.contentDocument.getElementById("modal-customization").classList.contains("hidden"));
       const w=frame.contentWindow;
       const o=w.eval("({scene:scene,hand:handMeshGroup,clip:emergenceClipPlane,roots:[pedestalArtworkGroup,wallArtworkGroup,wallCanvasFrame]})");
+      // El taller, al restaurar, pisa el tono elegido con los botones (Gres, Porcelana)
+      // si en Personalizar quedó el terracota por defecto: en ese caso vale el del botón.
+      const picked=(state.customization?.["custom-hand-color"]||"#b06c4d").toLowerCase();
+      o.clay=picked==="#b06c4d"?state.currentClayColor:null;
       return collectArtwork(o,w.THREE);
     }finally{frame.remove()}
   }
-  // PLY: a diferencia del STL, guarda los colores elegidos.
-  function writePLY({pos,col}){
-    const b=writeSTL(pos), stl=new DataView(b), n=col.length;
-    const out=["ply","format ascii 1.0","element vertex "+n*3,"property float x","property float y","property float z","property uchar red","property uchar green","property uchar blue","element face "+n,"property list uchar int vertex_indices","end_header"];
-    for(let t=0;t<n;t++){
-      const rgb=col[t].map(c=>Math.round(c*255)).join(" ");
-      for(let j=1;j<4;j++){const at=84+t*50+j*12;out.push([0,4,8].map(k=>stl.getFloat32(at+k,true).toFixed(3)).join(" ")+" "+rgb)}
-    }
-    for(let t=0;t<n;t++)out.push("3 "+t*3+" "+(t*3+1)+" "+(t*3+2));
-    return out.join("\n")+"\n";
+  // GLB: a diferencia del STL, guarda los colores elegidos y los visores los muestran directamente.
+  function writeGLB({pos,col}){
+    const min=[Infinity,Infinity,Infinity], max=[-Infinity,-Infinity,-Infinity];
+    pos.forEach((v,i)=>{const k=i%3;if(v<min[k])min[k]=v;if(v>max[k])max[k]=v});
+    const scale=.15/Math.max(max[0]-min[0],max[1]-min[1],max[2]-min[2]); // glTF mide en metros
+    const groups=new Map();
+    col.forEach((c,t)=>{const k=c.join();if(!groups.has(k))groups.set(k,{c,v:[]});for(let i=t*9;i<t*9+9;i++)groups.get(k).v.push(pos[i]*scale)});
+    const lin=c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);
+    const json={asset:{version:"2.0"},scene:0,scenes:[{nodes:[0]}],nodes:[{mesh:0}],meshes:[{primitives:[]}],materials:[],accessors:[],bufferViews:[],buffers:[{byteLength:0}]};
+    const chunks=[]; let offset=0;
+    [...groups.values()].forEach(({c,v},n)=>{
+      const data=new Float32Array(v), lo=[Infinity,Infinity,Infinity], hi=[-Infinity,-Infinity,-Infinity];
+      data.forEach((x,i)=>{const k=i%3;if(x<lo[k])lo[k]=x;if(x>hi[k])hi[k]=x});
+      json.bufferViews.push({buffer:0,byteOffset:offset,byteLength:data.byteLength,target:34962});
+      json.accessors.push({bufferView:n,componentType:5126,count:data.length/3,type:"VEC3",min:lo,max:hi});
+      json.materials.push({doubleSided:true,pbrMetallicRoughness:{baseColorFactor:[...c.map(lin),1],metallicFactor:0,roughnessFactor:.9}});
+      json.meshes[0].primitives.push({attributes:{POSITION:n},material:n});
+      chunks.push(data); offset+=data.byteLength;
+    });
+    json.buffers[0].byteLength=offset;
+    let text=new TextEncoder().encode(JSON.stringify(json));
+    const pad=(4-text.length%4)%4, total=12+8+text.length+pad+8+offset;
+    const out=new Uint8Array(total), view=new DataView(out.buffer);
+    [0x46546C67,2,total,text.length+pad,0x4E4F534A].forEach((x,i)=>view.setUint32(i*4,x,true));
+    out.set(text,20); out.fill(32,20+text.length,20+text.length+pad);
+    let at=20+text.length+pad; view.setUint32(at,offset,true); view.setUint32(at+4,0x004E4942,true); at+=8;
+    chunks.forEach(d=>{out.set(new Uint8Array(d.buffer),at);at+=d.byteLength});
+    return out.buffer;
   }
   function writeSTL(pos){
     const min=[Infinity,Infinity,Infinity], max=[-Infinity,-Infinity,-Infinity];
@@ -369,7 +392,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const id=btn.dataset.stl||btn.dataset.ply, color=!!btn.dataset.ply;
       const state=await readState(id).catch(()=>null);
       let art=null;
-      if(state)art=await artworkFromStudio(id).catch(e=>{console.warn(e);return null});
+      if(state)art=await artworkFromStudio(id,state).catch(e=>{console.warn(e);return null});
       if(!window.THREE)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
       let pos=art?.pos||[];
       if(!pos.length){
@@ -385,9 +408,9 @@ document.addEventListener("DOMContentLoaded",()=>{
         alert("Este croquis no tiene el volumen guardado: se descarga como una placa en relieve hecha a partir de su imagen.");
       }
       if(color&&!art?.pos.length){alert("Los colores solo se pueden exportar cuando se arma la obra completa. Probá con STL.");return}
-      const stl=color?writePLY(art):writeSTL(pos);
+      const stl=color?writeGLB(art):writeSTL(pos);
       const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([stl],{type:"model/stl"}));
-      a.download="croquis-"+id+(color?".ply":".stl"); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      a.download="croquis-"+id+(color?".glb":".stl"); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     }catch(e){console.warn(e);alert("No se pudo generar el archivo 3D. Revisá la conexión y probá de nuevo.")}
     finally{btn.disabled=false;btn.textContent=label}
   }
