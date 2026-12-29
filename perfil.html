@@ -337,4 +337,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   // "Ingresar" después de elegir la cuenta de Gmail, porque nada volvía a
   // llamar a render().
   document.addEventListener("ch:authchange", render);
-  window.addEventListener("storage",()=>{if(ClayHandAuth.getUser()){renderS
+  window.addEventListener("storage",()=>{if(ClayHandAuth.getUser()){renderSketches();renderReading()}});
+  render();
+  // Los enlaces #croquis y #blog se acomodan una vez que el perfil está visible.
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});
+</script>
+</body>
+</html>
