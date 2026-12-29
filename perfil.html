@@ -282,10 +282,11 @@ document.addEventListener("DOMContentLoaded",()=>{
       const delivery=o.estimatedDelivery?new Date(o.estimatedDelivery).toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}):"Se calcula al confirmar el pago";
       const tracking=o.trackingNumber||"Pendiente de asignación";
       const closed=o.status==="cancelled"||o.status==="cancel_requested";
-      const pending=o.paymentStatus!=="approved"&&!closed;
+      const pending=o.paymentStatus!=="approved"&&o.status!=="delivered"&&!closed;
       const ref="pedido "+o.id+" ("+(o.design||"ClayHand 3D")+")";
-      const status=o.status==="cancelled"?"Cancelado":o.paymentStatus==="approved"&&!closed?"Pago confirmado":o.status==="cancel_requested"?"Cancelación solicitada":"Esperando pago";
-      const canCancel=o.paymentStatus==="approved" && o.status!=="cancel_requested" && o.status!=="cancelled";
+      // Estados que se marcan a mano en el pedido: status "delivered" o paymentStatus "deposit" / "approved".
+      const status=o.status==="cancelled"?"Cancelado":o.status==="cancel_requested"?"Cancelación solicitada":o.status==="delivered"?"Entregado":o.paymentStatus==="approved"?"Pagado":o.paymentStatus==="deposit"?"Seña pagada":"Esperando pago";
+      const canCancel=["approved","deposit"].includes(o.paymentStatus) && o.status!=="delivered" && o.status!=="cancel_requested" && o.status!=="cancelled";
       return `<article class="order">
         <div class="order-head"><strong>${escapeHtml(o.design||"ClayHand 3D")}</strong><span class="badge">${status}</span></div>
         <div class="timeline">
@@ -336,11 +337,4 @@ document.addEventListener("DOMContentLoaded",()=>{
   // "Ingresar" después de elegir la cuenta de Gmail, porque nada volvía a
   // llamar a render().
   document.addEventListener("ch:authchange", render);
-  window.addEventListener("storage",()=>{if(ClayHandAuth.getUser()){renderSketches();renderReading()}});
-  render();
-  // Los enlaces #croquis y #blog se acomodan una vez que el perfil está visible.
-  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
-});
-</script>
-</body>
-</html>
+  window.addEventListener("storage",()=>{if(ClayHandAuth.getUser()){renderS
