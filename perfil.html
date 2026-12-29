@@ -193,8 +193,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       <a class="btn primary" href="index.html#simulador">Crear mi primer croquis</a></div>`;return}
     box.innerHTML='<div class="sketches">'+list.map(i=>`<article class="order"><img src="${escapeHtml(i.image)}" alt="${escapeHtml(i.title)}">
       <strong>${escapeHtml(i.title)}</strong><p class="hint">${escapeHtml(i.date)}</p>
-      <div class="acts">${i.stateAvailable?`<button type="button" class="btn primary" data-edit="${escapeHtml(i.id)}">Retomar edición</button>`:`<span class="hint">Solo quedó la imagen guardada.</span>`}<a class="btn" target="_blank" rel="noopener" href="${escapeHtml(waLink("Quiero encargar mi croquis \""+i.title+"\". Ya descargué la imagen para enviarla."))}">Encargar</a><a class="btn" href="${escapeHtml(i.image)}" download="croquis-${escapeHtml(i.id)}.png">Descargar imagen</a><button type="button" class="btn" data-stl="${escapeHtml(i.id)}">Descargar 3D (STL)</button></div></article>`).join("")+'</div><div class="acts"><a class="btn" href="index.html#simulador">Crear otro croquis</a></div>';
-    box.querySelectorAll("[data-stl]").forEach(b=>b.onclick=()=>downloadSTL(b));
+      <div class="acts">${i.stateAvailable?`<button type="button" class="btn primary" data-edit="${escapeHtml(i.id)}">Retomar edición</button>`:`<span class="hint">Solo quedó la imagen guardada.</span>`}<a class="btn" target="_blank" rel="noopener" href="${escapeHtml(waLink("Quiero encargar mi croquis \""+i.title+"\". Ya descargué la imagen para enviarla."))}">Encargar</a><a class="btn" href="${escapeHtml(i.image)}" download="croquis-${escapeHtml(i.id)}.png">Descargar imagen</a><button type="button" class="btn" data-stl="${escapeHtml(i.id)}">Descargar 3D (STL)</button>${i.stateAvailable?`<button type="button" class="btn" data-ply="${escapeHtml(i.id)}">3D con colores (PLY)</button>`:""}</div></article>`).join("")+'</div><div class="acts"><a class="btn" href="index.html#simulador">Crear otro croquis</a></div>';
+    box.querySelectorAll("[data-stl],[data-ply]").forEach(b=>b.onclick=()=>downloadSTL(b));
     box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openStudio(b.dataset.edit));
   }
   function renderReading(){
@@ -296,6 +296,60 @@ document.addEventListener("DOMContentLoaded",()=>{
     for(let y=0;y<h-1;y++){quad(top(0,y+1),top(0,y),base(0,y),base(0,y+1));quad(top(w-1,y),top(w-1,y+1),base(w-1,y+1),base(w-1,y))}
     return pos;
   }
+  // Obra completa: recorre pedestal o bastidor y mano, tal como los dejó la personalización.
+  function collectArtwork(o,THREE){
+    const pos=[], col=[], v=new THREE.Vector3(), seen=new Set(), hand=new Set();
+    o.scene.updateMatrixWorld(true);
+    o.hand.traverse(n=>hand.add(n));
+    const add=node=>{
+      if(!node.visible||seen.has(node))return; seen.add(node);
+      let local=null;
+      if(node.isImmediateRenderObject&&node.render){
+        const tmp=[]; node.render(m=>{for(let i=0;i<m.count*3;i++)tmp.push(m.positionArray[i])}); local=tmp;
+      }else if(node.isMesh){
+        const g=node.geometry.index?node.geometry.toNonIndexed():node.geometry; local=g.attributes.position.array;
+      }
+      if(local){
+        const mat=[].concat(node.material)[0]; let color=[mat.color.r,mat.color.g,mat.color.b];
+        const img=mat.map&&mat.map.image; // lienzo con trama: se toma el color de su centro
+        if(img?.getContext){const px=img.getContext("2d").getImageData(img.width>>1,img.height>>1,1,1).data;color=[px[0]/255,px[1]/255,px[2]/255]}
+        for(let i=0;i<local.length;i+=9){
+          const tri=[0,3,6].map(k=>v.set(local[i+k],local[i+k+1],local[i+k+2]).applyMatrix4(node.matrixWorld).clone());
+          if(hand.has(node)&&o.clip&&tri.every(q=>o.clip.distanceToPoint(q)<0))continue; // parte oculta dentro del soporte
+          tri.forEach(q=>pos.push(q.x,q.y,q.z)); col.push(color);
+        }
+      }
+      node.children.forEach(add);
+    };
+    o.roots.forEach(r=>{if(r)add(r)});
+    return{pos,col};
+  }
+  // Abre el taller oculto, restaura el croquis y lee la escena armada.
+  async function artworkFromStudio(id){
+    const frame=document.createElement("iframe");
+    frame.style.cssText="position:fixed;left:-10000px;top:0;width:1100px;height:800px;border:0";
+    frame.setAttribute("aria-hidden","true"); frame.src="index.html#simulador"; document.body.appendChild(frame);
+    const wait=async test=>{for(let i=0;i<60;i++){try{const r=test();if(r)return r}catch(e){}await new Promise(ok=>setTimeout(ok,500))}throw new Error("El taller no respondió")};
+    try{
+      const btn=await wait(()=>[...frame.contentDocument.querySelectorAll(".gal-resume:not(:disabled)")].find(b=>b.dataset.resumeId===String(id)));
+      btn.click();
+      await wait(()=>!frame.contentDocument.getElementById("modal-customization").classList.contains("hidden"));
+      const w=frame.contentWindow;
+      const o=w.eval("({scene:scene,hand:handMeshGroup,clip:emergenceClipPlane,roots:[pedestalArtworkGroup,wallArtworkGroup,wallCanvasFrame]})");
+      return collectArtwork(o,w.THREE);
+    }finally{frame.remove()}
+  }
+  // PLY: a diferencia del STL, guarda los colores elegidos.
+  function writePLY({pos,col}){
+    const b=writeSTL(pos), stl=new DataView(b), n=col.length;
+    const out=["ply","format ascii 1.0","element vertex "+n*3,"property float x","property float y","property float z","property uchar red","property uchar green","property uchar blue","element face "+n,"property list uchar int vertex_indices","end_header"];
+    for(let t=0;t<n;t++){
+      const rgb=col[t].map(c=>Math.round(c*255)).join(" ");
+      for(let j=1;j<4;j++){const at=84+t*50+j*12;out.push([0,4,8].map(k=>stl.getFloat32(at+k,true).toFixed(3)).join(" ")+" "+rgb)}
+    }
+    for(let t=0;t<n;t++)out.push("3 "+t*3+" "+(t*3+1)+" "+(t*3+2));
+    return out.join("\n")+"\n";
+  }
   function writeSTL(pos){
     const min=[Infinity,Infinity,Infinity], max=[-Infinity,-Infinity,-Infinity];
     pos.forEach((v,i)=>{const k=i%3;if(v<min[k])min[k]=v;if(v>max[k])max[k]=v});
@@ -312,21 +366,28 @@ document.addEventListener("DOMContentLoaded",()=>{
   async function downloadSTL(btn){
     const label=btn.textContent; btn.disabled=true; btn.textContent="Preparando…";
     try{
-      const state=await readState(btn.dataset.stl).catch(()=>null);
+      const id=btn.dataset.stl||btn.dataset.ply, color=!!btn.dataset.ply;
+      const state=await readState(id).catch(()=>null);
+      let art=null;
+      if(state)art=await artworkFromStudio(id).catch(e=>{console.warn(e);return null});
       if(!window.THREE)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
-      let pos=[];
-      if(state?.mode==="clay"&&state.clay?.field){
-        if(!THREE.MarchingCubes)await loadScript("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js");
-        pos=clayTriangles(state.clay.field);
-      }else if(state)pos=facetTriangles(state.handChildren);
+      let pos=art?.pos||[];
       if(!pos.length){
-        const item=[].concat(stored("clay_gallery_3d_v2",[])).find(i=>String(i.id)===btn.dataset.stl);
+        if(state?.mode==="clay"&&state.clay?.field){
+          if(!THREE.MarchingCubes)await loadScript("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js");
+          pos=clayTriangles(state.clay.field);
+        }else if(state)pos=facetTriangles(state.handChildren);
+        if(pos.length)alert("No se pudo armar la obra completa: este archivo trae solo la mano.");
+      }
+      if(!pos.length){
+        const item=[].concat(stored("clay_gallery_3d_v2",[])).find(i=>String(i.id)===id);
         pos=await reliefTriangles(item.image);
         alert("Este croquis no tiene el volumen guardado: se descarga como una placa en relieve hecha a partir de su imagen.");
       }
-      const stl=writeSTL(pos);
+      if(color&&!art?.pos.length){alert("Los colores solo se pueden exportar cuando se arma la obra completa. Probá con STL.");return}
+      const stl=color?writePLY(art):writeSTL(pos);
       const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([stl],{type:"model/stl"}));
-      a.download="croquis-"+btn.dataset.stl+".stl"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      a.download="croquis-"+id+(color?".ply":".stl"); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     }catch(e){console.warn(e);alert("No se pudo generar el archivo 3D. Revisá la conexión y probá de nuevo.")}
     finally{btn.disabled=false;btn.textContent=label}
   }
