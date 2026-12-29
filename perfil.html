@@ -193,7 +193,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       <a class="btn primary" href="index.html#simulador">Crear mi primer croquis</a></div>`;return}
     box.innerHTML='<div class="sketches">'+list.map(i=>`<article class="order"><img src="${escapeHtml(i.image)}" alt="${escapeHtml(i.title)}">
       <strong>${escapeHtml(i.title)}</strong><p class="hint">${escapeHtml(i.date)}</p>
-      <div class="acts">${i.stateAvailable?`<button type="button" class="btn primary" data-edit="${escapeHtml(i.id)}">Retomar edición</button>`:`<span class="hint">Solo quedó la imagen guardada.</span>`}<a class="btn" target="_blank" rel="noopener" href="${escapeHtml(waLink("Quiero encargar mi croquis \""+i.title+"\". Ya descargué la imagen para enviarla."))}">Encargar</a><a class="btn" href="${escapeHtml(i.image)}" download="croquis-${escapeHtml(i.id)}.png">Descargar</a></div></article>`).join("")+'</div><div class="acts"><a class="btn" href="index.html#simulador">Crear otro croquis</a></div>';
+      <div class="acts">${i.stateAvailable?`<button type="button" class="btn primary" data-edit="${escapeHtml(i.id)}">Retomar edición</button>`:`<span class="hint">Solo quedó la imagen guardada.</span>`}<a class="btn" target="_blank" rel="noopener" href="${escapeHtml(waLink("Quiero encargar mi croquis \""+i.title+"\". Ya descargué la imagen para enviarla."))}">Encargar</a><a class="btn" href="${escapeHtml(i.image)}" download="croquis-${escapeHtml(i.id)}.png">Descargar imagen</a>${i.stateAvailable?`<button type="button" class="btn" data-stl="${escapeHtml(i.id)}">Descargar 3D (STL)</button>`:""}</div></article>`).join("")+'</div><div class="acts"><a class="btn" href="index.html#simulador">Crear otro croquis</a></div>';
+    box.querySelectorAll("[data-stl]").forEach(b=>b.onclick=()=>downloadSTL(b));
     box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openStudio(b.dataset.edit));
   }
   function renderReading(){
@@ -247,6 +248,46 @@ document.addEventListener("DOMContentLoaded",()=>{
     renderSketches();
   }
   document.getElementById("studio-close").onclick=closeStudio;
+  // Exportación 3D: rehace la superficie de arcilla guardada en el taller y la baja como STL.
+  function loadScript(src){return new Promise((ok,fail)=>{const el=document.createElement("script");el.src=src;el.onload=ok;el.onerror=()=>{el.remove();fail(new Error("No se pudo cargar "+src))};document.head.appendChild(el)})}
+  function readState(id){return new Promise((ok,fail)=>{
+    const open=indexedDB.open("clay_gallery_state_v1",1);
+    open.onupgradeneeded=()=>open.result.createObjectStore("designs",{keyPath:"id"});
+    open.onerror=()=>fail(open.error);
+    open.onsuccess=()=>{const db=open.result, req=db.transaction("designs").objectStore("designs").get(Number(id));
+      req.onsuccess=()=>{db.close();ok(req.result?.state)};req.onerror=()=>{db.close();fail(req.error)}};
+  })}
+  function toSTL(field){
+    const mc=new THREE.MarchingCubes(36,new THREE.MeshBasicMaterial(),false,false);
+    mc.isolation=72; mc.field.set(field);
+    const pos=[]; mc.render(o=>{for(let i=0;i<o.count*3;i++)pos.push(o.positionArray[i])});
+    if(!pos.length)return null;
+    const min=[Infinity,Infinity,Infinity], max=[-Infinity,-Infinity,-Infinity];
+    pos.forEach((v,i)=>{const k=i%3;if(v<min[k])min[k]=v;if(v>max[k])max[k]=v});
+    const scale=150/Math.max(max[0]-min[0],max[1]-min[1],max[2]-min[2]); // lado mayor: 150 mm
+    const n=pos.length/9, view=new DataView(new ArrayBuffer(84+n*50)); view.setUint32(80,n,true);
+    const a=new THREE.Vector3(), b=new THREE.Vector3(), c=new THREE.Vector3(), tri=new THREE.Triangle(a,b,c), normal=new THREE.Vector3();
+    for(let t=0;t<n;t++){
+      [a,b,c].forEach((v,j)=>{const i=t*9+j*3; v.set(pos[i],-pos[i+2],pos[i+1]).multiplyScalar(scale)}); // Z hacia arriba
+      tri.getNormal(normal);
+      [normal,a,b,c].forEach((v,j)=>{const at=84+t*50+j*12;view.setFloat32(at,v.x,true);view.setFloat32(at+4,v.y,true);view.setFloat32(at+8,v.z,true)});
+    }
+    return view.buffer;
+  }
+  async function downloadSTL(btn){
+    const label=btn.textContent; btn.disabled=true; btn.textContent="Preparando…";
+    try{
+      const state=await readState(btn.dataset.stl);
+      if(!state?.clay?.field){alert("Este croquis no guardó la superficie de arcilla, así que no se puede exportar en 3D. Retomalo en modo arcilla y volvé a guardarlo.");return}
+      if(!window.THREE)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
+      if(!THREE.MarchingCubes)await loadScript("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js");
+      const stl=toSTL(state.clay.field);
+      if(!stl){alert("No hay una superficie para exportar en este croquis.");return}
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([stl],{type:"model/stl"}));
+      a.download="croquis-"+btn.dataset.stl+".stl"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    }catch(e){console.warn(e);alert("No se pudo generar el archivo 3D. Revisá la conexión y probá de nuevo.")}
+    finally{btn.disabled=false;btn.textContent=label}
+  }
   const PKEY="panterasama_prizes_v1", CKEY="panterasama_coupon_v1";
   const WA="https://wa.me/5491166545235?text=";
   function waLink(msg){
