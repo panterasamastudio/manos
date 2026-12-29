@@ -193,7 +193,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       <a class="btn primary" href="index.html#simulador">Crear mi primer croquis</a></div>`;return}
     box.innerHTML='<div class="sketches">'+list.map(i=>`<article class="order"><img src="${escapeHtml(i.image)}" alt="${escapeHtml(i.title)}">
       <strong>${escapeHtml(i.title)}</strong><p class="hint">${escapeHtml(i.date)}</p>
-      <div class="acts">${i.stateAvailable?`<button type="button" class="btn primary" data-edit="${escapeHtml(i.id)}">Retomar edición</button>`:`<span class="hint">Solo quedó la imagen guardada.</span>`}<a class="btn" target="_blank" rel="noopener" href="${escapeHtml(waLink("Quiero encargar mi croquis \""+i.title+"\". Ya descargué la imagen para enviarla."))}">Encargar</a><a class="btn" href="${escapeHtml(i.image)}" download="croquis-${escapeHtml(i.id)}.png">Descargar imagen</a>${i.stateAvailable?`<button type="button" class="btn" data-stl="${escapeHtml(i.id)}">Descargar 3D (STL)</button>`:""}</div></article>`).join("")+'</div><div class="acts"><a class="btn" href="index.html#simulador">Crear otro croquis</a></div>';
+      <div class="acts">${i.stateAvailable?`<button type="button" class="btn primary" data-edit="${escapeHtml(i.id)}">Retomar edición</button>`:`<span class="hint">Solo quedó la imagen guardada.</span>`}<a class="btn" target="_blank" rel="noopener" href="${escapeHtml(waLink("Quiero encargar mi croquis \""+i.title+"\". Ya descargué la imagen para enviarla."))}">Encargar</a><a class="btn" href="${escapeHtml(i.image)}" download="croquis-${escapeHtml(i.id)}.png">Descargar imagen</a><button type="button" class="btn" data-stl="${escapeHtml(i.id)}">Descargar 3D (STL)</button></div></article>`).join("")+'</div><div class="acts"><a class="btn" href="index.html#simulador">Crear otro croquis</a></div>';
     box.querySelectorAll("[data-stl]").forEach(b=>b.onclick=()=>downloadSTL(b));
     box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openStudio(b.dataset.edit));
   }
@@ -257,11 +257,46 @@ document.addEventListener("DOMContentLoaded",()=>{
     open.onsuccess=()=>{const db=open.result, req=db.transaction("designs").objectStore("designs").get(Number(id));
       req.onsuccess=()=>{db.close();ok(req.result?.state)};req.onerror=()=>{db.close();fail(req.error)}};
   })}
-  function toSTL(field){
+  // Cada función devuelve los triángulos como lista plana x,y,z (con Y hacia arriba).
+  function clayTriangles(field){
     const mc=new THREE.MarchingCubes(36,new THREE.MeshBasicMaterial(),false,false);
     mc.isolation=72; mc.field.set(field);
     const pos=[]; mc.render(o=>{for(let i=0;i<o.count*3;i++)pos.push(o.positionArray[i])});
-    if(!pos.length)return null;
+    return pos;
+  }
+  // Modo facetado: mismas piezas y orden que el taller (21 articulaciones, 23 huesos, antebrazo, 8 de palma).
+  function facetTriangles(parts){
+    const joint=new THREE.SphereGeometry(1,6,5), bone=new THREE.CylinderGeometry(1,1,1,5), arm=new THREE.CylinderGeometry(1,1.12,1,8), palm=new THREE.SphereGeometry(1,5,4);
+    const pos=[];
+    (parts||[]).slice(0,53).forEach((part,i)=>{
+      if(!part.visible)return;
+      const mesh=new THREE.Mesh((i<21?joint:i<44?bone:i===44?arm:palm).clone());
+      mesh.position.fromArray(part.position); mesh.rotation.fromArray(part.rotation); mesh.scale.fromArray(part.scale); mesh.updateMatrix();
+      const g=mesh.geometry.toNonIndexed().applyMatrix4(mesh.matrix);
+      for(const v of g.attributes.position.array)pos.push(v);
+    });
+    return pos;
+  }
+  // Croquis que solo guardaron la imagen: placa en relieve (lo que se distingue del fondo sobresale).
+  async function reliefTriangles(src){
+    const img=new Image(); img.src=src; await img.decode();
+    const k=200/Math.max(img.width,img.height), w=Math.max(2,Math.round(img.width*k)), h=Math.max(2,Math.round(img.height*k));
+    const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+    const ctx=cv.getContext("2d"); ctx.drawImage(img,0,0,w,h);
+    const d=ctx.getImageData(0,0,w,h).data;
+    const z=(x,y)=>{const i=(y*w+x)*4; return 4+Math.hypot(d[i]-d[0],d[i+1]-d[1],d[i+2]-d[2])/441*18};
+    const pos=[], top=(x,y)=>[x,h-1-y,z(x,y)], base=(x,y)=>[x,h-1-y,0];
+    const tri=(a,b,c)=>[a,b,c].forEach(v=>pos.push(v[0],v[2],-v[1]));
+    const quad=(a,b,c,e)=>{tri(a,b,c);tri(a,c,e)};
+    for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
+      quad(top(x,y),top(x,y+1),top(x+1,y+1),top(x+1,y));
+      quad(base(x,y),base(x+1,y),base(x+1,y+1),base(x,y+1));
+    }
+    for(let x=0;x<w-1;x++){quad(top(x,0),top(x+1,0),base(x+1,0),base(x,0));quad(top(x+1,h-1),top(x,h-1),base(x,h-1),base(x+1,h-1))}
+    for(let y=0;y<h-1;y++){quad(top(0,y+1),top(0,y),base(0,y),base(0,y+1));quad(top(w-1,y),top(w-1,y+1),base(w-1,y+1),base(w-1,y))}
+    return pos;
+  }
+  function writeSTL(pos){
     const min=[Infinity,Infinity,Infinity], max=[-Infinity,-Infinity,-Infinity];
     pos.forEach((v,i)=>{const k=i%3;if(v<min[k])min[k]=v;if(v>max[k])max[k]=v});
     const scale=150/Math.max(max[0]-min[0],max[1]-min[1],max[2]-min[2]); // lado mayor: 150 mm
@@ -277,12 +312,19 @@ document.addEventListener("DOMContentLoaded",()=>{
   async function downloadSTL(btn){
     const label=btn.textContent; btn.disabled=true; btn.textContent="Preparando…";
     try{
-      const state=await readState(btn.dataset.stl);
-      if(!state?.clay?.field){alert("Este croquis no guardó la superficie de arcilla, así que no se puede exportar en 3D. Retomalo en modo arcilla y volvé a guardarlo.");return}
+      const state=await readState(btn.dataset.stl).catch(()=>null);
       if(!window.THREE)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
-      if(!THREE.MarchingCubes)await loadScript("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js");
-      const stl=toSTL(state.clay.field);
-      if(!stl){alert("No hay una superficie para exportar en este croquis.");return}
+      let pos=[];
+      if(state?.mode==="clay"&&state.clay?.field){
+        if(!THREE.MarchingCubes)await loadScript("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js");
+        pos=clayTriangles(state.clay.field);
+      }else if(state)pos=facetTriangles(state.handChildren);
+      if(!pos.length){
+        const item=[].concat(stored("clay_gallery_3d_v2",[])).find(i=>String(i.id)===btn.dataset.stl);
+        pos=await reliefTriangles(item.image);
+        alert("Este croquis no tiene el volumen guardado: se descarga como una placa en relieve hecha a partir de su imagen.");
+      }
+      const stl=writeSTL(pos);
       const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([stl],{type:"model/stl"}));
       a.download="croquis-"+btn.dataset.stl+".stl"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     }catch(e){console.warn(e);alert("No se pudo generar el archivo 3D. Revisá la conexión y probá de nuevo.")}
