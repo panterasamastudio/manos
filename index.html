@@ -1106,6 +1106,12 @@ body#ps #sim-start-panel .start-cta,
 body#ps #sim-start-panel .start-cta :is(span,b){color:#fff!important}
 body#ps #sim-start-panel .start-cta{background:linear-gradient(110deg,#c92379,#8740d2)!important}
 body#ps #sim-start-panel :is(button,summary):focus-visible{outline:3px solid #963cbb!important;outline-offset:3px}
+/* Legibilidad: el párrafo no es :last-child (le sigue <details>), por eso quedaba crema sobre fondo claro */
+body#ps #sim-start-panel .start-copy>p:not(.start-kicker){color:#3f3349!important;font-size:16px!important;line-height:1.6!important;max-width:46ch}
+body#ps #sim-start-panel .start-mount b{font-size:15px!important;line-height:1.35!important}
+body#ps #sim-start-panel .start-mount small{color:#4d4057!important;font-size:13.5px!important;line-height:1.45!important}
+@media(max-width:600px){body#ps #sim-start-panel{padding-top:72px!important}}
+body#ps #sim-start-panel .mount-icon{color:#8a3f9e!important}
 </style>
 </head>
 <body id="ps">
