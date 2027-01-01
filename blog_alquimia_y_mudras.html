@@ -85,7 +85,32 @@
 </style>
 <style>.draw-result{display:flex!important;align-items:center;gap:12px;min-width:0;max-width:100%;box-sizing:border-box}.draw-result .draw-result-icon{flex:0 0 42px;grid-row:auto!important}.draw-result-details{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:4px}.draw-result-details span,.draw-result-details strong,.draw-result-details p{display:block;grid-column:auto!important;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.45}.draw-result-details strong{font-size:16px!important;margin:0!important}.draw-result-details p{margin:0!important;color:#aaa2af}</style><style>
 .draw-machine{box-sizing:border-box;width:96px;height:96px;padding:0;position:relative;overflow:visible}.draw-machine>span:not(.draw-symbol){position:absolute;font-size:11px;line-height:1}.draw-machine>span:nth-child(1){top:13px;left:21px}.draw-machine>span:nth-child(2){top:8px;left:50%;transform:translateX(-50%)}.draw-machine>span:nth-child(3){top:13px;right:21px}.draw-machine>span:nth-child(4){top:50%;right:8px;transform:translateY(-50%)}.draw-machine>span:nth-child(6){bottom:13px;right:21px}.draw-machine>span:nth-child(7){bottom:8px;left:50%;transform:translateX(-50%)}.draw-machine>span:nth-child(8){bottom:13px;left:21px}.draw-machine>span:nth-child(9){top:50%;left:8px;transform:translateY(-50%)}.draw-machine>.draw-symbol{position:absolute;z-index:2;top:50%;left:50%;margin:0;transform:translate(-50%,-50%);box-sizing:border-box}.draw-machine.finished>.draw-symbol{transform:translate(-50%,-50%) scale(1.18)}@keyframes symbol-roll{to{transform:translate(-50%,-50%) rotate(18deg) scale(.88);filter:blur(2px)}}
-</style></head>
+</style><style id="tema-blog">
+.tema-bar{display:flex;justify-content:flex-end;margin-bottom:18px}
+.tema-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid #6c2483;border-radius:999px;font-size:13px;font-weight:700;color:#fff;cursor:pointer}
+.tema-toggle i{width:34px;height:20px;border-radius:99px;background:#55505a;position:relative}
+.tema-toggle i:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+.tema-toggle[aria-checked=true] i{background:#c4006a}.tema-toggle[aria-checked=true] i:after{left:17px}
+.tema-cta{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;justify-content:center;margin-top:32px;pointer-events:none}
+.tema-cta a{pointer-events:auto;min-height:48px;display:inline-flex;align-items:center;padding:13px 28px;border-radius:999px;background:#c4006a;color:#fff;font-weight:800;border:2px solid #fff;box-shadow:0 8px 28px #0008}
+.tema-toggle:focus-visible,.tema-cta a:focus-visible{outline:3px solid #8b3ca4;outline-offset:3px}
+#main-content.tema-claro{background:#faf7fb;color:#27202b;box-shadow:0 0 0 100vmax #faf7fb;clip-path:inset(0 -100vmax)}
+#main-content.tema-claro .text-white,#main-content.tema-claro h1,#main-content.tema-claro h2,#main-content.tema-claro h3,#main-content.tema-claro .rail-card strong,#main-content.tema-claro .draw-result strong,#main-content.tema-claro .badge-heading,#main-content.tema-claro .badge-name,#main-content.tema-claro .quest-line,#main-content.tema-claro .article-content h2,#main-content.tema-claro .tema-toggle{color:#1f1723}
+#main-content.tema-claro .text-gray-300,#main-content.tema-claro .text-gray-400,#main-content.tema-claro .text-gray-500,#main-content.tema-claro .text-gray-600,#main-content.tema-claro p,#main-content.tema-claro .article-content ul,#main-content.tema-claro .article-content ol,#main-content.tema-claro .article-content blockquote,#main-content.tema-claro .filter-hint,#main-content.tema-claro .rail-card small,#main-content.tema-claro .badge-heading small,#main-content.tema-claro .badge-requirement,#main-content.tema-claro .draw-result,#main-content.tema-claro .draw-result-details p{color:#55495b}
+#main-content.tema-claro .text-fuchsia-300,#main-content.tema-claro .filter-eyebrow,#main-content.tema-claro .rail-card span,#main-content.tema-claro .draw-mode-kicker,#main-content.tema-claro .circle-kicker,#main-content.tema-claro .draw-mode label,#main-content.tema-claro .draw-result-details span,#main-content.tema-claro .quest-line strong,#main-content.tema-claro .circle-actions b,#main-content.tema-claro .reader-path button{color:#7d2391}
+#main-content.tema-claro .text-fucsia-custom,#main-content.tema-claro .hashtag,#main-content.tema-claro .article-content a.ps-link{color:#b80064}
+#main-content.tema-claro .blog-card,#main-content.tema-claro article,#main-content.tema-claro .engagement-panel,#main-content.tema-claro .draw-mode,#main-content.tema-claro .rail-card,#main-content.tema-claro .reader-circle,#main-content.tema-claro .badge-card,#main-content.tema-claro .search-wrap input,#main-content.tema-claro .draw-controls select,#main-content.tema-claro textarea,#main-content.tema-claro .note-item,#main-content.tema-claro .circle-quest,#main-content.tema-claro .engagement-chip,#main-content.tema-claro .circle-actions button,#main-content.tema-claro .article-action,#main-content.tema-claro .rail-arrows button,#main-content.tema-claro .hashtag{background:#fff!important;border-color:#d9cbe0!important}
+#main-content.tema-claro input,#main-content.tema-claro select,#main-content.tema-claro textarea,#main-content.tema-claro .engagement-chip,#main-content.tema-claro .circle-actions button,#main-content.tema-claro .article-action,#main-content.tema-claro .rail-arrows button{color:#1f1723!important}
+#main-content.tema-claro .badge-card.earned,#main-content.tema-claro .engagement-chip.selected,#main-content.tema-claro .circle-actions button.chosen{background:#fbe4f1!important;border-color:#b80064!important}
+#main-content.tema-claro .progress-track,#main-content.tema-claro .quest-track{background:#e8dfec}
+#main-content.tema-claro .filter-btn{background:#fff!important;color:#332838!important;border-color:#cdbbd5!important}
+#main-content.tema-claro .filter-btn.active{background:#b80064!important;color:#fff!important;border-color:#b80064!important}
+#main-content.tema-claro .draw-toggle{background:#f3e6f7;color:#3d1449}
+#main-content.tema-claro .draw-toggle[aria-expanded=true],#main-content.tema-claro .draw-controls button,#main-content.tema-claro .draw-read,#main-content.tema-claro .bg-fucsia-custom,#main-content.tema-claro .bg-fucsia-custom.text-white{background:#b80064;color:#fff}
+#main-content.tema-claro .draw-controls button span,#main-content.tema-claro .draw-toggle[aria-expanded=true] span{color:#fff}
+#main-content.tema-claro a.ps-link:hover,#main-content.tema-claro .hover\:text-white:hover{color:#6c2483}
+</style>
+</head>
 <body class="antialiased">
 
     <div id="ch-notification" class="ch-notification-banner">
@@ -148,6 +173,8 @@
     <script>document.getElementById('ps-menu').addEventListener('click',event=>{const links=document.getElementById('ps-links');const isOpen=links.classList.toggle('open');event.currentTarget.setAttribute('aria-expanded',String(isOpen));event.currentTarget.setAttribute('aria-label',isOpen?'Cerrar menú':'Abrir menú');});</script>
 
     <main class="min-h-[70vh] max-w-7xl mx-auto px-6 py-12 relative" id="main-content">
+<div class="tema-bar"><button type="button" class="tema-toggle" id="tema-toggle" role="switch" aria-checked="false"><span>Modo claro</span><i aria-hidden="true"></i></button></div>
+
         
         <!-- Contenedor del listado del blog (Cards, Filtros, Paginación) -->
         <div id="blog-list-container" class="transition-opacity duration-500">
@@ -264,7 +291,9 @@
             </article>
         </div>
 
-    </main>
+    <div class="tema-cta"><a href="simulador.html">Encargar una obra</a></div>
+<script>(function(){var m=document.getElementById('main-content'),b=document.getElementById('tema-toggle'),k='panterasama-blog-tema';function set(c){m.classList.toggle('tema-claro',c);b.setAttribute('aria-checked',String(c))}var v=null;try{v=localStorage.getItem(k)}catch(e){}set(v==='claro');b.addEventListener('click',function(){var c=!m.classList.contains('tema-claro');set(c);try{localStorage.setItem(k,c?'claro':'oscuro')}catch(e){}})})();</script>
+</main>
 
     <footer class="text-center p-8 mt-10 border-t border-[#1C1C1C]">
         <p class="text-xs font-light text-[#D9D9D9]">2026 © PanteraSama. Todos los derechos reservados.</p>
