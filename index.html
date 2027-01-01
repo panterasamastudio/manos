@@ -1151,7 +1151,7 @@ body#ps #sim-start-panel .mount-icon{color:#8a3f9e!important}
 <li><a href="#ps">Volver arriba</a></li></ul></details></nav>
 <main>
     <section class="ultima-obra" id="obra-reciente" aria-labelledby="ultima-obra-title">
-  <div class="ultima-obra-inner">
+  <div class="pc-track"><div class="pc-slide on" aria-roledescription="slide" aria-label="1 de 3: Obra reciente"><div class="ultima-obra-inner">
     <div class="obra-copy">
       <svg class="obra-wave-lines" viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#e65ba9" stroke-width="1.2">
         <path d="M0 70 C140 5 215 130 370 65 S550 15 600 45"/>
@@ -1180,6 +1180,11 @@ body#ps #sim-start-panel .mount-icon{color:#8a3f9e!important}
       </video>
     </div>
   </div>
+</div><div class="pc-slide pc-extra pc-b" aria-roledescription="slide" aria-label="2 de 3: Talleres de arcilla">
+<div class="pc-art" aria-hidden="true"><i data-d="18"></i><i data-d="-34"></i><i data-d="52"></i></div>
+<div class="pc-copy" data-d="-12"><h2>Talleres de arcilla</h2><p class="obra-description">Modelá con tus manos y llevá tu gesto a una pieza física.</p><a class="obra-link" href="#talleres">Ver talleres</a></div></div><div class="pc-slide pc-extra pc-c" aria-roledescription="slide" aria-label="3 de 3: Tu mano en escultura">
+<div class="pc-art" aria-hidden="true"><i data-d="18"></i><i data-d="-34"></i><i data-d="52"></i></div>
+<div class="pc-copy" data-d="-12"><h2>Tu mano en escultura</h2><p class="obra-description">Probá el simulador y creá tu primer croquis desde la cámara.</p><a class="obra-link" href="#simulador">Abrir el simulador</a></div></div></div><div class="pc-nav"><button type="button" data-go="-1" aria-label="Slide anterior">‹</button><span class="pc-dots"></span><button type="button" data-go="1" aria-label="Slide siguiente">›</button><button type="button" class="pc-play" aria-label="Pausar carrusel">❚❚</button><b class="pc-bar"></b></div>
 </section>
       
     <section class="hero" id="simulador"><div class="hero-wrap">
@@ -4236,5 +4241,48 @@ const pad=()=>{document.documentElement.style.scrollPaddingTop=bar.offsetHeight+
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',pad);addEventListener('load',pad);pad();
 })();
 </script>
+<style id="pc-carrusel-css">
+.pc-track{display:grid;overflow:hidden;touch-action:pan-y}
+.pc-slide{grid-area:1/1;min-width:0;position:relative;visibility:hidden;opacity:0;clip-path:inset(0 0 0 100%);transform:scale(1.08);transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform 1.2s ease,opacity .5s,visibility 0s .9s}
+.pc-slide.on{visibility:visible;opacity:1;clip-path:inset(0);transform:none;z-index:1;transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform 1.2s ease,opacity .5s}
+.pc-slide>.ultima-obra-inner{height:100%}
+.pc-extra{display:flex;align-items:center;padding:48px clamp(20px,7vw,110px);background:#28172b;overflow:hidden}
+.pc-c{background:#16110f}
+.pc-copy{position:relative;z-index:1;max-width:620px}
+.pc-slide.on :is(h2,p,a){animation:pc-up .8s .35s both}
+.pc-slide.on p{animation-delay:.48s}.pc-slide.on a{animation-delay:.6s}
+@keyframes pc-up{from{opacity:0;translate:0 34px;filter:blur(8px)}}
+.pc-art i{position:absolute;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;translate:var(--x,0) var(--y,0);transition:translate .35s ease-out;animation:pc-morph 11s ease-in-out infinite alternate}
+.pc-art i:nth-child(1){width:min(46vw,520px);aspect-ratio:1;right:-6%;top:-18%;background:linear-gradient(140deg,#f02b91,#9b5cff);opacity:.55}
+.pc-art i:nth-child(2){width:min(24vw,260px);aspect-ratio:1;right:24%;bottom:-12%;background:#f5ae86;opacity:.45;animation-delay:-4s}
+.pc-art i:nth-child(3){width:90px;height:90px;right:12%;top:52%;border:2px solid #ff9dcd;animation-delay:-7s}
+@keyframes pc-morph{to{border-radius:63% 37% 38% 62%/58% 62% 38% 42%;rotate:50deg}}
+@media(max-width:700px){.pc-art{opacity:.45}}
+.pc-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;padding:10px;background:#171017}
+.pc-nav button{min-width:36px;height:36px;border-radius:99px;border:1px solid #ff9dcd66;background:none;color:#fff;cursor:pointer}
+.pc-dots{display:flex;gap:8px}.pc-dots button{min-width:12px;width:12px;height:12px;padding:0;transition:width .4s}
+.pc-dots button[aria-current="true"]{width:34px;background:#f02b91}
+.pc-bar{position:absolute;left:0;top:0;height:2px;width:100%;background:#f02b91;transform-origin:left;scale:0 1}
+@media(prefers-reduced-motion:reduce){.pc-slide,.pc-slide *{animation:none!important;transition:none!important}}
+</style>
+<script id="pc-carrusel-js">(()=>{
+const root=document.getElementById('obra-reciente'),slides=[...root.querySelectorAll('.pc-slide')],dots=root.querySelector('.pc-dots'),bar=root.querySelector('.pc-bar'),play=root.querySelector('.pc-play'),video=root.querySelector('video'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let n=0,t=0,last=0,paused=calm,hover=false,seen=true,x0=null;
+const go=i=>{n=(i+slides.length)%slides.length;t=0;slides.forEach((s,k)=>{s.classList.toggle('on',k===n);s.inert=k!==n;dots.children[k].setAttribute('aria-current',k===n)});if(n&&video)video.pause()};
+slides.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir al slide '+(k+1));b.onclick=()=>go(k);dots.append(b)});
+root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(n+ +b.dataset.go));
+const label=()=>{play.textContent=paused?'▶':'❚❚';play.setAttribute('aria-label',paused?'Reanudar carrusel':'Pausar carrusel')};
+play.onclick=()=>{paused=!paused;label()};
+const track=root.querySelector('.pc-track');
+track.onpointerenter=e=>hover=e.pointerType==='mouse';
+track.onpointerleave=()=>{hover=false;move(0,0)};
+const move=(x,y)=>root.querySelectorAll('[data-d]').forEach(el=>{el.style.setProperty('--x',x*el.dataset.d+'px');el.style.setProperty('--y',y*el.dataset.d+'px');if(el.className==='pc-copy')el.style.translate=x*el.dataset.d+'px '+y*el.dataset.d+'px'});
+if(!calm){track.addEventListener('pointermove',e=>{const r=track.getBoundingClientRect();move((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});
+addEventListener('scroll',()=>{if(seen)move(0,-root.getBoundingClientRect().top/innerHeight)},{passive:true})}
+track.addEventListener('pointerdown',e=>x0=e.target.closest('video,a')?null:e.clientX);
+track.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)go(n+(e.clientX<x0?1:-1));x0=null});
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(root);
+const tick=now=>{const d=Math.min(now-last,100);last=now;if(!paused&&!hover&&seen&&!root.querySelector(':focus-visible')&&(!video||video.paused)){t+=d;if(t>7000)go(n+1)}bar.style.scale=(t/7000)+' 1';requestAnimationFrame(tick)};
+go(0);label();requestAnimationFrame(tick)})();</script>
 </body>
 </html>
