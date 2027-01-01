@@ -4342,6 +4342,11 @@ track.addEventListener('pointerdown',e=>x0=e.target.closest('video,a')?null:e.cl
 track.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)go(n+(e.clientX<x0?1:-1));x0=null});
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(root);
 const tick=now=>{const d=Math.min(now-last,100);last=now;if(!paused&&!hover&&seen&&!root.querySelector(':focus-visible')&&(!video||video.paused)){t+=d;if(t>7000)go(n+1)}bar.style.scale=(t/7000)+' 1';requestAnimationFrame(tick)};
-go(0);label();requestAnimationFrame(tick)})();</script>
+go(0);label();requestAnimationFrame(tick)})();</script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDV59LX3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </body>
 </html>
